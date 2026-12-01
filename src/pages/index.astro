@@ -1,11 +1,123 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import bookmark from '../assets/logo/bookmark.svg';
+import wordmark from '../assets/logo/wordmark.svg';
+import wordmarkAndIcon from '../assets/logo/wordmark-and-icon.svg';
+import Icon from '../components/Icon.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const colors = [
+	['bg-neutral', 'neutral', '#FFFEEE'],
+	['bg-brick', 'brick', '#6C2C25'],
+	['bg-red', 'red', '#E42312'],
+	['bg-blue', 'blue', '#ACCDD6'],
+	['bg-maroon', 'maroon', '#9D0000'],
+	['bg-black', 'black', '#1A1A1A'],
+	['bg-sand', 'sand', '#E4BC81'],
+	['bg-pinks', 'pinks', '#FBA5E4'],
+	['bg-dark-gray', 'dark-gray', '#333333'],
+] as const;
+
+const textStyles = [
+	['text-h1', 'H1'],
+	['text-h2', 'H2'],
+	['text-h2-display', 'H2 display'],
+	['text-h3', 'H3'],
+	['text-h5', 'H5'],
+	['text-title', 'Title'],
+	['text-section-title', 'Section title'],
+	['text-eyebrow', 'Eyebrow'],
+	['text-body', 'Body'],
+	['text-body-large', 'Body large'],
+	['text-button', 'Button'],
+	['text-devotion-body', 'Devotion body'],
+	['text-devotion-subtitle', 'Devotion subtitle'],
+	['text-pull-quote', 'Pull quote'],
+	['text-scripture', 'Scripture'],
+] as const;
+
+const icons = [
+	'arrow-right',
+	'check',
+	'chevron-left',
+	'chevron-right',
+	'play',
+	'rotate-ccw',
+	'rotate-cw',
+	'skip-back',
+	'skip-forward',
+	'x',
+] as const;
+
+const logos = [
+	{ src: wordmark, alt: 'BDFA wordmark' },
+	{ src: bookmark, alt: 'BDFA bookmark' },
+	{ src: wordmarkAndIcon, alt: 'BDFA wordmark and bookmark' },
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="BDFA foundations">
+	<main class="mx-auto flex max-w-page flex-col gap-section px-content-y py-header-y">
+		<header class="max-w-content">
+			<p class="text-eyebrow text-brick">Foundations</p>
+			<h1 class="text-h2 text-black">Design system</h1>
+		</header>
+
+		<section class="flex max-w-content flex-col gap-content-y" aria-labelledby="colours">
+			<h2 id="colours" class="text-h5 text-brick">Colours</h2>
+			<ul class="grid grid-cols-2 gap-button-gap sm:grid-cols-3">
+				{
+					colors.map(([swatch, name, hex]) => (
+						<li class="flex flex-col gap-button-y">
+							<div class:list={['h-16 w-full border border-black/10', swatch]} />
+							<p class="text-button text-dark-gray">
+								{name}
+								<span class="normal-case">{hex}</span>
+							</p>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<section class="flex max-w-content flex-col gap-stack" aria-labelledby="type">
+			<h2 id="type" class="text-h5 text-brick">Text styles</h2>
+			{
+				textStyles.map(([className, label]) => (
+					<div class="flex flex-col gap-button-y">
+						<p class="text-button text-brick">{label}</p>
+						<p class:list={[className, className === 'text-body' || className === 'text-body-large' ? 'text-dark-gray' : 'text-black']}>
+							{label}
+						</p>
+					</div>
+				))
+			}
+		</section>
+
+		<section class="flex max-w-content flex-col gap-content-y" aria-labelledby="logos">
+			<h2 id="logos" class="text-h5 text-brick">Logo</h2>
+			<ul class="flex flex-wrap items-end gap-header-x">
+				{
+					logos.map((logo) => (
+						<li>
+							<img src={logo.src.src} width={logo.src.width} height={logo.src.height} alt={logo.alt} />
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<section class="flex max-w-content flex-col gap-content-y" aria-labelledby="icons">
+			<h2 id="icons" class="text-h5 text-brick">Icons</h2>
+			<ul class="flex flex-wrap gap-button-x text-brick">
+				{
+					icons.map((name) => (
+						<li>
+							<Icon name={name} />
+							<span class="sr-only">{name}</span>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+	</main>
 </Layout>

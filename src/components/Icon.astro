@@ -1,0 +1,27 @@
+---
+const ICON_NAMES = [
+	'arrow-right',
+	'check',
+	'chevron-left',
+	'chevron-right',
+	'play',
+	'rotate-ccw',
+	'rotate-cw',
+	'skip-back',
+	'skip-forward',
+	'x',
+] as const;
+
+type IconName = (typeof ICON_NAMES)[number];
+
+interface Props {
+	name: IconName;
+	class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<svg class={className} width="24" height="24" aria-hidden="true">
+	<use href={`/icons.svg#${name}`}></use>
+</svg>

@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+	--color-neutral: #fffeee;
+	--color-brick: #6c2c25;
+	--color-red: #e42312;
+	--color-blue: #accdd6;
+	--color-maroon: #9d0000;
+	--color-black: #1a1a1a;
+	--color-sand: #e4bc81;
+	--color-pinks: #fba5e4;
+	--color-dark-gray: #333333;
+
+	--font-garamond: "EB Garamond", serif;
+	--font-oswald: "Oswald", sans-serif;
+	--font-jakarta: "Plus Jakarta Sans", sans-serif;
+	--font-instrument: "Instrument Serif", serif;
+
+	--spacing-page: 1440px;
+	--spacing-content: 840px;
+	--spacing-header-x: 50px;
+	--spacing-header-y: 20px;
+	--spacing-content-y: 24px;
+	--spacing-stack: 96px;
+	--spacing-section: 200px;
+	--spacing-button-x: 20px;
+	--spacing-button-y: 10px;
+	--spacing-button-gap: 10px;
+}
+
+body {
+	background-color: var(--color-neutral);
+	color: var(--color-dark-gray);
+	font-family: var(--font-jakarta);
+}
+
+@utility text-h1 {
+	font-family: var(--font-oswald);
+	font-size: 80px;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.08em;
+	text-transform: uppercase;
+}
+
+@utility text-h2 {
+	font-family: var(--font-oswald);
+	font-size: 38px;
+	font-weight: 600;
+	line-height: 1.18;
+	letter-spacing: 0;
+	text-transform: uppercase;
+}
+
+@utility text-h2-display {
+	font-family: var(--font-instrument);
+	font-size: 110px;
+	font-style: italic;
+	font-weight: 400;
+	line-height: 0.79;
+	letter-spacing: -0.08em;
+}
+
+@utility text-h3 {
+	font-family: var(--font-jakarta);
+	font-size: 32px;
+	font-weight: 600;
+	line-height: 1.18;
+	letter-spacing: -0.5px;
+}
+
+@utility text-h5 {
+	font-family: var(--font-oswald);
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.18;
+	letter-spacing: -0.08em;
+	text-transform: uppercase;
+}
+
+@utility text-title {
+	font-family: var(--font-jakarta);
+	font-size: 38px;
+	font-weight: 600;
+	line-height: 1.18;
+	letter-spacing: 0;
+}
+
+@utility text-section-title {
+	font-family: var(--font-oswald);
+	font-size: 38px;
+	font-weight: 700;
+	line-height: 36px;
+	letter-spacing: -0.08em;
+	text-transform: uppercase;
+}
+
+@utility text-eyebrow {
+	font-family: var(--font-oswald);
+	font-size: 30px;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.08em;
+	text-transform: uppercase;
+}
+
+@utility text-body {
+	font-family: var(--font-jakarta);
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 1.65;
+	letter-spacing: 0;
+}
+
+@utility text-body-large {
+	font-family: var(--font-jakarta);
+	font-size: 20px;
+	font-weight: 500;
+	line-height: 1.65;
+	letter-spacing: 0;
+}
+
+@utility text-button {
+	font-family: var(--font-jakarta);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: normal;
+	letter-spacing: 0;
+	text-transform: uppercase;
+}
+
+@utility text-devotion-body {
+	font-family: var(--font-jakarta);
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 1.5;
+	letter-spacing: 0;
+}
+
+@utility text-devotion-subtitle {
+	font-family: var(--font-jakarta);
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.5;
+	letter-spacing: 0;
+}
+
+@utility text-pull-quote {
+	font-family: var(--font-jakarta);
+	font-size: 32px;
+	font-weight: 600;
+	line-height: 1.18;
+	letter-spacing: -0.5px;
+}
+
+@utility text-scripture {
+	font-family: var(--font-garamond);
+	font-size: 48px;
+	font-weight: 700;
+	line-height: 1.5;
+	letter-spacing: 0;
+}
