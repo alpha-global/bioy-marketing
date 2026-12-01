@@ -1,6 +1,9 @@
 # build output
 dist/
 
+# local holding area for assets not yet in use
+tmp/
+
 # generated types
 .astro/
 
