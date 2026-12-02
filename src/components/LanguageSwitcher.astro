@@ -1,0 +1,48 @@
+---
+import { languages, localeFromPath, swapLocale, type Locale } from '../data/locales';
+
+interface Props {
+	placement?: 'header' | 'menu';
+}
+
+const { placement = 'header' } = Astro.props;
+const pathname = Astro.url.pathname;
+const locale = localeFromPath(pathname);
+
+function hrefFor(next: Locale) {
+	return swapLocale(pathname, next);
+}
+---
+
+<details class:list={['relative', placement === 'menu' && 'w-full']}>
+	<summary
+		class="inline-flex cursor-pointer list-none items-center justify-center rounded-full border border-black px-button-x py-button-y font-jakarta text-[14px] font-semibold uppercase leading-normal text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red [&::-webkit-details-marker]:hidden"
+		aria-label="Language"
+	>
+		{locale}
+	</summary>
+	<ul
+		class:list={[
+			'z-50 mt-2 flex flex-col rounded-2xl border border-black bg-neutral p-2',
+			placement === 'header' ? 'absolute end-0 max-h-80 w-56 overflow-auto' : 'static w-full',
+		]}
+	>
+		{
+			languages.map((language) => (
+				<li>
+					<a
+						href={hrefFor(language.locale)}
+						hreflang={language.locale}
+						aria-current={language.locale === locale ? 'true' : undefined}
+						class:list={[
+							'block rounded-xl px-3 py-2 font-jakarta text-sm text-black hover:bg-sand',
+							language.locale === locale && 'font-semibold text-red',
+						]}
+					>
+						{language.language}
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</details>

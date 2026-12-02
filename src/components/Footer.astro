@@ -7,7 +7,9 @@ import {
 	footerColumns,
 	legalLinks,
 } from '../data/navigation';
+import { localeFromPath, localeHref } from '../data/locales';
 
+const locale = localeFromPath(Astro.url.pathname);
 const [privacy, terms] = legalLinks;
 ---
 
@@ -24,7 +26,7 @@ const [privacy, terms] = legalLinks;
 						<li>
 							<a
 								class="block font-jakarta text-sm font-normal leading-[23px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral xl:p-2.5 xl:leading-normal"
-								href={item.href}
+								href={localeHref(locale, item.href)}
 							>
 								{item.label}
 							</a>
@@ -38,13 +40,13 @@ const [privacy, terms] = legalLinks;
 	<p class="mt-5 text-left font-jakarta text-xs font-normal leading-normal xl:text-right">
 		<a
 			class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral"
-			href={privacy.href}>{privacy.label}</a
+			href={localeHref(locale, privacy.href)}>{privacy.label}</a
 		>
 		<span class="xl:hidden"> · </span>
 		<span class="hidden xl:inline"> - </span>
 		<a
 			class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral"
-			href={terms.href}>{terms.label}</a
+			href={localeHref(locale, terms.href)}>{terms.label}</a
 		>
 	</p>
 	<p class="mt-5 max-w-[534px] font-jakarta text-[11px] font-medium leading-[1.65] xl:text-[9px]">

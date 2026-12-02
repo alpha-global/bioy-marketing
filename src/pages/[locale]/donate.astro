@@ -1,0 +1,20 @@
+---
+import { getEntry } from 'astro:content';
+import CopyPage from '../../components/CopyPage.astro';
+import Layout from '../../layouts/Layout.astro';
+import { localePaths, localized, type Locale } from '../../data/locales';
+
+export function getStaticPaths() {
+	return localePaths();
+}
+
+const locale = Astro.params.locale as Locale;
+const entry = await getEntry('donate', 'index');
+if (!entry) throw new Error('Missing donate content');
+const copy = localized(entry.data, locale);
+const title = copy?.title || 'Donate';
+---
+
+<Layout title={title}>
+	<CopyPage title={title} body={copy?.intro} />
+</Layout>

@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { localeFromPath } from '../data/locales';
 import '../styles/global.css';
 
 interface Props {
@@ -8,10 +9,11 @@ interface Props {
 }
 
 const { title = 'BDFA' } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />

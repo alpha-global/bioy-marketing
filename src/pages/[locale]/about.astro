@@ -1,0 +1,20 @@
+---
+import { getEntry } from 'astro:content';
+import CopyPage from '../../components/CopyPage.astro';
+import Layout from '../../layouts/Layout.astro';
+import { localePaths, localized, type Locale } from '../../data/locales';
+
+export function getStaticPaths() {
+	return localePaths();
+}
+
+const locale = Astro.params.locale as Locale;
+const entry = await getEntry('about', 'index');
+if (!entry) throw new Error('Missing about content');
+const copy = localized(entry.data, locale);
+const title = copy?.title || copy?.header?.title || 'About';
+---
+
+<Layout title={title}>
+	<CopyPage title={title} lede={copy?.header?.strapline} body={copy?.body} image={copy?.header?.img} />
+</Layout>

@@ -1,0 +1,74 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import CopyPage from '../../components/CopyPage.astro';
+import Layout from '../../layouts/Layout.astro';
+import { legacySlug, localized, locales, type Locale } from '../../data/locales';
+
+const editionSlugs = ['classic', 'express', 'youth'] as const;
+type EditionSlug = (typeof editionSlugs)[number];
+
+interface Props {
+	kind: 'edition' | 'legal';
+	id: string;
+}
+
+export async function getStaticPaths() {
+	const paths: { params: { locale: Locale; slug: string }; props: Props }[] = [];
+	const seen = new Set<string>();
+
+	function add(locale: Locale, slug: string, props: Props) {
+		const key = `${locale}/${slug}`;
+		if (!slug || seen.has(key)) return;
+		seen.add(key);
+		paths.push({ params: { locale, slug }, props });
+	}
+
+	const editionSlugs = ['classic', 'express', 'youth'] as const;
+	for (const locale of locales) {
+		for (const slug of editionSlugs) add(locale, slug, { kind: 'edition', id: slug });
+	}
+
+	const legal = await getCollection('legal');
+	for (const page of legal) {
+		const [locale, file] = page.id.split('/');
+		if (!locale || !file || !(locales as readonly string[]).includes(locale)) continue;
+		const pageLocale = locale as Locale;
+		add(pageLocale, file, { kind: 'legal', id: page.id });
+		add(pageLocale, legacySlug(page.data.title), { kind: 'legal', id: page.id });
+	}
+
+	return paths;
+}
+
+const locale = Astro.params.locale as Locale;
+const { kind, id } = Astro.props;
+const editionEntry = kind === 'edition' ? await getEntry('editions', id as EditionSlug) : undefined;
+if (kind === 'edition' && !editionEntry) throw new Error(`Missing ${id} edition`);
+const edition = editionEntry ? localized(editionEntry.data, locale) : undefined;
+const legalEntry = kind === 'legal' ? await getEntry('legal', id) : undefined;
+if (kind === 'legal' && !legalEntry) throw new Error(`Missing legal page ${id}`);
+const rendered = legalEntry ? await render(legalEntry) : undefined;
+const Content = rendered?.Content;
+const title = kind === 'edition' ? edition?.title || id : legalEntry?.data.title || 'Page';
+---
+
+<Layout title={title}>
+	{
+		kind === 'edition' ? (
+			<CopyPage
+				title={title}
+				lede={edition?.header?.strapline}
+				body={edition?.body}
+				image={edition?.header?.img}
+			/>
+		) : (
+			<CopyPage title={title}>
+				{Content && (
+					<div class="font-jakarta text-body text-black [&_a]:underline [&_h2]:mt-8 [&_h2]:text-h5 [&_h3]:mt-6 [&_li]:ms-5 [&_ol]:list-decimal [&_p+p]:mt-4 [&_ul]:list-disc">
+						<Content />
+					</div>
+				)}
+			</CopyPage>
+		)
+	}
+</Layout>

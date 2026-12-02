@@ -1,0 +1,24 @@
+---
+import { getEntry } from 'astro:content';
+import CopyPage from '../../../components/CopyPage.astro';
+import Layout from '../../../layouts/Layout.astro';
+import { localePaths, localized, type Locale } from '../../../data/locales';
+
+export function getStaticPaths() {
+	return localePaths();
+}
+
+const locale = Astro.params.locale as Locale;
+const entry = await getEntry('settings', 'index');
+if (!entry) throw new Error('Missing settings content');
+const copy = localized(entry.data, locale);
+const title = copy?.ticket?.title || 'Support';
+const form = copy?.ticket?.form;
+const formHtml = typeof form === 'string' ? form : form?.code;
+---
+
+<Layout title={title}>
+	<CopyPage title={title}>
+		{formHtml && <div set:html={formHtml} />}
+	</CopyPage>
+</Layout>

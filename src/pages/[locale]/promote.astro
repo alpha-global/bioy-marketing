@@ -1,0 +1,40 @@
+---
+import { getEntry } from 'astro:content';
+import CopyPage from '../../components/CopyPage.astro';
+import Layout from '../../layouts/Layout.astro';
+import { localePaths, localized, type Locale } from '../../data/locales';
+
+export function getStaticPaths() {
+	return localePaths();
+}
+
+const locale = Astro.params.locale as Locale;
+const entry = await getEntry('promote', 'index');
+if (!entry) throw new Error('Missing promote content');
+const copy = localized(entry.data, locale);
+const title = copy?.promote?.title || 'Share';
+---
+
+<Layout title={title}>
+	<CopyPage title={title} lede={copy?.promote?.subTitle} body={copy?.promote?.howToShare}>
+		{
+			copy?.share && (
+				<section class="flex flex-col gap-3">
+					<h2 class="text-h5">{copy.share.title}</h2>
+					{copy.share.subTitle && <p>{copy.share.subTitle}</p>}
+					{copy.share.cta?.text && (
+						<p>
+							{copy.share.cta.link ? (
+								<a class="underline" href={copy.share.cta.link}>
+									{copy.share.cta.text}
+								</a>
+							) : (
+								copy.share.cta.text
+							)}
+						</p>
+					)}
+				</section>
+			)
+		}
+	</CopyPage>
+</Layout>

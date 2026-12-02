@@ -1,0 +1,216 @@
+{
+  "de": {
+    "header": {
+      "title": "Jeden Tag die Bibel erleben",
+      "strapline": "Bibel in einem Jahr hilft dir dabei, Schritt für Schritt.",
+      "cta": "Los geht's",
+      "img": {
+        "src": "/assets/img/bioy-lead.jpg",
+        "desc": "Eine Frau schaut vom Smartphone auf, auf dem sie Bibel in Einem Jahr liest."
+      }
+    }
+  },
+  "hi": {
+    "intro": "Hindi welcome",
+    "header": {
+      "title": "Start your day with The Bible with Nicky and Pippa Gumbel",
+      "strapline": "How different could your life be if you started each morning reading the Bible?",
+      "cta": "Let's Go",
+      "img": {
+        "src": "/assets/img/bioy-header.jpg",
+        "desc": "A man looks down at his phone, while listening to The Bible with Nicky and Pippa Gumbel"
+      }
+    },
+    "about": {
+      "img": "/assets/img/bioy-nicky-and-pippa-gumbel.jpg"
+    }
+  },
+  "en": {
+    "intro": "Form a daily habit of reading Scripture",
+    "about": {
+      "img": "/assets/img/bioy-nicky-and-pippa-gumbel.jpg",
+      "cta": {
+        "label": "Find out more",
+        "url": "/en/about"
+      },
+      "outro": "Nicky & Pippa lead Holy Trinity Brompton (HTB), a church in central London. They first introduced the Bible in One Year commentary in 2011 as a daily email for their congregation members. Since then it has grown beyond that daily email to be a website, app, podcast, and more with a worldwide following.",
+      "quote": "Join us as we read the Bible each day. It’s a practice that we have been doing for over 30 years and we hope it will benefit your life as much as it has ours.",
+      "intro": "Bible in One Year is a practice that Nicky & Pippa Gumbel have been doing for over thirty years. Join them each day as they take you into every chapter and every verse in the Bible and let the Holy Spirit speak into your life.",
+      "header": "Let Nicky and Pippa Be Your Guide"
+    },
+    "header": {
+      "title": "Want to get to know the Bible?",
+      "strapline": "We'll take you through it, step by step.",
+      "cta": "Let's go",
+      "img": {
+        "src": "/assets/img/bioy-lead.jpg",
+        "desc": "A man looking down at a map, standing lost in the middle of a forest."
+      }
+    },
+    "editions": {
+      "intro": "The Bible with Nicky and Pippa Gumbel comes in three editions, and is being translated into many languages ...",
+      "classic": "Classic",
+      "youth": "Youth",
+      "express": "Express"
+    }
+  },
+  "it": {
+    "intro": "Form a daily habit of reading Scripture",
+    "about": {
+      "img": "/assets/img/bioy-nicky-and-pippa-gumbel.jpg",
+      "cta": {
+        "label": "Find out more",
+        "url": "/it/about"
+      },
+      "outro": "Nicky & Pippa lead Holy Trinity Brompton (HTB), a church in central London. They first introduced the Bible in One Year commentary in 2011 as a daily email for their congregation members. Since then it has grown beyond that daily email to be a website, app, podcast, and more with a worldwide following.",
+      "quote": "Join us as we read the Bible each day. It’s a practice that we have been doing for over 30 years and we hope it will benefit your life as much as it has ours.",
+      "intro": "Bible in One Year is a practice that Nicky & Pippa Gumbel have been doing for over thirty years. Join them each day as they take you into every chapter and every verse in the Bible and let the Holy Spirit speak into your life.",
+      "header": "Let Nicky and Pippa Be Your Guide"
+    },
+    "header": {
+      "title": "Vuoi conoscere la Bibbia?",
+      "strapline": "Ti guideremo attraverso di esso, passo dopo passo.",
+      "cta": "Andiamo",
+      "img": {
+        "src": "/assets/img/bioy-lead.jpg",
+        "desc": "Una donna alza lo sguardo dopo aver letto la Bibbia in un anno sul suo telefono."
+      }
+    },
+    "editions": {
+      "intro": "The Bible with Nicky and Pippa Gumbel comes in three editions, and is being translated into many languages ...",
+      "classic": "Classic",
+      "youth": "Youth",
+      "express": "Express"
+    }
+  },
+  "fr": {
+    "header": {
+      "title": "Envie de découvrir la Bible ?",
+      "strapline": "Nous vous guiderons, pas à pas.",
+      "cta": "C'est parti !",
+      "img": {
+        "src": "/assets/img/bioy_main_without_logo_1.jpg",
+        "desc": " Une femme lit la Bible en 1 an sur son téléphone."
+      }
+    }
+  },
+  "es": {
+    "intro": "Bom dia!",
+    "header": {
+      "title": "¿Quieres conocer la Biblia?",
+      "strapline": "Te guiaremos paso a paso.",
+      "cta": "Vamos",
+      "img": {
+        "src": "/assets/img/bioy-header.jpg",
+        "desc": "Un hombre mira su teléfono mientras escucha La Biblia con Nicky y Pippa Gumbel"
+      }
+    },
+    "about": {
+      "img": "/assets/img/bioy-nicky-and-pippa-gumbel.jpg"
+    },
+    "editions": {
+      "classic": "Clásica",
+      "express": "Exprés",
+      "youth": "Jóvenes",
+      "intro": "Seleccione su edición"
+    }
+  },
+  "zh": {
+    "intro": "Bom dia!",
+    "header": {
+      "title": "想了解圣经吗？",
+      "strapline": "我们将帮助你学习圣经，<br>每天跨越一小步",
+      "cta": "现在就开始吧",
+      "img": {
+        "src": "/assets/img/_03a6791.jpg",
+        "desc": "A man looks down at his phone, while listening to The Bible with Nicky and Pippa Gumbel"
+      }
+    },
+    "about": {
+      "img": "/assets/img/bioy-nicky-and-pippa-gumbel.jpg"
+    }
+  },
+  "ar": {
+    "intro": "Bom dia!",
+    "header": {
+      "title": "هل تريد التعرف على الكتاب المقدس؟",
+      "strapline": "سنأخذك في رحلة عبره، خطوة بخطوة.",
+      "cta": "هيا بنا!",
+      "img": {
+        "src": "/assets/img/bioy-lead.jpg",
+        "desc": "امرأة تنظر إلى خريطة، تقف تائهة في وسط غابة."
+      }
+    },
+    "about": {
+      "img": "/assets/img/bioy-nicky-and-pippa-gumbel.jpg"
+    }
+  },
+  "vi": {
+    "intro": "Form a daily habit of reading Scripture",
+    "about": {
+      "img": "/assets/img/bioy-nicky-and-pippa-gumbel.jpg",
+      "cta": {
+        "label": "Find out more",
+        "url": "/en/about"
+      },
+      "outro": "Nicky & Pippa lead Holy Trinity Brompton (HTB), a church in central London. They first introduced the Bible in One Year commentary in 2011 as a daily email for their congregation members. Since then it has grown beyond that daily email to be a website, app, podcast, and more with a worldwide following.",
+      "quote": "Join us as we read the Bible each day. It’s a practice that we have been doing for over 30 years and we hope it will benefit your life as much as it has ours.",
+      "intro": "Bible in One Year is a practice that Nicky & Pippa Gumbel have been doing for over thirty years. Join them each day as they take you into every chapter and every verse in the Bible and let the Holy Spirit speak into your life.",
+      "header": "Let Nicky and Pippa Be Your Guide"
+    },
+    "header": {
+      "title": "Bạn muốn tìm hiểu Kinh Thánh?",
+      "strapline": "Chúng tôi sẽ đưa bạn qua nó, từng bước một.",
+      "cta": "Đi nào",
+      "img": {
+        "src": "/assets/img/bioy-lead.jpg",
+        "desc": "Một người phụ nữ đang đọc Kinh Thánh Trong Một Năm trên điện thoại của cô ấy nhìn lên."
+      }
+    },
+    "editions": {
+      "intro": "The Bible with Nicky and Pippa Gumbel comes in three editions, and is being translated into many languages ...",
+      "classic": "Classic",
+      "youth": "Youth",
+      "express": "Express"
+    }
+  },
+  "th": {
+    "header": {
+      "title": "อยากรู้เพิ่มเติมเกี่ยวกับพระคัมภีร์หรือไม่?",
+      "strapline": "เราจะพาคุณไปทีละขั้นตอน",
+      "cta": "เริ่มเลย",
+      "img": {
+        "src": "/assets/img/bioy-lead.jpg"
+      }
+    }
+  },
+  "id": {
+    "intro": "Form a daily habit of reading Scripture",
+    "about": {
+      "img": "/assets/img/bioy-nicky-and-pippa-gumbel.jpg",
+      "cta": {
+        "label": "Find out more",
+        "url": "/en/about"
+      },
+      "outro": "Nicky & Pippa lead Holy Trinity Brompton (HTB), a church in central London. They first introduced the Bible in One Year commentary in 2011 as a daily email for their congregation members. Since then it has grown beyond that daily email to be a website, app, podcast, and more with a worldwide following.",
+      "quote": "Join us as we read the Bible each day. It’s a practice that we have been doing for over 30 years and we hope it will benefit your life as much as it has ours.",
+      "intro": "Bible in One Year is a practice that Nicky & Pippa Gumbel have been doing for over thirty years. Join them each day as they take you into every chapter and every verse in the Bible and let the Holy Spirit speak into your life.",
+      "header": "Let Nicky and Pippa Be Your Guide"
+    },
+    "header": {
+      "title": "Want to get to know the Bible?",
+      "strapline": "We'll take you through it, step by step.",
+      "cta": "Let's Go",
+      "img": {
+        "src": "/assets/img/bioy-lead.jpg",
+        "desc": "A woman looks up from reading The Bible with Nicky and Pippa Gumbel on her phone."
+      }
+    },
+    "editions": {
+      "intro": "The Bible with Nicky and Pippa Gumbelcomes in three editions, and is being translated into many languages ...",
+      "classic": "Classic",
+      "youth": "Youth",
+      "express": "Express"
+    }
+  }
+}

@@ -1,0 +1,663 @@
+{
+  "de": {
+    "headline": "Starte jeden Tag mit der Bibel",
+    "cta": "Hol dir jetzt die App",
+    "social": {
+      "facebook": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "twitter": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "instagram": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "youtube": "@alpha_bnap?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer"
+    },
+    "nav": [
+      {
+        "href": "https://www.alphakurs.de/",
+        "label": "Alpha",
+        "external": true
+      },
+      {
+        "label": "Kontakt",
+        "href": "https://bibleinoneyear.org/de/faqs/ticket/"
+      },
+      {
+        "href": "https://www.htb.org/",
+        "label": "HTB Church",
+        "external": true
+      },
+      {
+        "href": "https://alphakurs.de/ehekurse",
+        "label": "Die Ehe-Kurse",
+        "external": true
+      },
+      {
+        "href": "https://alphakurs.de/spenden",
+        "label": "Spenden",
+        "external": false
+      },
+      {
+        "href": "/de/faqs",
+        "label": "FAQs",
+        "external": false
+      },
+      {
+        "href": "/de/privacy-policy/",
+        "label": "Datenschutz",
+        "external": false
+      },
+      {
+        "href": "/de/cookies/",
+        "label": "Cookies",
+        "external": false
+      },
+      {
+        "href": "/de/promote/",
+        "label": "Promote",
+        "external": false
+      }
+    ],
+    "copyright": {
+      "description": "The Bible with Nicky and Pippa Gumbel is part of Alpha International. Alpha International is a charity registered in England & Wales (no. 1086179) and in Scotland (no. SC042906) and a private company limited by guarantee and registered in England & Wales (no. 4157379). The registered office is at HTB Brompton Road SW7 1JA.",
+      "title": "Copyright Alpha International"
+    }
+  },
+  "hi": {
+    "headline": "Start every day in the Bible.",
+    "cta": "Download the app today",
+    "social": {
+      "facebook": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "twitter": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "instagram": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "youtube": "@alpha_bnap?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer"
+    },
+    "copyright": {
+      "description": "The Bible with Nicky and Pippa Gumbel is part of Alpha International. Alpha International is a charity registered in England & Wales (no. 1086179) and in Scotland (no. SC042906) and a private company limited by guarantee and registered in England & Wales (no. 4157379). The registered office is at HTB Brompton Road SW7 1JA.",
+      "title": "Copyright Alpha International"
+    },
+    "nav": [
+      {
+        "href": "https://www.alpha.org/",
+        "label": "Alpha",
+        "external": true
+      },
+      {
+        "label": "Contact",
+        "href": "https://bibleinoneyear.org/hi/faqs/ticket/"
+      },
+      {
+        "href": "https://www.htb.org/",
+        "label": "HTB Church",
+        "external": true
+      },
+      {
+        "href": "https://themarriagecourse.org/",
+        "label": "The Marriage Course",
+        "external": true
+      },
+      {
+        "href": "/en/donate",
+        "label": "Donate",
+        "external": false
+      },
+      {
+        "href": "/en/faqs",
+        "label": "FAQs",
+        "external": false
+      },
+      {
+        "href": "/en/privacy-policy/",
+        "label": "Privacy",
+        "external": false
+      },
+      {
+        "href": "/en/cookies/",
+        "label": "Cookies",
+        "external": false
+      },
+      {
+        "href": "/hi/promote/",
+        "label": "Promote",
+        "external": false
+      }
+    ]
+  },
+  "en": {
+    "headline": "Start every day in the Bible.",
+    "cta": "Download the app today",
+    "nav": [
+      {
+        "href": "/en/30days/",
+        "label": "30 Days",
+        "external": false
+      },
+      {
+        "href": "https://www.alpha.org/",
+        "label": "Alpha",
+        "external": true
+      },
+      {
+        "label": "Contact",
+        "href": "https://bibleinoneyear.org/en/faqs/ticket/"
+      },
+      {
+        "href": "https://www.htb.org/",
+        "label": "HTB Church",
+        "external": true
+      },
+      {
+        "href": "https://themarriagecourse.org/",
+        "label": "The Marriage Course",
+        "external": true
+      },
+      {
+        "href": "/en/donate",
+        "label": "Donate",
+        "external": false
+      },
+      {
+        "href": "/en/faqs",
+        "label": "FAQs",
+        "external": false
+      },
+      {
+        "href": "/en/privacy-policy/",
+        "label": "Privacy",
+        "external": false
+      },
+      {
+        "href": "/en/cookies/",
+        "label": "Cookies",
+        "external": false
+      },
+      {
+        "href": "/en/faqs/ticket/",
+        "label": "Contact",
+        "external": false
+      },
+      {
+        "href": "/en/promote/",
+        "label": "Promote",
+        "external": false
+      }
+    ],
+    "social": {
+      "facebook": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "twitter": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "instagram": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "contact": "/en/faqs/ticket/",
+      "youtube": "@alpha_bnap?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer"
+    },
+    "copyright": {
+      "description": "The Bible with Nicky and Pippa Gumbel is part of Alpha International. Alpha International is a charity registered in England & Wales (no. 1086179) and in Scotland (no. SC042906) and a private company limited by guarantee and registered in England & Wales (no. 4157379). The registered office is at HTB Brompton Road SW7 1JA.",
+      "title": "Copyright Alpha International"
+    }
+  },
+  "it": {
+    "headline": "Inizia ogni giorno nella Bibbia.",
+    "cta": "Scarica l'app oggi stesso",
+    "nav": [
+      {
+        "href": "https://alphaitalia.org",
+        "label": "Alpha",
+        "external": true
+      },
+      {
+        "label": "Contatti",
+        "href": "https://bibleinoneyear.org/it/faqs/ticket/"
+      },
+      {
+        "href": "https://www.htb.org/",
+        "label": "HTB Church",
+        "external": true
+      },
+      {
+        "href": "https://alphaitalia.org/the-marriage-course/",
+        "label": "The Marriage Course",
+        "external": true
+      },
+      {
+        "href": "/it/donate",
+        "label": "Dona",
+        "external": false
+      },
+      {
+        "href": "/it/faqs",
+        "label": "Domande frequenti",
+        "external": false
+      },
+      {
+        "href": "/it/privacy-policy/",
+        "label": "Privacy",
+        "external": false
+      },
+      {
+        "href": "/it/cookies/",
+        "label": "Cookie",
+        "external": false
+      },
+      {
+        "href": "/it/promote/",
+        "label": "Promuovi",
+        "external": false
+      }
+    ],
+    "social": {
+      "facebook": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "twitter": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "instagram": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "youtube": "@alpha_bnap?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer"
+    },
+    "copyright": {
+      "description": "The Bible with Nicky and Pippa Gumbel fa parte di Alpha International. Alpha International è un’organizzazione benefica registrata in Inghilterra e Galles (n. 1086179) e in Scozia (n. SC042906), nonché una società privata a responsabilità limitata registrata in Inghilterra e Galles (n. 4157379). La sede legale si trova presso HTB Brompton Road, SW7 1JA.",
+      "title": "Copyright Alpha International"
+    }
+  },
+  "fr": {
+    "headline": "Commencez chaque journée avec la Bible.",
+    "cta": "Téléchargez l'application aujourd'hui",
+    "social": {
+      "facebook": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "twitter": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "instagram": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "youtube": "@alpha_bnap?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer"
+    },
+    "nav": [
+      {
+        "href": "https://www.parcoursalpha.fr/classic",
+        "label": "Alpha",
+        "external": true
+      },
+      {
+        "href": "https://www.htb.org/",
+        "label": "HTB Church",
+        "external": true
+      },
+      {
+        "href": "https://www.parcoursalpha.fr/duo",
+        "label": "Le cours de préparation au mariage",
+        "external": true
+      },
+      {
+        "href": "/fr/donate",
+        "label": "Donner",
+        "external": false
+      },
+      {
+        "href": "/fr/faqs",
+        "label": "Support",
+        "external": false
+      },
+      {
+        "href": "/fr/politique-de-confidentialite/",
+        "label": "Confidentialité",
+        "external": false
+      },
+      {
+        "label": "Le dire aux autres",
+        "external": true,
+        "href": "https://www.parcoursalpha.fr/blog"
+      },
+      {
+        "href": "/fr/cookies/",
+        "label": "Cookies",
+        "external": false
+      },
+      {
+        "label": "Contact",
+        "href": "https://bibleinoneyear.org/fr/faqs/ticket/"
+      },
+      {
+        "href": "/fr/promote/",
+        "label": "Promote",
+        "external": false
+      }
+    ],
+    "copyright": {
+      "description": "\"Bible en 1 an\" fait partie d'Alpha International. Alpha International est une organisation caritative enregistrée en Angleterre et au Pays de Galles (n° 1086179) et en Écosse (n° SC042906), ainsi qu'une société privée à responsabilité limitée par garantie et enregistrée en Angleterre et au Pays de Galles (n° 4157379). Le siège social est situé à HTB Brompton Road SW7 1JA.",
+      "title": "Copyright Alpha International"
+    }
+  },
+  "es": {
+    "headline": "Start every day in the Bible.",
+    "cta": "Download the app today",
+    "social": {
+      "facebook": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "twitter": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "instagram": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "youtube": "@alpha_bnap?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer"
+    },
+    "copyright": {
+      "description": "La Biblia con Nicky y Pippa Gumbel es parte de Alpha International. Alpha International es una organización benéfica registrada en Inglaterra y Gales (n.º 1086179) y en Escocia (n.º SC042906) y una empresa privada limitada por garantía y registrada en Inglaterra y Gales (n.º 4157379). El domicilio social está en HTB Brompton Road SW7 1JA.",
+      "title": "Copyright Alpha International"
+    },
+    "nav": [
+      {
+        "href": "https://www.alpha.org/",
+        "label": "Alpha",
+        "external": true
+      },
+      {
+        "label": "Contact",
+        "href": "https://bibleinoneyear.org/es/faqs/ticket/"
+      },
+      {
+        "href": "https://www.htb.org/",
+        "label": "HTB Church",
+        "external": true
+      },
+      {
+        "href": "https://themarriagecourse.org/",
+        "label": "The Marriage Course",
+        "external": true
+      },
+      {
+        "href": "/en/donate",
+        "label": "Donate",
+        "external": false
+      },
+      {
+        "href": "/en/faqs",
+        "label": "FAQs",
+        "external": false
+      },
+      {
+        "href": "/en/privacy-policy/",
+        "label": "Privacy",
+        "external": false
+      },
+      {
+        "href": "/en/cookies/",
+        "label": "Cookies",
+        "external": false
+      },
+      {
+        "href": "/es/promote/",
+        "label": "Promote",
+        "external": false
+      }
+    ]
+  },
+  "zh": {
+    "headline": "Start every day in the Bible.",
+    "cta": "Download the app today",
+    "social": {
+      "facebook": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "twitter": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "instagram": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "youtube": "@alpha_bnap?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer"
+    },
+    "copyright": {
+      "description": "The Bible with Nicky & Pippa Gumbel is part of Alpha International. Alpha International is a charity registered in England & Wales (no. 1086179) and in Scotland (no. SC042906) and a private company limited by guarantee and registered in England & Wales (no. 4157379). The registered office is at HTB Brompton Road SW7 1JA.",
+      "title": "Copyright Alpha International"
+    },
+    "nav": [
+      {
+        "href": "https://www.alpha.org/",
+        "label": "Alpha",
+        "external": true
+      },
+      {
+        "label": "Contact",
+        "href": "https://bibleinoneyear.org/en/faqs/ticket/"
+      },
+      {
+        "href": "https://www.htb.org/",
+        "label": "HTB Church",
+        "external": true
+      },
+      {
+        "href": "https://themarriagecourse.org/",
+        "label": "The Marriage Course",
+        "external": true
+      },
+      {
+        "href": "/en/donate",
+        "label": "Donate",
+        "external": false
+      },
+      {
+        "href": "/en/faqs",
+        "label": "FAQs",
+        "external": false
+      },
+      {
+        "href": "/en/privacy-policy/",
+        "label": "Privacy",
+        "external": false
+      },
+      {
+        "href": "/en/cookies/",
+        "label": "Cookies",
+        "external": false
+      },
+      {
+        "href": "/zh/promote/",
+        "label": "Promote",
+        "external": false
+      }
+    ]
+  },
+  "ar": {
+    "headline": "ابدأ كل يوم في الكتاب المقدس.",
+    "cta": "قم بتنزيل التطبيق اليوم",
+    "nav": [
+      {
+        "href": "https://mena.alpha.org/",
+        "label": "ألفا",
+        "external": true
+      },
+      {
+        "label": "اتصال",
+        "href": "https://bibleinoneyear.org/ar/faqs/ticket/"
+      },
+      {
+        "href": "https://www.htb.org/",
+        "label": "كنيسة الثالوث الاقدس",
+        "external": true
+      },
+      {
+        "href": "https://themarriagecourse.org/",
+        "label": "برامج الزواج",
+        "external": true
+      },
+      {
+        "href": "/ar/donate",
+        "label": "دّعم",
+        "external": false
+      },
+      {
+        "href": "/ar/faqs",
+        "label": "اسئلة متكررة",
+        "external": false
+      },
+      {
+        "href": "/ar/privacy-policy/",
+        "label": "الخصوصية",
+        "external": false
+      },
+      {
+        "href": "/ar/cookie/",
+        "label": "تعريف الارتباط",
+        "external": false
+      },
+      {
+        "label": "Contact",
+        "href": "/ar/faqs/ticket/"
+      },
+      {
+        "href": "/ar/promote/",
+        "label": "Promote",
+        "external": false
+      }
+    ],
+    "social": {
+      "facebook": "BiOYApp",
+      "twitter": "bibleinoneyr?lang=ar",
+      "instagram": "nickygumbel",
+      "contact": "/ar/faqs/ticket/"
+    },
+    "copyright": {
+      "description": "The Bible with Nicky and Pippa Gumbel is part of Alpha International. Alpha International is a charity registered in England & Wales (no. 1086179) and in Scotland (no. SC042906) and a private company limited by guarantee and registered in England & Wales (no. 4157379). The registered office is at HTB Brompton Road SW7 1JA.",
+      "title": "Copyright Alpha International"
+    }
+  },
+  "vi": {
+    "headline": "Bắt đầu mỗi ngày trong Kinh Thánh.",
+    "cta": "Tải xuống ứng dụng ngay hôm nay",
+    "nav": [
+      {
+        "href": "https://www.alpha.org/",
+        "label": "Alpha",
+        "external": true
+      },
+      {
+        "label": "Liên hệ",
+        "href": "https://bibleinoneyear.org/vi/faqs/ticket/"
+      },
+      {
+        "href": "https://www.htb.org/",
+        "label": "HTB Church",
+        "external": true
+      },
+      {
+        "href": "https://themarriagecourse.org/",
+        "label": "The Marriage Course",
+        "external": true
+      },
+      {
+        "href": "/vi/donate",
+        "label": "Quyên tặng",
+        "external": false
+      },
+      {
+        "href": "/vi/faqs",
+        "label": "câu hỏi thường gặp",
+        "external": false
+      },
+      {
+        "href": "/vi/privacy-policy/",
+        "label": "Sự riêng tư",
+        "external": false
+      },
+      {
+        "href": "/vi/cookies/",
+        "label": "Cookies",
+        "external": false
+      },
+      {
+        "href": "/vi/promote/",
+        "label": "Promote",
+        "external": false
+      }
+    ],
+    "social": {
+      "facebook": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "twitter": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "instagram": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "youtube": "@alpha_bnap?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer"
+    },
+    "copyright": {
+      "description": "The Bible with Nicky and Pippa Gumbel  is part of Alpha International. Alpha International is a charity registered in England & Wales (no. 1086179) and in Scotland (no. SC042906) and a private company limited by guarantee and registered in England & Wales (no. 4157379). The registered office is at HTB Brompton Road SW7 1JA.",
+      "title": "Copyright Alpha International"
+    }
+  },
+  "th": {
+    "headline": "เริ่มต้นแต่ละวัน ด้วยพระคัมภีร์",
+    "cta": "ดาวน์โหลดแอพได้ตั้งแต่วันนี้",
+    "nav": [
+      {
+        "label": "อัลฟ่า (Alpha)"
+      },
+      {
+        "label": "ติดต่อ",
+        "href": "https://bibleinoneyear.org/th/faqs/ticket/"
+      },
+      {
+        "label": "HTB Church"
+      },
+      {
+        "label": "หลักสูตรคู่สมรส (The Marriage Course)"
+      },
+      {
+        "label": "ถวาย"
+      },
+      {
+        "label": "คำถามที่พบบ่อย (FAQs)",
+        "href": "/th/faqs"
+      },
+      {
+        "label": "Privacy"
+      },
+      {
+        "label": "Cookies"
+      },
+      {
+        "href": "/th/promote/",
+        "label": "Promote",
+        "external": false
+      }
+    ],
+    "copyright": {
+      "description": "The Bible with Nicky and Pippa Gumbel  is part of Alpha International. Alpha International is a charity registered in England & Wales (no. 1086179) and in Scotland (no. SC042906) and a private company limited by guarantee and registered in England & Wales (no. 4157379). The registered office is at HTB Brompton Road SW7 1JA.",
+      "title": "Copyright Alpha International"
+    }
+  },
+  "id": {
+    "headline": "Start every day in the Bible.",
+    "cta": "Download the app today",
+    "social": {
+      "facebook": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "twitter": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "instagram": "nickygumbel?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer",
+      "youtube": "@alpha_bnap?utm_source=bnapweb&utm_medium=footer&utm_campaign=footer"
+    },
+    "copyright": {
+      "description": "The Bible with Nicky and Pippa Gumbel is part of Alpha International. Alpha International is a charity registered in England & Wales (no. 1086179) and in Scotland (no. SC042906) and a private company limited by guarantee and registered in England & Wales (no. 4157379). The registered office is at HTB Brompton Road SW7 1JA.",
+      "title": "Copyright Alpha International"
+    },
+    "nav": [
+      {
+        "href": "https://www.alpha.org/",
+        "label": "Alpha",
+        "external": true
+      },
+      {
+        "label": "Contact",
+        "href": "https://bibleinoneyear.org/id/faqs/ticket/"
+      },
+      {
+        "href": "https://www.htb.org/",
+        "label": "HTB Church",
+        "external": true
+      },
+      {
+        "href": "https://themarriagecourse.org/",
+        "label": "The Marriage Course",
+        "external": true
+      },
+      {
+        "href": "/en/donate",
+        "label": "Donate",
+        "external": false
+      },
+      {
+        "href": "/en/faqs",
+        "label": "FAQs",
+        "external": false
+      },
+      {
+        "href": "/en/privacy-policy/",
+        "label": "Privacy",
+        "external": false
+      },
+      {
+        "href": "/en/cookies/",
+        "label": "Cookies",
+        "external": false
+      },
+      {
+        "href": "/id/promote/",
+        "label": "Promote",
+        "external": false
+      }
+    ]
+  }
+}

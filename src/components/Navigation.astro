@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { primaryNav } from '../data/navigation';
+import { localeFromPath, localeHref } from '../data/locales';
 
 interface Props {
 	variant: 'desktop' | 'mobile';
@@ -8,10 +9,18 @@ interface Props {
 
 const { variant } = Astro.props;
 const pathname = Astro.url.pathname;
+const locale = localeFromPath(pathname);
+
+function normalize(path: string) {
+	if (path.length > 1 && path.endsWith('/')) return path.slice(0, -1);
+	return path;
+}
 
 function isCurrent(href: string) {
-	if (href === '/') return pathname === '/';
-	return pathname === href || pathname.startsWith(`${href}/`);
+	const current = normalize(pathname);
+	const target = normalize(href);
+	if (target === `/${locale}`) return current === target;
+	return current === target || current.startsWith(`${target}/`);
 }
 
 const desktopLinkClass =
@@ -22,10 +31,11 @@ const desktopLinkClass =
 	variant === 'desktop' ? (
 		<nav class="flex w-[704px] items-center justify-between" aria-label="Primary">
 			{primaryNav.map((item) => {
-				const current = isCurrent(item.href);
+				const href = localeHref(locale, item.href);
+				const current = isCurrent(href);
 				return (
 					<a
-						href={item.href}
+						href={href}
 						aria-current={current ? 'page' : undefined}
 						class:list={[
 							desktopLinkClass,
@@ -41,16 +51,21 @@ const desktopLinkClass =
 		</nav>
 	) : (
 		<nav class="flex flex-col" aria-label="Mobile">
-			{primaryNav.map((item) => (
-				<a
-					href={item.href}
-					aria-current={isCurrent(item.href) ? 'page' : undefined}
-					class="flex min-h-11 items-center justify-between py-2.5 font-jakarta text-[17px] font-semibold leading-6 text-brick focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
-				>
-					<span>{item.label}</span>
-					<Icon name="arrow-right" class="shrink-0" />
-				</a>
-			))}
+			{
+				primaryNav.map((item) => {
+					const href = localeHref(locale, item.href);
+					return (
+						<a
+							href={href}
+							aria-current={isCurrent(href) ? 'page' : undefined}
+							class="flex min-h-11 items-center justify-between py-2.5 font-jakarta text-[17px] font-semibold leading-6 text-brick focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+						>
+							<span>{item.label}</span>
+							<Icon name="arrow-right" class="shrink-0" />
+						</a>
+					);
+				})
+			}
 		</nav>
 	)
 }
