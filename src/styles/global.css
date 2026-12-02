@@ -28,6 +28,48 @@
 	--spacing-button-gap: 10px;
 }
 
+@custom-variant header-wide {
+	:where(html[data-header='wide']) & {
+		@slot;
+	}
+	@media (width >= 80rem) {
+		:where(html:not([data-header])) & {
+			@slot;
+		}
+	}
+}
+
+@custom-variant header-compact {
+	:where(html[data-header='compact']) & {
+		@slot;
+	}
+	@media (width < 80rem) {
+		:where(html:not([data-header])) & {
+			@slot;
+		}
+	}
+}
+
+html[data-header-ready] [data-header-group] {
+	transition:
+		opacity 300ms ease-out,
+		translate 300ms ease-out,
+		visibility 300ms;
+}
+
+html[data-header-ready] [data-site-header] {
+	transition:
+		padding 300ms ease-out,
+		background-color 300ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html[data-header-ready] [data-header-group],
+	html[data-header-ready] [data-site-header] {
+		transition: none;
+	}
+}
+
 body {
 	background-color: var(--color-neutral);
 	color: var(--color-dark-gray);

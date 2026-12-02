@@ -19,27 +19,34 @@ const labels = await navigationLabels(locale);
 
 <header
 	class:list={[
-		'relative z-50 px-6 py-3 xl:py-header-y xl:pr-[43.5px] xl:pl-header-x',
-		overlay ? 'bg-neutral xl:absolute xl:inset-x-0 xl:top-0 xl:bg-transparent' : 'bg-neutral',
+		'relative z-50 overflow-x-clip px-6 py-3 header-wide:py-header-y header-wide:pr-[43.5px] header-wide:pl-header-x',
+		overlay ? 'bg-neutral header-wide:absolute header-wide:inset-x-0 header-wide:top-0 header-wide:bg-transparent' : 'bg-neutral',
 	]}
 	data-site-header
 >
 	<div class="flex items-center justify-between">
 		<a
 			href={home}
-			class="inline-flex text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red xl:h-[104px] xl:items-center"
+			class="inline-flex text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red header-wide:h-[104px] header-wide:items-center"
 			aria-label="Bible Daily From Alpha, home"
+			data-header-logo
 		>
 			<Logo id="header-logo" />
 		</a>
 
-		<div class="hidden items-center gap-8 xl:flex">
+		<div
+			class="flex w-max shrink-0 items-center gap-8 header-compact:pointer-events-none header-compact:invisible header-compact:absolute header-compact:end-6 header-compact:-translate-y-2 header-compact:opacity-0"
+			data-header-group="wide"
+		>
 			<Navigation variant="desktop" tone={overlay ? 'overlay' : 'default'} />
 			<LanguageSwitcher tone={overlay ? 'overlay' : 'default'} />
 			<Button href={appDownloadHref} arrow uppercase>{labels.downloadApp}</Button>
 		</div>
 
-		<div class="flex items-center gap-2 max-[399px]:gap-1.5 xl:hidden">
+		<div
+			class="flex items-center gap-2 max-[399px]:gap-1.5 header-wide:pointer-events-none header-wide:invisible header-wide:absolute header-wide:end-[43.5px] header-wide:translate-y-2 header-wide:opacity-0"
+			data-header-group="compact"
+		>
 			<LanguageSwitcher compact />
 			<Button href={appDownloadHref} variant="solid-red" class="max-[399px]:px-3.5">{labels.downloadNow}</Button>
 			<button
@@ -74,6 +81,31 @@ const labels = await navigationLabels(locale);
 		</div>
 	</div>
 </header>
+<script is:inline>
+	(() => {
+		const header = document.currentScript?.previousElementSibling;
+		const logo = header?.querySelector('[data-header-logo]');
+		const wideGroup = header?.querySelector('[data-header-group="wide"]');
+		if (!header || !logo || !wideGroup) return;
+		const html = document.documentElement;
+		const minimumGap = 220;
+		const widePadding = 50 + 43.5;
+		const update = () => {
+			const width = (element) => element.getBoundingClientRect().width;
+			const needed = widePadding + width(logo) + minimumGap + width(wideGroup);
+			const mode = width(html) >= needed ? 'wide' : 'compact';
+			if (html.dataset.header === mode) return;
+			html.dataset.header = mode;
+			header.dispatchEvent(new CustomEvent('header-mode', { detail: mode }));
+		};
+		update();
+		const observer = new ResizeObserver(update);
+		observer.observe(html);
+		observer.observe(wideGroup);
+		document.fonts?.ready.then(update);
+		requestAnimationFrame(() => requestAnimationFrame(() => (html.dataset.headerReady = '')));
+	})();
+</script>
 
 <script>
 	const root = document.querySelector('[data-site-header]');
@@ -106,8 +138,8 @@ const labels = await navigationLabels(locale);
 					openButton.focus();
 				}
 			});
-			window.matchMedia('(min-width: 1280px)').addEventListener('change', (event) => {
-				if (event.matches && !menu.hidden) setOpen(false);
+			root.addEventListener('header-mode', (event) => {
+				if (event instanceof CustomEvent && event.detail === 'wide' && !menu.hidden) setOpen(false);
 			});
 		}
 	}
