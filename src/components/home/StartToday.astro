@@ -68,8 +68,9 @@ const photos: { src: ImageMetadata; class: string }[] = [
 				<Button href="#plans" arrow uppercase>{cta}</Button>
 			</div>
 		</div>
-		<div class="relative w-full xl:w-auto">
-			<div class="grid grid-cols-2 grid-rows-[155px_39px_155px] gap-2 xl:grid-cols-[auto_auto] xl:grid-rows-[auto_auto] xl:gap-2.5" data-gallery>
+	
+		<div class="relative w-full xl:flex xl:w-[598px] xl:shrink-0 xl:justify-end">
+			<div class="grid grid-cols-2 grid-rows-[155px_39px_155px] gap-2 xl:shrink-0 xl:grid-cols-[auto_auto] xl:grid-rows-[auto_auto] xl:gap-2.5" data-gallery>
 				{
 					photos.map((photo, index) => (
 						<button
