@@ -217,6 +217,7 @@ const promoteLocale = z.looseObject({
 			italic: text,
 			subTitle: text,
 			cta: z.looseObject({ text: text, link: text }).nullish(),
+			ctas: z.array(z.looseObject({ text: text, link: text })).nullish(),
 			images: z.array(z.looseObject({ image: text })).nullish(),
 			imageAlts: z.array(z.string()).nullish(),
 		})

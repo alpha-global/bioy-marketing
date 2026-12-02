@@ -23,9 +23,17 @@ const eyebrow = share?.eyebrow ?? english?.eyebrow ?? '';
 const heading = share?.heading ?? english?.heading ?? '';
 const italic = share?.italic ?? english?.italic ?? '';
 const body = share?.subTitle ?? english?.subTitle ?? '';
-const cta = share?.cta?.text ?? english?.cta?.text ?? '';
-const link = share?.cta?.link ?? english?.cta?.link ?? '';
 const imageAlts = share?.imageAlts ?? english?.imageAlts ?? [];
+
+type ShareCta = { text?: string | null; link?: string | null };
+
+function shareCtas(source: { ctas?: ShareCta[] | null; cta?: ShareCta | null } | null | undefined) {
+	const list = source?.ctas?.filter((item) => item.link) ?? [];
+	if (list.length) return list;
+	return source?.cta?.link ? [source.cta] : [];
+}
+
+const ctas = shareCtas(share).length ? shareCtas(share) : shareCtas(english);
 const title = `${heading} ${italic}`.trim() || 'Share';
 ---
 
@@ -51,19 +59,25 @@ const title = `${heading} ${italic}`.trim() || 'Share';
 						{body}
 					</p>
 					{
-						link && (
-							<>
-								<div class="w-full lg:hidden">
-									<Button href={link} variant="outline-maroon" arrow uppercase spread>
-										{cta}
-									</Button>
-								</div>
-								<div class="hidden lg:block">
-									<Button href={link} variant="outline-neutral" arrow uppercase>
-										{cta}
-									</Button>
-								</div>
-							</>
+						ctas.length > 0 && (
+							<div class="flex w-full flex-col items-start gap-3">
+								{
+									ctas.map((item) => (
+										<>
+											<div class="w-full lg:hidden">
+												<Button href={item.link ?? undefined} variant="outline-maroon" arrow uppercase spread>
+													{item.text}
+												</Button>
+											</div>
+											<div class="hidden lg:block">
+												<Button href={item.link ?? undefined} variant="outline-neutral" arrow uppercase>
+													{item.text}
+												</Button>
+											</div>
+										</>
+									))
+								}
+							</div>
 						)
 					}
 				</div>

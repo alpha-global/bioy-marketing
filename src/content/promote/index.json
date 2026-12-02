@@ -15,10 +15,6 @@
     "share": {
       "title": "Teilen Sie es mit Ihrer Kirche, Freunden oder jedem, den Sie kennen.",
       "subTitle": "Dieses Werbepaket enthält Bilder und Videos, die Sie in sozialen Medien oder bei Kirchen-, Alpha-, christlichen Veranstaltungen und anderswo teilen können.",
-      "cta": {
-        "text": "Laden Sie das Werbepaket herunter",
-        "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
-      },
       "images": [
         {
           "image": "/assets/img/cs_social_nao-1_discover-1-square.png"
@@ -32,7 +28,13 @@
       ],
       "eyebrow": "Material",
       "heading": "Erzähl es",
-      "italic": "weiter"
+      "italic": "weiter",
+      "ctas": [
+        {
+          "text": "Laden Sie das Werbepaket herunter",
+          "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
+        }
+      ]
     }
   },
   "hi": {
@@ -51,10 +53,6 @@
     "share": {
       "title": "अपने चर्च, दोस्तों या अपने किसी जानने वाले के साथ साझा करें।",
       "subTitle": "इस प्रचार पैक में आपके लिए सोशल मीडिया या चर्च, अल्फ़ा, ईसाई कार्यक्रमों और अन्य जगहों पर साझा करने के लिए चित्र और वीडियो शामिल हैं।",
-      "cta": {
-        "text": "प्रोमोशनल पैक डाउनलोड करें",
-        "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
-      },
       "images": [
         {
           "image": "/assets/img/cs_social_nao-1_discover-1-square.png"
@@ -68,7 +66,13 @@
       ],
       "eyebrow": "संसाधन",
       "heading": "बात",
-      "italic": "फैलाएँ"
+      "italic": "फैलाएँ",
+      "ctas": [
+        {
+          "text": "प्रोमोशनल पैक डाउनलोड करें",
+          "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
+        }
+      ]
     }
   },
   "en": {
@@ -87,10 +91,6 @@
     "share": {
       "title": "Share with your church, friends or anyone you know.",
       "subTitle": "This promotional pack includes images and videos for you to share on social media or at church, Alpha, Christian events and elsewhere.",
-      "cta": {
-        "text": "Download promo pack now",
-        "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
-      },
       "images": [
         {
           "image": "/assets/img/cs_social_nao-1_discover-1-square.png"
@@ -110,6 +110,12 @@
         "Poster: A lot can change in a year",
         "Poster: Start where you are",
         "A woman standing on a city street"
+      ],
+      "ctas": [
+        {
+          "text": "Download promo pack now",
+          "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
+        }
       ]
     }
   },
@@ -129,10 +135,6 @@
     "share": {
       "title": "Condividi con la tua chiesa, i tuoi amici o chiunque conosci.",
       "subTitle": "Questo pacchetto promozionale include immagini e video da condividere sui social media o in chiesa, Alpha, eventi cristiani e altrove.",
-      "cta": {
-        "text": "Scarica il pacchetto promozionale",
-        "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
-      },
       "images": [
         {
           "image": "/assets/img/cs_social_nao-1_discover-1-square.png"
@@ -146,7 +148,13 @@
       ],
       "eyebrow": "Risorse",
       "heading": "Passa",
-      "italic": "parola"
+      "italic": "parola",
+      "ctas": [
+        {
+          "text": "Scarica il pacchetto promozionale",
+          "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
+        }
+      ]
     }
   },
   "fr": {
@@ -165,10 +173,6 @@
     "share": {
       "title": "Partagez avec votre église, vos amis ou toute personne que vous connaissez.",
       "subTitle": "Ce pack promotionnel comprend des images et des vidéos que vous pouvez partager sur les réseaux sociaux ou à l'église, lors d'événements Alpha, chrétiens et ailleurs.",
-      "cta": {
-        "text": "Télécharger le pack promotionnel",
-        "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
-      },
       "images": [
         {
           "image": "/assets/img/cs_social_nao-1_discover-1-square.png"
@@ -182,7 +186,13 @@
       ],
       "eyebrow": "Ressources",
       "heading": "Faites passer le",
-      "italic": "mot"
+      "italic": "mot",
+      "ctas": [
+        {
+          "text": "Télécharger le pack promotionnel",
+          "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
+        }
+      ]
     }
   },
   "es": {
@@ -201,10 +211,6 @@
     "share": {
       "title": "Comparte con tu iglesia, amigos o cualquier persona que conozcas.",
       "subTitle": "Este paquete promocional incluye imágenes y videos para compartir en las redes sociales o en la iglesia, Alpha, eventos cristianos y otros lugares.",
-      "cta": {
-        "text": "Descargar Paquete Promocional",
-        "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
-      },
       "images": [
         {
           "image": "/assets/img/cs_social_nao-1_discover-1-square.png"
@@ -218,7 +224,13 @@
       ],
       "eyebrow": "Recursos",
       "heading": "Corre la",
-      "italic": "voz"
+      "italic": "voz",
+      "ctas": [
+        {
+          "text": "Descargar Paquete Promocional",
+          "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
+        }
+      ]
     }
   },
   "zh": {
@@ -237,10 +249,6 @@
     "share": {
       "title": "与您的教会、朋友或任何您认识的人分享。",
       "subTitle": "此促销包包含图像和视频，供您在社交媒体或教堂、阿尔法、基督教活动和其他地方分享。",
-      "cta": {
-        "text": "下载促销包",
-        "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
-      },
       "images": [
         {
           "image": "/assets/img/cs_social_nao-1_discover-1-square.png"
@@ -254,7 +262,13 @@
       ],
       "eyebrow": "资源",
       "heading": "广为",
-      "italic": "传扬"
+      "italic": "传扬",
+      "ctas": [
+        {
+          "text": "下载促销包",
+          "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
+        }
+      ]
     }
   },
   "ar": {
@@ -273,10 +287,6 @@
     "share": {
       "title": "شارك مع كنيستك أو أصدقائك أو أي شخص تعرفه.",
       "subTitle": "تتضمن هذه الحزمة الترويجية صورًا ومقاطع فيديو يمكنك مشاركتها على وسائل التواصل الاجتماعي أو في الكنيسة وAlpha والمناسبات المسيحية وأماكن أخرى.",
-      "cta": {
-        "text": "تنزيل الحزمة الترويجية",
-        "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
-      },
       "images": [
         {
           "image": "/assets/img/cs_social_nao-1_discover-1-square.png"
@@ -290,7 +300,13 @@
       ],
       "eyebrow": "موارد",
       "heading": "انشر",
-      "italic": "الخبر"
+      "italic": "الخبر",
+      "ctas": [
+        {
+          "text": "تنزيل الحزمة الترويجية",
+          "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
+        }
+      ]
     }
   },
   "vi": {
@@ -309,10 +325,6 @@
     "share": {
       "title": "Chia sẻ với nhà thờ, bạn bè hoặc bất cứ ai bạn biết.",
       "subTitle": "Gói quảng cáo này bao gồm hình ảnh và video để bạn chia sẻ trên mạng xã hội hoặc tại nhà thờ, các sự kiện Alpha, Cơ đốc giáo và những nơi khác.",
-      "cta": {
-        "text": "Tải xuống gói khuyến mại",
-        "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
-      },
       "images": [
         {
           "image": "/assets/img/cs_social_nao-1_discover-1-square.png"
@@ -326,7 +338,13 @@
       ],
       "eyebrow": "Tài nguyên",
       "heading": "Lan tỏa",
-      "italic": "thông điệp"
+      "italic": "thông điệp",
+      "ctas": [
+        {
+          "text": "Tải xuống gói khuyến mại",
+          "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
+        }
+      ]
     }
   },
   "th": {
@@ -345,10 +363,6 @@
     "share": {
       "title": "แบ่งปันกับคริสตจักรของคุณ เพื่อน หรือใครก็ตามที่คุณรู้จัก",
       "subTitle": "ชุดส่งเสริมการขายนี้ประกอบด้วยรูปภาพและวิดีโอเพื่อให้คุณแบ่งปันบนโซเชียลมีเดียหรือที่โบสถ์ อัลฟ่า กิจกรรมของชาวคริสต์ และที่อื่นๆ",
-      "cta": {
-        "text": "ดาวน์โหลดชุดส่งเสริมการขาย",
-        "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
-      },
       "images": [
         {
           "image": "/assets/img/cs_social_nao-1_discover-1-square.png"
@@ -362,7 +376,13 @@
       ],
       "eyebrow": "สื่อ",
       "heading": "บอกต่อ",
-      "italic": "ให้ทั่ว"
+      "italic": "ให้ทั่ว",
+      "ctas": [
+        {
+          "text": "ดาวน์โหลดชุดส่งเสริมการขาย",
+          "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
+        }
+      ]
     }
   },
   "id": {
@@ -381,10 +401,6 @@
     "share": {
       "title": "Bagikan dengan gereja Anda, teman atau siapa pun yang Anda kenal.",
       "subTitle": "Paket promosi ini mencakup gambar dan video untuk Anda bagikan di media sosial atau di gereja, Alpha, acara Kristen, dan di tempat lain.",
-      "cta": {
-        "text": "Unduh Paket Promosi",
-        "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
-      },
       "images": [
         {
           "image": "/assets/img/cs_social_nao-1_discover-1-square.png"
@@ -398,7 +414,13 @@
       ],
       "eyebrow": "Materi",
       "heading": "Sebarkan",
-      "italic": "kabarnya"
+      "italic": "kabarnya",
+      "ctas": [
+        {
+          "text": "Unduh Paket Promosi",
+          "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
+        }
+      ]
     }
   }
 }
