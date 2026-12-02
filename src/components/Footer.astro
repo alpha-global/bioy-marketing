@@ -1,0 +1,55 @@
+---
+import Button from './Button.astro';
+import Logo from './Logo.astro';
+import {
+	appDownloadHref,
+	bibleSocietyCitation,
+	footerColumns,
+	legalLinks,
+} from '../data/navigation';
+
+const [privacy, terms] = legalLinks;
+---
+
+<footer class="border-t border-neutral bg-black px-6 py-[50px] text-neutral xl:p-header-x">
+	<div class="grid grid-cols-2 gap-x-3.5 gap-y-5 xl:grid-cols-3 xl:gap-12">
+		<div class="col-span-2 flex items-center justify-between xl:col-span-1 xl:h-[308px] xl:flex-col xl:items-start">
+			<Logo id="footer-logo" class="text-neutral" />
+			<Button href={appDownloadHref} variant="outline-neutral" uppercase>Download the app</Button>
+		</div>
+		{
+			footerColumns.map((column) => (
+				<ul class="flex flex-col gap-[5px] xl:gap-4">
+					{column.map((item) => (
+						<li>
+							<a
+								class="block font-jakarta text-sm font-normal leading-[23px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral xl:p-2.5 xl:leading-normal"
+								href={item.href}
+							>
+								{item.label}
+							</a>
+						</li>
+					))}
+				</ul>
+			))
+		}
+	</div>
+	<div class="mt-5 h-px w-full bg-neutral xl:mt-8"></div>
+	<p class="mt-5 text-left font-jakarta text-xs font-normal leading-normal xl:text-right">
+		<a
+			class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral"
+			href={privacy.href}>{privacy.label}</a
+		>
+		<span class="xl:hidden"> · </span>
+		<span class="hidden xl:inline"> - </span>
+		<a
+			class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral"
+			href={terms.href}>{terms.label}</a
+		>
+	</p>
+	<p class="mt-5 max-w-[534px] font-jakarta text-[11px] font-medium leading-[1.65] xl:text-[9px]">
+		<a class="underline" href={bibleSocietyCitation.href} target="_blank" rel="noreferrer">
+			{bibleSocietyCitation.label}
+		</a>
+	</p>
+</footer>

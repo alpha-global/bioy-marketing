@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+import { primaryNav } from '../data/navigation';
+
+interface Props {
+	variant: 'desktop' | 'mobile';
+}
+
+const { variant } = Astro.props;
+const pathname = Astro.url.pathname;
+
+function isCurrent(href: string) {
+	if (href === '/') return pathname === '/';
+	return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+const desktopLinkClass =
+	'inline-flex items-center justify-center font-jakarta text-[14px] leading-normal transition-[color,font-size,font-weight] duration-300 ease-out motion-reduce:transition-none hover:text-[20px] hover:text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red';
+---
+
+{
+	variant === 'desktop' ? (
+		<nav class="flex w-[704px] items-center justify-between" aria-label="Primary">
+			{primaryNav.map((item) => {
+				const current = isCurrent(item.href);
+				return (
+					<a
+						href={item.href}
+						aria-current={current ? 'page' : undefined}
+						class:list={[
+							desktopLinkClass,
+							current
+								? 'p-2.5 text-[20px] font-extrabold text-red'
+								: 'p-2.5 font-normal text-black hover:font-semibold',
+						]}
+					>
+						{item.label}
+					</a>
+				);
+			})}
+		</nav>
+	) : (
+		<nav class="flex flex-col" aria-label="Mobile">
+			{primaryNav.map((item) => (
+				<a
+					href={item.href}
+					aria-current={isCurrent(item.href) ? 'page' : undefined}
+					class="flex min-h-11 items-center justify-between py-2.5 font-jakarta text-[17px] font-semibold leading-6 text-brick focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+				>
+					<span>{item.label}</span>
+					<Icon name="arrow-right" class="shrink-0" />
+				</a>
+			))}
+		</nav>
+	)
+}

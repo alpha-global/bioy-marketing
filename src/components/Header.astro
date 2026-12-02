@@ -1,0 +1,96 @@
+---
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import Navigation from './Navigation.astro';
+import { appDownloadHref } from '../data/navigation';
+---
+
+<header class="bg-neutral px-6 py-3 xl:py-header-y xl:pr-[43.5px] xl:pl-header-x" data-site-header>
+	<div class="flex items-center justify-between">
+		<a
+			href="/"
+			class="inline-flex text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red xl:h-[104px] xl:items-center"
+			aria-label="Bible Daily From Alpha, home"
+		>
+			<Logo id="header-logo" />
+		</a>
+
+		<div class="hidden items-center gap-8 xl:flex">
+			<Navigation variant="desktop" />
+			<Button variant="outline-black" uppercase>EN</Button>
+			<Button href={appDownloadHref} arrow uppercase>Download the app</Button>
+		</div>
+
+		<div class="flex items-center gap-2 xl:hidden">
+			<Button href={appDownloadHref} variant="solid-red">Download now</Button>
+			<button
+				type="button"
+				class="inline-flex h-11 w-[70px] items-center justify-center rounded-full border border-red text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+				data-menu-open
+				aria-expanded="false"
+				aria-controls="site-menu"
+			>
+				<Icon name="menu" />
+				<span class="sr-only">Menu</span>
+			</button>
+		</div>
+	</div>
+
+	<div id="site-menu" class="fixed inset-0 z-50 overflow-y-auto bg-neutral" data-menu hidden>
+		<div class="mx-auto flex w-full max-w-[390px] flex-col gap-[7px] p-6">
+			<div class="flex items-center justify-between">
+				<a href="/" class="text-red" aria-label="Bible Daily From Alpha, home">
+					<Logo id="menu-logo" />
+				</a>
+				<button
+					type="button"
+					class="inline-flex min-h-11 items-center rounded-full border border-red px-[15px] py-[11px] font-jakarta text-[14px] font-semibold leading-[19px] text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+					data-menu-close
+				>
+					Close
+				</button>
+			</div>
+			<div class="h-px w-full bg-[#d9c7bc]"></div>
+			<Navigation variant="mobile" />
+		</div>
+	</div>
+</header>
+
+<script>
+	const root = document.querySelector('[data-site-header]');
+	if (root instanceof HTMLElement) {
+		const openButton = root.querySelector('[data-menu-open]');
+		const closeButton = root.querySelector('[data-menu-close]');
+		const menu = root.querySelector('[data-menu]');
+		if (
+			openButton instanceof HTMLButtonElement &&
+			closeButton instanceof HTMLButtonElement &&
+			menu instanceof HTMLElement
+		) {
+			const setOpen = (open: boolean) => {
+				menu.hidden = !open;
+				openButton.setAttribute('aria-expanded', String(open));
+				document.body.style.overflow = open ? 'hidden' : '';
+			};
+
+			openButton.addEventListener('click', () => {
+				setOpen(true);
+				closeButton.focus();
+			});
+			closeButton.addEventListener('click', () => {
+				setOpen(false);
+				openButton.focus();
+			});
+			document.addEventListener('keydown', (event) => {
+				if (event.key === 'Escape' && !menu.hidden) {
+					setOpen(false);
+					openButton.focus();
+				}
+			});
+			window.matchMedia('(min-width: 1280px)').addEventListener('change', (event) => {
+				if (event.matches && !menu.hidden) setOpen(false);
+			});
+		}
+	}
+</script>
