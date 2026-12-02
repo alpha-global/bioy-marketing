@@ -25,10 +25,7 @@ const home = localeHref(localeFromPath(Astro.url.pathname), '/');
 	<div class="flex items-center justify-between">
 		<a
 			href={home}
-			class:list={[
-				'inline-flex text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red xl:h-[104px] xl:items-center',
-				overlay && 'xl:text-neutral',
-			]}
+			class="inline-flex text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red xl:h-[104px] xl:items-center"
 			aria-label="Bible Daily From Alpha, home"
 		>
 			<Logo id="header-logo" />

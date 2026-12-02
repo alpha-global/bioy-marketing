@@ -16,20 +16,26 @@ const { title, italic, cta, imageAlt } = Astro.props;
 
 <div class="relative">
 	<section class="relative isolate flex h-[500px] items-center justify-center overflow-hidden px-6 xl:h-[844px]">
+		<!--
+			Desktop crop from the 1440px Figma frame: the photo is 3543px wide, offset -1372px/-1638px.
+			The offset is measured from the centred 1440px frame so wider screens keep the same crop.
+		-->
 		<Image
 			src={heroPhoto}
 			alt={imageAlt}
-			widths={[780, 1440, 2000]}
-			sizes="100vw"
-			class="absolute inset-0 h-full w-full object-cover object-[center_35%]"
+			widths={[780, 1440, 2000, 2732]}
+			sizes="(min-width: 1280px) 2732px, 100vw"
+			loading="eager"
+			fetchpriority="high"
+			class="absolute inset-0 h-full w-full object-cover xl:inset-auto xl:top-[-1638px] xl:left-[calc(50%-2092px)] xl:h-auto xl:w-[3543px] xl:max-w-none"
 		/>
-		<div class="absolute inset-0 bg-black/40" aria-hidden="true"></div>
-		<div class="relative z-10 flex max-w-[944px] flex-col items-center gap-8 text-center text-neutral xl:gap-10 xl:pt-16">
+		<div class="absolute inset-0 bg-black/[0.38]" aria-hidden="true"></div>
+		<div class="relative z-10 flex w-full max-w-[944px] flex-col items-center gap-[18px] text-center text-neutral xl:gap-[41px] xl:pt-[144px]">
 			<h1 class="flex flex-col items-center">
-				<span class="font-oswald text-[40px] font-bold uppercase leading-none tracking-[-0.08em] sm:text-[64px] xl:text-[80px]">
+				<span class="font-oswald text-[55px] font-bold uppercase leading-[59px] tracking-[-0.06em] xl:text-[143px] xl:leading-none">
 					{title}
 				</span>
-				<span class="font-instrument text-[64px] italic leading-[0.79] tracking-[-0.08em] sm:text-[88px] xl:text-[110px]">
+				<span class="font-instrument text-[65px] italic leading-[68px] xl:text-[162px] xl:leading-[0.92]">
 					{italic}
 				</span>
 			</h1>
@@ -37,7 +43,7 @@ const { title, italic, cta, imageAlt } = Astro.props;
 		</div>
 	</section>
 	<Sticker
-		class="top-[72%] end-[8%] z-10 hidden xl:block"
+		class="end-[17%] bottom-[-89px] z-10 hidden xl:block"
 		width={164}
 		height={178}
 		rotate={-19.12}

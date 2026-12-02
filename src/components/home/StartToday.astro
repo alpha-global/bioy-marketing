@@ -19,52 +19,100 @@ interface Props {
 
 const { eyebrow, heading, italic, body, cta, imageAlts } = Astro.props;
 
+// Mobile is two columns (155 + 202 and 202 + 155), so it uses three grid rows.
+// Desktop is two rows of 294px-wide photos; a photo grows by about 7% when hovered or pressed.
 const photos: { src: ImageMetadata; class: string }[] = [
-	{ src: reader, class: 'h-[155px] self-end xl:h-[320px]' },
-	{ src: year, class: 'h-[202px] self-end xl:h-[390px]' },
-	{ src: hands, class: 'h-[202px] self-start xl:h-[406px]' },
-	{ src: city, class: 'h-[155px] self-start xl:h-[320px]' },
+	{
+		src: reader,
+		class:
+			'col-start-1 row-start-1 xl:h-[320px] xl:self-end xl:hover:h-[342px] xl:hover:w-[315px] xl:aria-pressed:h-[342px] xl:aria-pressed:w-[315px]',
+	},
+	{
+		src: year,
+		class:
+			'col-start-2 row-span-2 row-start-1 xl:row-span-1 xl:h-[390px] xl:self-end xl:hover:h-[417px] xl:hover:w-[315px] xl:aria-pressed:h-[417px] xl:aria-pressed:w-[315px]',
+	},
+	{
+		src: hands,
+		class:
+			'col-start-1 row-span-2 row-start-2 xl:row-span-1 xl:h-[406px] xl:self-start xl:hover:h-[434px] xl:hover:w-[315px] xl:aria-pressed:h-[434px] xl:aria-pressed:w-[315px]',
+	},
+	{
+		src: city,
+		class:
+			'col-start-2 row-start-3 xl:row-start-2 xl:h-[320px] xl:self-start xl:hover:h-[342px] xl:hover:w-[315px] xl:aria-pressed:h-[342px] xl:aria-pressed:w-[315px]',
+	},
 ];
 ---
 
-<section class="relative px-6 py-12 xl:px-28 xl:py-[50px]">
-	<div class="mx-auto flex w-full max-w-page flex-col items-center gap-10 xl:flex-row xl:gap-10">
-		<div class="flex w-full flex-col gap-6 xl:max-w-[534px] xl:flex-1">
-			<div class="text-brick">
-				<p class="text-eyebrow text-red">{eyebrow}</p>
-				<h2 class="mt-2 flex flex-col">
-					<span class="font-oswald text-[40px] font-bold uppercase leading-none tracking-[-0.08em] xl:text-[80px]">
+<section class="relative px-6 py-[50px] xl:px-28 xl:py-[100px]">
+	<div class="mx-auto flex w-full max-w-page flex-col gap-[18px] xl:min-h-[936px] xl:flex-row xl:items-center xl:justify-between xl:gap-10">
+		<div class="flex w-full flex-col gap-[18px] xl:max-w-[534px] xl:gap-6">
+			<div class="flex flex-col gap-[18px] text-brick xl:gap-2">
+				<p class="font-oswald text-[15px] font-bold uppercase leading-5 tracking-[-0.01em] text-red xl:text-eyebrow">
+					{eyebrow}
+				</p>
+				<h2 class="flex flex-col">
+					<span class="font-oswald text-[52px] font-bold uppercase leading-[56px] tracking-[-0.06em] xl:text-[80px] xl:leading-none xl:tracking-[-0.08em]">
 						{heading}
 					</span>
-					<span class="font-instrument text-[56px] italic leading-[0.79] tracking-[-0.08em] xl:text-[110px]">
+					<span class="font-instrument text-[62px] italic leading-[65px] xl:text-[110px] xl:leading-[0.79] xl:tracking-[-0.08em]">
 						{italic}
 					</span>
 				</h2>
 			</div>
-			<div class="flex flex-col gap-4 text-body-large text-brick">
-				{body.map((paragraph) => <p>{paragraph}</p>)}
+			<div class="flex flex-col items-start gap-[18px] xl:gap-[58px]">
+				<div class="flex flex-col gap-[26px] font-jakarta text-base font-medium leading-[26px] text-brick xl:gap-[33px] xl:text-body-large">
+					{body.map((paragraph) => <p>{paragraph}</p>)}
+				</div>
+				<Button href="#plans" arrow uppercase>{cta}</Button>
 			</div>
-			<Button href="#plans" arrow uppercase>{cta}</Button>
 		</div>
-		<div class="grid w-full grid-cols-2 gap-2.5 xl:w-auto xl:max-w-[608px]">
-			{
-				photos.map((photo, index) => (
-					<Image
-						src={photo.src}
-						alt={imageAlts[index] ?? ''}
-						width={294}
-						height={406}
-						class:list={['w-full rounded-lg object-cover', photo.class]}
-					/>
-				))
-			}
+		<div class="relative w-full xl:w-auto">
+			<div class="grid grid-cols-2 grid-rows-[155px_39px_155px] gap-2 xl:grid-cols-[auto_auto] xl:grid-rows-[auto_auto] xl:gap-2.5" data-gallery>
+				{
+					photos.map((photo, index) => (
+						<button
+							type="button"
+							aria-pressed="false"
+							class:list={[
+								'relative h-full w-full overflow-hidden rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red xl:w-[294px] xl:justify-self-end xl:transition-[width,height] xl:duration-300 xl:ease-out motion-reduce:transition-none',
+								photo.class,
+							]}
+							data-gallery-item
+						>
+							<Image
+								src={photo.src}
+								alt={imageAlts[index] ?? ''}
+								width={630}
+								height={870}
+								class="absolute inset-0 h-full w-full object-cover"
+							/>
+						</button>
+					))
+				}
+			</div>
+			<Sticker
+				class="end-[28px] bottom-[-20px] z-10 hidden xl:block"
+				width={81}
+				height={97}
+				rotate={-19.12}
+				crop={{ width: '871.84%', height: '554.5%', left: '-561.17%', top: '-188.85%' }}
+			/>
 		</div>
 	</div>
-	<Sticker
-		class="end-[4%] bottom-8 z-10 hidden xl:block"
-		width={81}
-		height={97}
-		rotate={-19.12}
-		crop={{ width: '871.84%', height: '554.5%', left: '-561.17%', top: '-188.85%' }}
-	/>
 </section>
+
+<script>
+	// Pressing a photo keeps it expanded; pressing it again, or another photo, lets it go.
+	document.querySelectorAll('[data-gallery]').forEach((gallery) => {
+		const items = gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-item]');
+		items.forEach((item) => {
+			item.addEventListener('click', () => {
+				const pressed = item.getAttribute('aria-pressed') === 'true';
+				items.forEach((other) => other.setAttribute('aria-pressed', 'false'));
+				item.setAttribute('aria-pressed', String(!pressed));
+			});
+		});
+	});
+</script>

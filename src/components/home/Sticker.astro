@@ -13,8 +13,8 @@ const { class: className, width, height, crop, rotate = 0 } = Astro.props;
 ---
 
 <div
-	class:list={['pointer-events-none absolute overflow-hidden', className]}
-	style={`width:${width}px;height:${height}px;transform:rotate(${rotate}deg)`}
+	class:list={['pointer-events-none absolute overflow-hidden [rotate:var(--sticker-rotate)]', className]}
+	style={`width:${width}px;height:${height}px;--sticker-rotate:${rotate}deg`}
 	aria-hidden="true"
 >
 	<img

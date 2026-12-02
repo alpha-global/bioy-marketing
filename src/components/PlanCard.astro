@@ -11,21 +11,34 @@ interface Props {
 	body: string;
 	actionLabel: string;
 	actionHref: string;
+	class?: string;
 }
 
-const { image, imageAlt, title, italic, body, actionLabel, actionHref } = Astro.props;
+const { image, imageAlt, title, italic, body, actionLabel, actionHref, class: className } = Astro.props;
 ---
 
-<article class="flex flex-col overflow-hidden rounded-xl border border-blue bg-neutral">
-	<Image src={image} alt={imageAlt} width={684} height={414} class="h-[207px] w-full object-cover" />
-	<div class="flex flex-col gap-[14px] p-[17px] text-brick">
+<!-- Mobile stacks the title and stretches the button; desktop (xl) is the compact 322 × 595 card. -->
+<article
+	class:list={[
+		'flex flex-col overflow-hidden rounded-xl border border-blue bg-neutral xl:h-[595px] xl:rounded-[6px] xl:border-[0.5px] xl:pb-[5px]',
+		className,
+	]}
+>
+	<Image
+		src={image}
+		alt={imageAlt}
+		width={684}
+		height={452}
+		class="h-[207px] w-full shrink-0 object-cover xl:h-[226px]"
+	/>
+	<div class="flex flex-col gap-[14px] p-[17px] text-brick xl:flex-1 xl:gap-[18px] xl:p-5">
 		<h3>
-			<span class="block font-oswald text-[39px] font-bold uppercase leading-[43px] tracking-[-2.34px]">
-				{title}
+			<span class="block font-oswald text-[39px] font-bold uppercase leading-[43px] tracking-[-2.34px] xl:inline xl:text-[43px] xl:leading-none xl:tracking-[-0.06em]">
+				{title}{' '}
 			</span>
-			<span class="block font-instrument text-[49px] italic leading-[52px]">{italic}</span>
+			<span class="block font-instrument text-[49px] italic leading-[52px] xl:inline xl:text-[50px] xl:leading-none xl:tracking-[-0.06em]">{italic}</span>
 		</h3>
-		<p class="font-jakarta text-[15px] font-medium leading-6">{body}</p>
-		<Button href={actionHref} arrow uppercase spread>{actionLabel}</Button>
+		<p class="font-jakarta text-[15px] font-medium leading-6 xl:flex-1 xl:text-xs xl:leading-[1.65]">{body}</p>
+		<Button href={actionHref} arrow uppercase spread class="xl:w-auto xl:self-end xl:justify-center">{actionLabel}</Button>
 	</div>
 </article>
