@@ -15,23 +15,23 @@ const { title, italic, cta, imageAlt } = Astro.props;
 ---
 
 <div class="relative">
-	<section class="relative isolate flex h-[500px] items-center justify-center overflow-hidden px-6 xl:h-[844px]">
+	<section class="relative isolate flex h-[500px] items-center justify-center overflow-hidden px-6 lg:h-[844px]">
 		<Image
 			src={heroPhoto}
 			alt={imageAlt}
 			widths={[780, 1440, 2000, 2732]}
-			sizes="(min-width: 1280px) 2732px, 100vw"
+			sizes="(min-width: 1024px) 2732px, 100vw"
 			loading="eager"
 			fetchpriority="high"
-			class="absolute inset-0 h-full w-full object-cover xl:inset-auto xl:top-[-1638px] xl:left-[calc(50%-2092px)] xl:h-auto xl:w-[3543px] xl:max-w-none"
+			class="absolute inset-0 h-full w-full object-cover lg:inset-auto lg:top-[-1638px] lg:left-[calc(50%-2092px)] lg:h-auto lg:w-[3543px] lg:max-w-none"
 		/>
 		<div class="absolute inset-0 bg-black/[0.38]" aria-hidden="true"></div>
-		<div class="relative z-10 flex w-full max-w-[944px] flex-col items-center gap-[18px] text-center text-neutral xl:gap-[41px] xl:pt-[144px]">
+		<div class="relative z-10 flex w-full max-w-[944px] flex-col items-center gap-[18px] text-center text-neutral lg:gap-[41px] xl:pt-[144px]">
 			<h1 class="flex flex-col items-center">
-				<span class="font-oswald text-[55px] font-bold uppercase leading-[59px] tracking-[-0.06em] xl:text-[143px] xl:leading-none">
+				<span class="font-oswald text-[55px] font-bold uppercase leading-[59px] tracking-[-0.06em] lg:text-[143px] lg:leading-none">
 					{title}
 				</span>
-				<span class="font-instrument text-[65px] italic leading-[68px] xl:text-[162px] xl:leading-[0.92]">
+				<span class="font-instrument text-[65px] italic leading-[68px] lg:text-[162px] lg:leading-[0.92]">
 					{italic}
 				</span>
 			</h1>
@@ -39,7 +39,7 @@ const { title, italic, cta, imageAlt } = Astro.props;
 		</div>
 	</section>
 	<Sticker
-		class="end-[17%] bottom-[-89px] z-10 hidden xl:block"
+		class="end-[17%] bottom-[-89px] z-10 hidden lg:block"
 		width={164}
 		height={178}
 		rotate={-19.12}

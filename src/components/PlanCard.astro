@@ -19,7 +19,7 @@ const { image, imageAlt, title, italic, body, actionLabel, actionHref, class: cl
 
 <article
 	class:list={[
-		'flex flex-col overflow-hidden rounded-xl border border-blue bg-neutral xl:h-[595px] xl:rounded-[6px] xl:border-[0.5px] xl:pb-[5px]',
+		'flex flex-col overflow-hidden rounded-xl border border-blue bg-neutral lg:h-[595px] lg:rounded-[6px] lg:border-[0.5px] lg:pb-[5px]',
 		className,
 	]}
 >
@@ -28,16 +28,16 @@ const { image, imageAlt, title, italic, body, actionLabel, actionHref, class: cl
 		alt={imageAlt}
 		width={684}
 		height={452}
-		class="h-[207px] w-full shrink-0 object-cover xl:h-[226px]"
+		class="h-[207px] w-full shrink-0 object-cover lg:h-[226px]"
 	/>
-	<div class="flex flex-col gap-[14px] p-[17px] text-brick xl:flex-1 xl:gap-[18px] xl:p-5">
+	<div class="flex flex-col gap-[14px] p-[17px] text-brick lg:flex-1 lg:gap-[18px] lg:p-5">
 		<h3>
-			<span class="block font-oswald text-[39px] font-bold uppercase leading-[43px] tracking-[-2.34px] xl:inline xl:text-[43px] xl:leading-none xl:tracking-[-0.06em]">
+			<span class="block font-oswald text-[39px] font-bold uppercase leading-[43px] tracking-[-2.34px] lg:inline lg:text-[43px] lg:leading-none lg:tracking-[-0.06em]">
 				{title}{' '}
 			</span>
-			<span class="block font-instrument text-[49px] italic leading-[52px] xl:inline xl:text-[50px] xl:leading-none xl:tracking-[-0.06em]">{italic}</span>
+			<span class="block font-instrument text-[49px] italic leading-[52px] lg:inline lg:text-[50px] lg:leading-none lg:tracking-[-0.06em]">{italic}</span>
 		</h3>
-		<p class="font-jakarta text-[15px] font-medium leading-6 xl:flex-1 xl:text-xs xl:leading-[1.65]">{body}</p>
-		<Button href={actionHref} arrow uppercase spread class="xl:w-auto xl:self-end xl:justify-center">{actionLabel}</Button>
+		<p class="font-jakarta text-[15px] font-medium leading-6 lg:flex-1 lg:text-xs lg:leading-[1.65]">{body}</p>
+		<Button href={actionHref} arrow uppercase spread class="lg:w-auto lg:self-end lg:justify-center">{actionLabel}</Button>
 	</div>
 </article>

@@ -16,29 +16,29 @@ interface Props {
 const { eyebrow, heading, italic, body, cta, imageAlt } = Astro.props;
 ---
 
-<section id="download" class="bg-blue px-6 py-[50px] xl:px-0 xl:py-0">
-	<div class="mx-auto flex w-full max-w-page flex-col gap-[18px] xl:h-[872px] xl:flex-row-reverse xl:items-center xl:gap-0">
-		<div class="flex flex-col items-start gap-[18px] xl:flex-1 xl:gap-7 xl:pl-[72px]">
-			<div class="flex flex-col gap-[18px] xl:gap-2">
-				<p class="font-oswald text-[15px] font-bold uppercase leading-5 tracking-[-0.01em] text-brick xl:text-eyebrow">
+<section id="download" class="bg-blue px-6 py-[50px] lg:px-0 lg:py-0">
+	<div class="desktop-fit mx-auto flex w-full max-w-page flex-col gap-[18px] lg:h-[872px] lg:flex-row-reverse lg:items-center lg:gap-0">
+		<div class="flex flex-col items-start gap-[18px] lg:flex-1 lg:gap-7 lg:pl-[72px]">
+			<div class="flex flex-col gap-[18px] lg:gap-2">
+				<p class="font-oswald text-[15px] font-bold uppercase leading-5 tracking-[-0.01em] text-brick lg:text-eyebrow">
 					{eyebrow}
 				</p>
-				<h2 class="flex flex-col text-red xl:block xl:max-w-[534px] xl:text-neutral">
-					<span class="font-oswald text-[44px] font-bold uppercase leading-[48px] tracking-[-0.06em] xl:inline xl:text-[80.65px] xl:leading-none xl:tracking-[-0.08em]">
+				<h2 class="flex flex-col text-red lg:block lg:max-w-[534px] lg:text-neutral">
+					<span class="font-oswald text-[44px] font-bold uppercase leading-[48px] tracking-[-0.06em] lg:inline lg:text-[80.65px] lg:leading-none lg:tracking-[-0.08em]">
 						{heading}{' '}
 					</span>
-					<span class="font-instrument text-[54px] italic leading-[57px] xl:inline xl:text-[110px] xl:leading-[0.79] xl:tracking-[-0.08em]">
+					<span class="font-instrument text-[54px] italic leading-[57px] lg:inline lg:text-[110px] lg:leading-[0.79] lg:tracking-[-0.08em]">
 						{italic}
 					</span>
 				</h2>
 			</div>
-			<p class="max-w-[534px] font-jakarta text-base font-medium leading-[26px] text-brick xl:text-body-large">{body}</p>
+			<p class="max-w-[534px] font-jakarta text-base font-medium leading-[26px] text-brick lg:text-body-large">{body}</p>
 			<Button
 				href={appDownloadHref}
 				variant="outline-maroon"
 				arrow
 				uppercase
-				class="xl:border-neutral xl:text-neutral"
+				class="lg:border-neutral lg:text-neutral"
 			>
 				{cta}
 			</Button>
@@ -47,8 +47,8 @@ const { eyebrow, heading, italic, body, cta, imageAlt } = Astro.props;
 			src={photo}
 			alt={imageAlt}
 			widths={[718, 1436]}
-			sizes="(min-width: 1280px) 718px, 100vw"
-			class="h-[330px] w-full rounded-lg object-cover xl:h-[784px] xl:w-[718px] xl:shrink-0 xl:self-end xl:rounded-none xl:rounded-t-[11px]"
+			sizes="(min-width: 1024px) 718px, 100vw"
+			class="h-[330px] w-full rounded-lg object-cover lg:h-[784px] lg:w-[718px] lg:shrink-0 lg:self-end lg:rounded-none lg:rounded-t-[11px]"
 		/>
 	</div>
 </section>

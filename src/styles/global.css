@@ -160,3 +160,12 @@ body {
 	line-height: 1.5;
 	letter-spacing: 0;
 }
+
+@utility desktop-fit {
+	@media (width >= 64rem) and (width < 72rem) {
+		zoom: 0.78;
+	}
+	@media (width >= 72rem) and (width < 80rem) {
+		zoom: 0.88;
+	}
+}

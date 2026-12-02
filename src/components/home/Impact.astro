@@ -21,32 +21,32 @@ interface Props {
 }
 
 const props = Astro.props;
-const italic = 'font-instrument text-[31px] italic normal-case tracking-normal xl:text-[60px] xl:tracking-[-0.06em]';
+const italic = 'font-instrument text-[31px] italic normal-case tracking-normal lg:text-[60px] lg:tracking-[-0.06em]';
 ---
 
-<section class="px-6 py-[50px] xl:px-28">
-	<div class="mx-auto grid w-full max-w-page grid-cols-1 gap-3 xl:grid-cols-[466fr_381fr_337fr] xl:grid-rows-[404px_174px] xl:gap-4">
-		<article class="group relative flex flex-col justify-center overflow-hidden rounded-xl px-[22px] pt-[34px] pb-[51px] text-neutral xl:row-span-2 xl:h-[594px] xl:justify-start xl:rounded-3xl xl:p-7">
+<section class="px-6 py-[50px] lg:px-12 xl:px-28">
+	<div class="desktop-fit mx-auto grid w-full max-w-page grid-cols-1 gap-3 lg:grid-cols-[466fr_381fr_337fr] lg:grid-rows-[404px_174px] lg:gap-4">
+		<article class="group relative flex flex-col justify-center overflow-hidden rounded-xl px-[22px] pt-[34px] pb-[51px] text-neutral lg:row-span-2 lg:h-[594px] lg:justify-start lg:rounded-3xl lg:p-7">
 			<Image
 				src={impactPhoto}
 				alt={props.photoAlt}
 				widths={[400, 800, 1100]}
-				sizes="(min-width: 1280px) 1025px, 100vw"
-				class="absolute inset-0 h-full w-full object-cover xl:inset-auto xl:top-[-66.79%] xl:left-[-9.93%] xl:h-[285.47%] xl:w-[220.04%] xl:max-w-none"
+				sizes="(min-width: 1024px) 1025px, 100vw"
+				class="absolute inset-0 h-full w-full object-cover lg:inset-auto lg:top-[-66.79%] lg:left-[-9.93%] lg:h-[285.47%] lg:w-[220.04%] lg:max-w-none"
 			/>
 			<div class="absolute inset-0 bg-black/[0.41]" aria-hidden="true"></div>
 			<Sticker
-				class="-end-5 -top-4 z-10 hidden opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none xl:block"
+				class="-end-5 -top-4 z-10 hidden opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none lg:block"
 				width={123}
 				height={133}
 				rotate={-20}
 				crop={{ width: '574.8%', height: '403%', left: '-237.4%', top: '-302.6%' }}
 			/>
-			<div class="relative flex flex-col gap-1.5 xl:gap-0">
-				<p class="font-instrument text-[98px] italic leading-[96px] xl:flex xl:h-[317px] xl:items-center xl:text-[216px] xl:leading-[1.18]">
+			<div class="relative flex flex-col gap-1.5 lg:gap-0">
+				<p class="font-instrument text-[98px] italic leading-[96px] lg:flex lg:h-[317px] lg:items-center lg:text-[216px] lg:leading-[1.18]">
 					{props.stat}
 				</p>
-				<p class="font-oswald text-[22px] font-semibold uppercase leading-[27px] tracking-[-0.02em] xl:h-[208px] xl:text-[42px] xl:leading-[0.83] xl:tracking-[-0.06em]">
+				<p class="font-oswald text-[22px] font-semibold uppercase leading-[27px] tracking-[-0.02em] lg:h-[208px] lg:text-[42px] lg:leading-[0.83] lg:tracking-[-0.06em]">
 					{props.statBefore}{' '}
 					<span class={italic}>{props.statEmphasis}</span>
 					<br />
@@ -56,30 +56,30 @@ const italic = 'font-instrument text-[31px] italic normal-case tracking-normal x
 			</div>
 		</article>
 
-		<article class="flex flex-col gap-3 rounded-xl bg-blue p-5 text-brick xl:h-[404px] xl:justify-between xl:rounded-3xl xl:p-7">
-			<p class="font-oswald text-[26px] font-bold uppercase leading-8 xl:text-[55px] xl:leading-none xl:tracking-[-0.06em]">
+		<article class="flex flex-col gap-3 rounded-xl bg-blue p-5 text-brick lg:h-[404px] lg:justify-between lg:rounded-3xl lg:p-7">
+			<p class="font-oswald text-[26px] font-bold uppercase leading-8 lg:text-[55px] lg:leading-none lg:tracking-[-0.06em]">
 				“{props.quote}”
 			</p>
-			<p class="font-jakarta text-sm font-medium leading-[21px] xl:text-body">{props.attribution}</p>
+			<p class="font-jakarta text-sm font-medium leading-[21px] lg:text-body">{props.attribution}</p>
 		</article>
 
-		<article class="group relative flex flex-col overflow-hidden rounded-xl bg-red p-5 text-neutral xl:col-start-3 xl:row-span-2 xl:row-start-1 xl:h-[594px] xl:items-center xl:gap-4 xl:rounded-3xl xl:p-7">
-			<div class="flex flex-col xl:w-full xl:flex-1 xl:origin-top-left xl:transition-transform xl:duration-300 xl:group-hover:scale-[1.03] motion-reduce:transition-none">
-				<p class="font-instrument text-[86px] italic leading-[87px] xl:pt-8 xl:text-[133px] xl:leading-[0.46]">
+		<article class="group relative flex flex-col overflow-hidden rounded-xl bg-red p-5 text-neutral lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:h-[594px] lg:items-center lg:gap-4 lg:rounded-3xl lg:p-7">
+			<div class="flex flex-col lg:w-full lg:flex-1 lg:origin-top-left lg:transition-transform lg:duration-300 lg:group-hover:scale-[1.03] motion-reduce:transition-none">
+				<p class="font-instrument text-[86px] italic leading-[87px] lg:pt-8 lg:text-[133px] lg:leading-[0.46]">
 					{props.usersFigure}
 				</p>
-				<p class="font-oswald text-[28px] font-bold uppercase leading-[34px] tracking-[-0.02em] xl:hidden">
+				<p class="font-oswald text-[28px] font-bold uppercase leading-[34px] tracking-[-0.02em] lg:hidden">
 					{props.usersWord} {props.usersSince}
 				</p>
-				<p class="hidden font-oswald text-[100px] font-bold uppercase leading-none tracking-[-0.06em] xl:mt-1 xl:block">
+				<p class="hidden font-oswald text-[100px] font-bold uppercase leading-none tracking-[-0.06em] lg:mt-1 lg:block">
 					{props.usersWord}
 				</p>
-				<p class="hidden font-oswald text-[55px] font-bold uppercase leading-none tracking-[-0.06em] xl:block">
+				<p class="hidden font-oswald text-[55px] font-bold uppercase leading-none tracking-[-0.06em] lg:block">
 					{props.usersSince}
 				</p>
 			</div>
 			<Sticker
-				class="relative! hidden shrink-0 transition-[rotate] duration-300 group-hover:[rotate:0deg] motion-reduce:transition-none xl:mb-6 xl:block"
+				class="relative! hidden shrink-0 transition-[rotate] duration-300 group-hover:[rotate:0deg] motion-reduce:transition-none lg:mb-6 lg:block"
 				width={105}
 				height={116}
 				rotate={20.4}
@@ -87,17 +87,17 @@ const italic = 'font-instrument text-[31px] italic normal-case tracking-normal x
 			/>
 		</article>
 
-		<article class="flex flex-col gap-0.5 rounded-xl bg-pinks px-[22px] py-5 text-maroon xl:hidden">
+		<article class="flex flex-col gap-0.5 rounded-xl bg-pinks px-[22px] py-5 text-maroon lg:hidden">
 			<p class="font-instrument text-[76px] italic leading-[76px]">{props.languagesFigure}</p>
 			<p class="max-w-[180px] font-jakarta text-[22px] font-semibold leading-[27px]">{props.languagesLabel}</p>
 		</article>
 
-		<article class="group relative flex flex-col justify-center overflow-hidden rounded-xl bg-pinks p-5 text-maroon/80 xl:col-start-2 xl:row-start-2 xl:h-[174px] xl:rounded-3xl xl:p-7">
-			<p class="font-oswald text-[23px] font-bold uppercase leading-7 tracking-[-0.01em] xl:max-w-[244px] xl:text-[35px] xl:leading-[0.95] xl:tracking-[-0.06em]">
+		<article class="group relative flex flex-col justify-center overflow-hidden rounded-xl bg-pinks p-5 text-maroon/80 lg:col-start-2 lg:row-start-2 lg:h-[174px] lg:rounded-3xl lg:p-7">
+			<p class="font-oswald text-[23px] font-bold uppercase leading-7 tracking-[-0.01em] lg:max-w-[244px] lg:text-[35px] lg:leading-[0.95] lg:tracking-[-0.06em]">
 				{props.countries}
 			</p>
 			<Sticker
-				class="end-2.5 bottom-[13px] hidden [clip-path:inset(0_0_10px_0)] transition-[rotate] duration-500 group-hover:[rotate:-25deg] motion-reduce:transition-none xl:block"
+				class="end-2.5 bottom-[13px] hidden [clip-path:inset(0_0_10px_0)] transition-[rotate] duration-500 group-hover:[rotate:-25deg] motion-reduce:transition-none lg:block"
 				width={123}
 				height={121}
 				crop={{ width: '642.43%', height: '493.29%', left: '-542.53%', top: '-165.23%' }}

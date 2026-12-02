@@ -29,28 +29,28 @@ const locale = localeFromPath(Astro.url.pathname);
 const photos: ImageMetadata[] = [plan365, planThemed];
 ---
 
-<section id="plans" class="bg-maroon px-6 py-[50px] text-neutral xl:px-28">
-	<div class="mx-auto flex w-full max-w-page flex-col gap-[18px] xl:min-h-[936px] xl:flex-row xl:items-center xl:gap-2.5">
-		<div class="flex w-full flex-col gap-[18px] xl:min-w-0 xl:max-w-[544px] xl:flex-1 xl:gap-7">
-			<div class="flex flex-col gap-[18px] xl:gap-0">
-				<p class="font-oswald text-[15px] font-bold uppercase leading-5 tracking-[-0.01em] xl:text-eyebrow xl:text-pinks">
+<section id="plans" class="bg-maroon px-6 py-[50px] text-neutral lg:px-12 xl:px-28">
+	<div class="desktop-fit mx-auto flex w-full max-w-page flex-col gap-[18px] lg:min-h-[936px] lg:flex-row lg:items-center lg:gap-2.5">
+		<div class="flex w-full flex-col gap-[18px] lg:min-w-0 lg:max-w-[544px] lg:flex-1 lg:gap-7">
+			<div class="flex flex-col gap-[18px] lg:gap-0">
+				<p class="font-oswald text-[15px] font-bold uppercase leading-5 tracking-[-0.01em] lg:text-eyebrow lg:text-pinks">
 					{eyebrow}
 				</p>
-				<h2 class="flex flex-col xl:max-w-[475px]">
-					<span class="font-oswald text-[47px] font-bold uppercase leading-[51px] tracking-[-0.06em] xl:text-[80.65px] xl:leading-[0.83] xl:tracking-[-0.08em]">
+				<h2 class="flex flex-col lg:max-w-[475px]">
+					<span class="font-oswald text-[47px] font-bold uppercase leading-[51px] tracking-[-0.06em] lg:text-[80.65px] lg:leading-[0.83] lg:tracking-[-0.08em]">
 						{heading}
 					</span>
-					<span class="font-instrument text-[57px] italic leading-[60px] xl:text-[110px] xl:leading-[0.83] xl:tracking-[-0.08em]">
+					<span class="font-instrument text-[57px] italic leading-[60px] lg:text-[110px] lg:leading-[0.83] lg:tracking-[-0.08em]">
 						{italic}
 					</span>
 				</h2>
 			</div>
-			<div class="flex flex-col items-start gap-[18px] xl:gap-[58px]">
-				<p class="max-w-[534px] font-jakarta text-base font-medium leading-[26px] xl:text-body-large">{body}</p>
+			<div class="flex flex-col items-start gap-[18px] lg:gap-[58px]">
+				<p class="max-w-[534px] font-jakarta text-base font-medium leading-[26px] lg:text-body-large">{body}</p>
 				<Button href="#plans" variant="outline-blue" arrow uppercase>{cta}</Button>
 			</div>
 		</div>
-		<div class="flex w-full flex-col gap-[18px] xl:flex-1 xl:flex-row xl:justify-end xl:gap-[15px]">
+		<div class="flex w-full flex-col gap-[18px] lg:flex-1 lg:flex-row lg:justify-end lg:gap-[15px]">
 			{
 				cards.slice(0, photos.length).map((card, index) => (
 					<PlanCard
@@ -61,7 +61,7 @@ const photos: ImageMetadata[] = [plan365, planThemed];
 						body={card.body}
 						actionLabel={card.actionLabel}
 						actionHref={localeHref(locale, card.actionHref)}
-						class="xl:w-[322px]"
+						class="lg:w-[322px]"
 					/>
 				))
 			}

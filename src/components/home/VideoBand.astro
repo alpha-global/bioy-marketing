@@ -40,13 +40,13 @@ function embedSrc(value: string | null | undefined): string | undefined {
 const embed = embedSrc(url);
 const poster = await getImage({ src: still, width: 1440, format: 'webp' });
 const control =
-	'flex size-14 cursor-pointer items-center justify-center rounded-full bg-black/45 text-neutral backdrop-blur-sm transition-[background-color,translate] duration-300 ease-out hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral motion-reduce:transition-colors xl:size-16';
+	'flex size-14 cursor-pointer items-center justify-center rounded-full bg-black/45 text-neutral backdrop-blur-sm transition-[background-color,translate] duration-300 ease-out hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral motion-reduce:transition-colors lg:size-16';
 ---
 
-<section class="bg-neutral pt-[50px] xl:pt-0" aria-label={alt}>
+<section class="bg-neutral pt-[50px] lg:pt-0" aria-label={alt}>
 	{
 		embed ? (
-			<div class="aspect-[157/101] w-full xl:aspect-video">
+			<div class="aspect-[157/101] w-full lg:aspect-video">
 				<iframe
 					class="h-full w-full"
 					src={embed}
@@ -59,7 +59,7 @@ const control =
 		) : (
 			<div class="group relative" data-home-video-player>
 				<video
-					class="block aspect-[157/101] h-auto w-full bg-black object-cover xl:aspect-video"
+					class="block aspect-[157/101] h-auto w-full bg-black object-cover lg:aspect-video"
 					src="/videos/home.mp4"
 					poster={poster.src}
 					aria-label={alt}
