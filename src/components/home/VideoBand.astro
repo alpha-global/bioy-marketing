@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import still from '../../assets/home/video-still.png';
 
 interface Props {
@@ -38,12 +38,19 @@ function embedSrc(value: string | null | undefined): string | undefined {
 }
 
 const embed = embedSrc(url);
+// Without an embed URL, the band plays the hosted copy of the Figma video (public/videos/home.mp4):
+// muted on a loop like the design. Hover (or keyboard focus) fades in centred play/pause and sound buttons,
+// which fade out a moment after the pointer leaves; hovering a button nudges it toward the centre.
+// On touch screens, which cannot hover, the buttons stay visible.
+const poster = await getImage({ src: still, width: 1440, format: 'webp' });
+const control =
+	'flex size-14 cursor-pointer items-center justify-center rounded-full bg-black/45 text-neutral backdrop-blur-sm transition-[background-color,translate] duration-300 ease-out hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral motion-reduce:transition-colors xl:size-16';
 ---
 
-<section class="bg-neutral" aria-label={alt}>
+<section class="bg-neutral py-[50px] xl:py-0" aria-label={alt}>
 	{
 		embed ? (
-			<div class="aspect-[1467/825] w-full">
+			<div class="aspect-[157/101] w-full xl:aspect-video">
 				<iframe
 					class="h-full w-full"
 					src={embed}
@@ -54,13 +61,97 @@ const embed = embedSrc(url);
 				/>
 			</div>
 		) : (
-			<Image
-				src={still}
-				alt={alt}
-				widths={[780, 1440]}
-				sizes="100vw"
-				class="aspect-[1467/825] h-auto w-full object-cover"
-			/>
+			<div class="group relative" data-home-video-player>
+				<video
+					class="block aspect-[157/101] h-auto w-full bg-black object-cover xl:aspect-video"
+					src="/videos/home.mp4"
+					poster={poster.src}
+					aria-label={alt}
+					autoplay
+					muted
+					loop
+					playsinline
+					preload="metadata"
+				/>
+				<div class="pointer-events-none absolute inset-0 flex scale-95 items-center justify-center gap-4 opacity-0 transition-[opacity,scale] duration-500 ease-out group-data-[controls]:pointer-events-auto group-data-[controls]:scale-100 group-data-[controls]:opacity-100 group-data-[controls]:duration-300 motion-reduce:transition-opacity [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:scale-100 [@media(hover:none)]:opacity-100">
+					<button type="button" class:list={[control, 'hover:translate-x-1.5 motion-reduce:hover:translate-x-0']} data-video-play aria-label="Pause video">
+						<svg class="size-6" data-icon-pause viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+							<rect x="6" y="5" width="4" height="14" rx="1" />
+							<rect x="14" y="5" width="4" height="14" rx="1" />
+						</svg>
+						<svg class="hidden size-6" data-icon-play viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+							<path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
+						</svg>
+					</button>
+					<button type="button" class:list={[control, 'hover:-translate-x-1.5 motion-reduce:hover:translate-x-0']} data-video-sound aria-label="Unmute video">
+						<svg class="size-6" data-icon-muted viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" />
+							<path d="m16 9 5 6M21 9l-5 6" />
+						</svg>
+						<svg class="hidden size-6" data-icon-sound viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" />
+							<path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+						</svg>
+					</button>
+				</div>
+			</div>
 		)
 	}
 </section>
+
+<script>
+	for (const player of document.querySelectorAll<HTMLElement>('[data-home-video-player]')) {
+		const video = player.querySelector('video');
+		const play = player.querySelector<HTMLButtonElement>('[data-video-play]');
+		const sound = player.querySelector<HTMLButtonElement>('[data-video-sound]');
+		if (!video || !play || !sound) continue;
+
+		// Respect reduced motion: no autoplay; the play button is there for people who want to watch.
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			video.removeAttribute('autoplay');
+			video.pause();
+		}
+
+		const show = (button: HTMLElement, icon: string, visible: boolean) =>
+			button.querySelector(`[data-icon-${icon}]`)?.classList.toggle('hidden', !visible);
+
+		const sync = () => {
+			show(play, 'pause', !video.paused);
+			show(play, 'play', video.paused);
+			play.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+			show(sound, 'muted', video.muted);
+			show(sound, 'sound', !video.muted);
+			sound.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
+		};
+
+		// Show the buttons while the pointer is over the video (or a button has focus); hide them shortly after it leaves.
+		let hideTimer: number | undefined;
+		const showControls = () => {
+			window.clearTimeout(hideTimer);
+			player.dataset.controls = '';
+		};
+		const hideControls = (delay: number) => {
+			window.clearTimeout(hideTimer);
+			hideTimer = window.setTimeout(() => {
+				// A mouse click leaves the button focused too, so only keyboard focus keeps them up.
+				if (!player.querySelector(':focus-visible')) delete player.dataset.controls;
+			}, delay);
+		};
+		player.addEventListener('pointerenter', showControls);
+		player.addEventListener('pointermove', showControls);
+		player.addEventListener('pointerleave', () => hideControls(700));
+		player.addEventListener('focusin', () => {
+			if (player.querySelector(':focus-visible')) showControls();
+		});
+		player.addEventListener('focusout', () => {
+			if (!player.matches(':hover')) hideControls(700);
+		});
+
+		play.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
+		sound.addEventListener('click', () => {
+			video.muted = !video.muted;
+		});
+		for (const event of ['play', 'pause', 'volumechange']) video.addEventListener(event, sync);
+		sync();
+	}
+</script>
