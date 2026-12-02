@@ -17,7 +17,6 @@ interface Props {
 const { image, imageAlt, title, italic, body, actionLabel, actionHref, class: className } = Astro.props;
 ---
 
-<!-- Mobile stacks the title and stretches the button; desktop (xl) is the compact 322 × 595 card. -->
 <article
 	class:list={[
 		'flex flex-col overflow-hidden rounded-xl border border-blue bg-neutral xl:h-[595px] xl:rounded-[6px] xl:border-[0.5px] xl:pb-[5px]',

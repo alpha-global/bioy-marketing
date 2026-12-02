@@ -19,8 +19,6 @@ interface Props {
 
 const { eyebrow, heading, italic, body, cta, imageAlts } = Astro.props;
 
-// Mobile is two columns (155 + 202 and 202 + 155), so it uses three grid rows.
-// Desktop is two rows of 294px-wide photos; a photo grows by about 7% when hovered or pressed.
 const photos: { src: ImageMetadata; class: string }[] = [
 	{
 		src: reader,
@@ -105,7 +103,6 @@ const photos: { src: ImageMetadata; class: string }[] = [
 </section>
 
 <script>
-	// Pressing a photo keeps it expanded; pressing it again, or another photo, lets it go.
 	document.querySelectorAll('[data-gallery]').forEach((gallery) => {
 		const items = gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-item]');
 		items.forEach((item) => {

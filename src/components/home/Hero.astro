@@ -16,10 +16,6 @@ const { title, italic, cta, imageAlt } = Astro.props;
 
 <div class="relative">
 	<section class="relative isolate flex h-[500px] items-center justify-center overflow-hidden px-6 xl:h-[844px]">
-		<!--
-			Desktop crop from the 1440px Figma frame: the photo is 3543px wide, offset -1372px/-1638px.
-			The offset is measured from the centred 1440px frame so wider screens keep the same crop.
-		-->
 		<Image
 			src={heroPhoto}
 			alt={imageAlt}

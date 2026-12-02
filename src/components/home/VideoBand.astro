@@ -38,10 +38,6 @@ function embedSrc(value: string | null | undefined): string | undefined {
 }
 
 const embed = embedSrc(url);
-// Without an embed URL, the band plays the hosted copy of the Figma video (public/videos/home.mp4):
-// muted on a loop like the design. Hover (or keyboard focus) fades in centred play/pause and sound buttons,
-// which fade out a moment after the pointer leaves; hovering a button nudges it toward the centre.
-// On touch screens, which cannot hover, the buttons stay visible.
 const poster = await getImage({ src: still, width: 1440, format: 'webp' });
 const control =
 	'flex size-14 cursor-pointer items-center justify-center rounded-full bg-black/45 text-neutral backdrop-blur-sm transition-[background-color,translate] duration-300 ease-out hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral motion-reduce:transition-colors xl:size-16';
@@ -106,7 +102,6 @@ const control =
 		const sound = player.querySelector<HTMLButtonElement>('[data-video-sound]');
 		if (!video || !play || !sound) continue;
 
-		// Respect reduced motion: no autoplay; the play button is there for people who want to watch.
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 			video.removeAttribute('autoplay');
 			video.pause();
@@ -124,7 +119,6 @@ const control =
 			sound.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
 		};
 
-		// Show the buttons while the pointer is over the video (or a button has focus); hide them shortly after it leaves.
 		let hideTimer: number | undefined;
 		const showControls = () => {
 			window.clearTimeout(hideTimer);
@@ -133,7 +127,6 @@ const control =
 		const hideControls = (delay: number) => {
 			window.clearTimeout(hideTimer);
 			hideTimer = window.setTimeout(() => {
-				// A mouse click leaves the button focused too, so only keyboard focus keeps them up.
 				if (!player.querySelector(':focus-visible')) delete player.dataset.controls;
 			}, delay);
 		};
