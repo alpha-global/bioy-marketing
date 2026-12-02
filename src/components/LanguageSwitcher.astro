@@ -2,12 +2,11 @@
 import { languages, localeFromPath, swapLocale, type Locale } from '../data/locales';
 
 interface Props {
-	placement?: 'header' | 'menu';
 	tone?: 'default' | 'overlay';
 	compact?: boolean;
 }
 
-const { placement = 'header', tone = 'default', compact = false } = Astro.props;
+const { tone = 'default', compact = false } = Astro.props;
 const pathname = Astro.url.pathname;
 const locale = localeFromPath(pathname);
 
@@ -16,7 +15,7 @@ function hrefFor(next: Locale) {
 }
 ---
 
-<details class:list={[compact ? 'shrink-0' : 'relative', placement === 'menu' && 'w-full']}>
+<details class={compact ? 'shrink-0' : 'relative'}>
 	<summary
 		class:list={[
 			'inline-flex cursor-pointer list-none items-center justify-center rounded-full border px-button-x py-button-y font-jakarta text-[14px] font-semibold uppercase leading-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red [&::-webkit-details-marker]:hidden',
@@ -30,8 +29,7 @@ function hrefFor(next: Locale) {
 	<ul
 		class:list={[
 			'z-50 mt-2 flex flex-col rounded-2xl border border-black bg-neutral p-2',
-			placement === 'menu' && 'static w-full',
-			placement === 'header' && !compact && 'absolute end-0 max-h-80 w-56 overflow-auto',
+			!compact && 'absolute end-0 max-h-80 w-56 overflow-auto',
 			compact && 'absolute inset-x-6 top-full max-h-[70vh] overflow-auto shadow-lg',
 		]}
 	>
