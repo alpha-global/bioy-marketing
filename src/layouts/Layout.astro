@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import RenameBanner from '../components/RenameBanner.astro';
 import { localeFromPath } from '../data/locales';
 import '../styles/global.css';
 
@@ -29,8 +30,11 @@ const locale = localeFromPath(Astro.url.pathname);
 		<title>{title}</title>
 	</head>
 	<body>
-		<Header overlay={overlay} />
-		<slot />
-		<Footer />
+		<RenameBanner />
+		<div class="relative">
+			<Header overlay={overlay} />
+			<slot />
+			<Footer />
+		</div>
 	</body>
 </html>

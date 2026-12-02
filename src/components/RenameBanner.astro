@@ -1,0 +1,103 @@
+---
+import { getEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { localeFromPath, localized } from '../data/locales';
+
+const locale = localeFromPath(Astro.url.pathname);
+const settings = await getEntry('settings', 'index');
+const english = settings?.data.en?.renameBanner;
+const own = localized(settings?.data, locale)?.renameBanner;
+const copy = own?.heading ? own : english;
+
+const show = english?.enabled !== false && Boolean(copy?.heading && copy.body);
+const joiner = locale === 'zh' || locale === 'th' ? '' : ' ';
+const messageId = [english?.heading, english?.italic, english?.body, english?.emphasis].join('|');
+---
+
+{
+	show && copy && (
+		<aside
+			class="bg-neutral/80 px-6 py-6 text-brick backdrop-blur-[25px] lg:px-[45px] lg:py-[46px]"
+			aria-label={copy.label ?? undefined}
+			data-rename-banner={messageId}
+		>
+			<div class="mx-auto flex w-full max-w-page items-start justify-between gap-4 lg:gap-10">
+				<div class="flex min-w-0 flex-col gap-3 lg:max-w-[1216px] lg:flex-1 lg:gap-8">
+					<div class="flex flex-col gap-2 lg:min-h-[134px] lg:justify-between">
+						{copy.label && (
+							<p class="font-oswald text-[15px] font-bold uppercase leading-5 lg:text-[20px] lg:leading-[1.18]">
+								{copy.label}
+							</p>
+						)}
+						<p class="text-red">
+							<span class="font-oswald text-[36px] font-bold uppercase leading-[40px] tracking-[-0.08em] lg:text-[80px] lg:leading-none">
+								{copy.heading}{copy.italic ? joiner : ''}
+							</span>
+							{copy.italic && (
+								<span class="font-instrument text-[44px] italic leading-[40px] tracking-[-0.08em] lg:text-[110px] lg:leading-[0.79]">
+									{copy.italic}
+								</span>
+							)}
+						</p>
+					</div>
+					<p class="font-jakarta text-base leading-[26px] lg:text-[24px] lg:leading-normal">
+						{copy.body}
+						{copy.emphasis && (locale === 'zh' ? '' : ' ')}
+						{copy.emphasis && <strong class="font-bold">{copy.emphasis}</strong>}
+					</p>
+				</div>
+				<button
+					type="button"
+					class="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border border-red px-[15px] py-3 text-red transition-colors duration-200 hover:bg-red hover:text-neutral focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red motion-reduce:transition-none"
+					data-rename-banner-close
+				>
+					<Icon name="x" />
+					<span class="sr-only">{copy.closeLabel ?? 'Close'}</span>
+				</button>
+			</div>
+		</aside>
+	)
+}
+{
+	show && (
+		<script is:inline>
+			(() => {
+				const banner = document.currentScript?.previousElementSibling;
+				try {
+					if (banner && localStorage.getItem('bdfa:rename-banner-dismissed') === banner.dataset.renameBanner) {
+						banner.remove();
+					}
+				} catch {}
+			})();
+		</script>
+	)
+}
+
+<script>
+	const storageKey = 'bdfa:rename-banner-dismissed';
+
+	for (const banner of document.querySelectorAll<HTMLElement>('[data-rename-banner]')) {
+		banner.querySelector('[data-rename-banner-close]')?.addEventListener('click', () => {
+			try {
+				localStorage.setItem(storageKey, banner.dataset.renameBanner ?? '');
+			} catch {}
+			document.querySelector<HTMLElement>('[data-site-header] a')?.focus({ preventScroll: true });
+
+			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				banner.remove();
+				return;
+			}
+
+			banner.inert = true;
+			banner.style.overflow = 'hidden';
+			const collapse = banner.animate(
+				[
+					{ height: `${banner.offsetHeight}px`, opacity: 1 },
+					{ height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0 },
+				],
+				{ duration: 450, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' },
+			);
+			collapse.finished.then(() => banner.remove());
+		});
+	}
+</script>

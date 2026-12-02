@@ -318,6 +318,17 @@ const settingsLocale = z.looseObject({
 	switcher: z.looseObject({ title: text, subTitle: text }).nullish(),
 	social: z.looseObject({ desc: text, img: text }).nullish(),
 	cookies: z.looseObject({ text: text, cta: text, closeButton: text }).nullish(),
+	renameBanner: z
+		.looseObject({
+			enabled: z.boolean().nullish(),
+			label: text,
+			heading: text,
+			italic: text,
+			body: text,
+			emphasis: text,
+			closeLabel: text,
+		})
+		.nullish(),
 	signUpForm: z
 		.looseObject({
 			title: text,
