@@ -1,16 +1,17 @@
 ---
 import Icon from './Icon.astro';
 import { navigationLabels, primaryNav } from '../data/navigation';
-import { localeFromPath, localeHref } from '../data/locales';
+import { localeFromPath, localeHref, type Locale } from '../data/locales';
 
 interface Props {
 	variant: 'desktop' | 'mobile';
 	tone?: 'default' | 'overlay';
+	locale?: Locale;
 }
 
-const { variant, tone = 'default' } = Astro.props;
+const { variant, tone = 'default', locale: localeProp } = Astro.props;
 const pathname = Astro.url.pathname;
-const locale = localeFromPath(pathname);
+const locale = localeProp ?? localeFromPath(pathname);
 const labels = await navigationLabels(locale);
 
 function normalize(path: string) {

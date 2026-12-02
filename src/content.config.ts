@@ -151,6 +151,14 @@ const aboutLocale = z.looseObject({
 		.nullish(),
 });
 
+const donateResult = z
+	.looseObject({
+		title: text,
+		body: text,
+		close: text,
+	})
+	.nullish();
+
 const donateLocale = z.looseObject({
 	title: text,
 	eyebrow: text,
@@ -158,6 +166,27 @@ const donateLocale = z.looseObject({
 	italic: text,
 	intro: text,
 	blackbaud_id: text,
+	success: donateResult,
+	cancelled: donateResult,
+});
+
+const thirtyDaysLocale = z.looseObject({
+	heading: text,
+	italic: text,
+	intro: text,
+	overview: z.array(z.string()).nullish(),
+	available: text,
+	youVersion: text,
+	youVersionHref: text,
+	youTube: text,
+	youTubeHref: text,
+	shareHeading: text,
+	shareBody: text,
+	download: text,
+	downloadHref: text,
+	heroAlt: text,
+	overviewAlt: text,
+	shareAlt: text,
 });
 
 const faqItem = z.looseObject({
@@ -439,6 +468,7 @@ export const collections = {
 	home: singleton('./src/content/home', homeLocale),
 	about: singleton('./src/content/about', aboutLocale),
 	donate: singleton('./src/content/donate', donateLocale),
+	thirtyDays: singleton('./src/content/thirty-days', thirtyDaysLocale),
 	faqs: singleton('./src/content/faqs', faqsLocale),
 	promote: singleton('./src/content/promote', promoteLocale),
 	channels: singleton('./src/content/channels', channelsLocale),

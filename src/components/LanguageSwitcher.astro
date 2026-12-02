@@ -4,11 +4,12 @@ import { languages, localeFromPath, swapLocale, type Locale } from '../data/loca
 interface Props {
 	tone?: 'default' | 'overlay';
 	compact?: boolean;
+	locale?: Locale;
 }
 
-const { tone = 'default', compact = false } = Astro.props;
+const { tone = 'default', compact = false, locale: localeProp } = Astro.props;
 const pathname = Astro.url.pathname;
-const locale = localeFromPath(pathname);
+const locale = localeProp ?? localeFromPath(pathname);
 
 function hrefFor(next: Locale) {
 	return swapLocale(pathname, next);

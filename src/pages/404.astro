@@ -1,0 +1,66 @@
+---
+import { getEntry } from 'astro:content';
+import Button from '../components/Button.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { localeHref, locales, type Locale } from '../data/locales';
+import '../styles/global.css';
+
+const settings = await getEntry('settings', 'index');
+const english = settings?.data.en?.['404Page'];
+
+function copyFor(locale: Locale) {
+	const own = settings?.data[locale]?.['404Page'];
+	const description = own?.description?.trim() || english?.description || "Sorry, that page doesn't exist";
+	const goHome = own?.goHomeButton?.trim() || english?.goHomeButton || 'Go Home';
+	return { locale, description, goHome };
+}
+
+const frames = locales.map(copyFor);
+const frameCss = locales
+	.map((locale) => `html[data-locale="${locale}"] [data-not-found="${locale}"]{display:block}`)
+	.join('');
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@700&family=Instrument+Serif:ital@1&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+		<meta name="generator" content={Astro.generator} />
+		<title>{english?.description || 'Not found'}</title>
+		<script is:inline define:vars={{ locales }}>
+			const first = location.pathname.split('/').filter(Boolean)[0];
+			const locale = locales.includes(first) ? first : 'en';
+			document.documentElement.dataset.locale = locale;
+			document.documentElement.lang = locale;
+			document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
+		</script>
+		<style is:inline set:html={`[data-not-found]{display:none}html:not([data-locale]) [data-not-found="en"]{display:block}${frameCss}`}></style>
+	</head>
+	<body>
+		{
+			frames.map((frame) => (
+				<div data-not-found={frame.locale}>
+					<Header locale={frame.locale} />
+					<section class="px-6 py-[50px] lg:min-h-[50vh] lg:px-12 lg:py-[100px] xl:px-28">
+						<div class="desktop-fit mx-auto flex w-full max-w-page flex-col items-start gap-8">
+							<h1 class="max-w-[900px] font-oswald text-[43px] font-bold uppercase leading-[47px] tracking-[-0.06em] text-brick lg:text-[80px] lg:leading-[84px] lg:tracking-[-0.08em]">
+								{frame.description}
+							</h1>
+							<Button href={localeHref(frame.locale, '/')}>{frame.goHome}</Button>
+						</div>
+					</section>
+					<Footer locale={frame.locale} />
+				</div>
+			))
+		}
+	</body>
+</html>

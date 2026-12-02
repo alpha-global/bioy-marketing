@@ -21,7 +21,17 @@
     "blackbaud_id": "68492fa3-3097-44c2-9af5-baf286500b85",
     "eyebrow": "Partner with us",
     "heading": "Donate to Bible Daily from",
-    "italic": "Alpha"
+    "italic": "Alpha",
+    "success": {
+      "title": "Donation Successful",
+      "body": "Thank you for your kind donation to The Bible with Nicky and Pippa Gumbel.\n\nYour giving will help churches around the world to share the gospel and grow disciples of Jesus.\n\nThank you!",
+      "close": "Close this browser window to return to the app."
+    },
+    "cancelled": {
+      "title": "Donation Cancelled",
+      "body": "This donation session has been cancelled. No money has been taken.",
+      "close": "Close this browser window to return to the app."
+    }
   },
   "it": {
     "title": "Donate",

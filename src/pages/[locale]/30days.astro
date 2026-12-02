@@ -1,0 +1,96 @@
+---
+import { getEntry } from 'astro:content';
+import Button from '../../components/Button.astro';
+import Layout from '../../layouts/Layout.astro';
+import { localePaths, localized, type Locale } from '../../data/locales';
+
+export function getStaticPaths() {
+	return localePaths();
+}
+
+const locale = Astro.params.locale as Locale;
+const entry = await getEntry('thirtyDays', 'index');
+if (!entry) throw new Error('Missing 30 days content');
+
+const copy = localized(entry.data, locale) ?? entry.data.en;
+const heading = copy?.heading ?? '30 Days';
+const italic = copy?.italic ?? '';
+const intro = copy?.intro ?? '';
+const overview = copy?.overview ?? [];
+const available = copy?.available ?? '';
+const youVersion = copy?.youVersion ?? 'YouVersion';
+const youTube = copy?.youTube ?? 'YouTube';
+const shareHeading = copy?.shareHeading ?? '';
+const shareBody = copy?.shareBody ?? '';
+const download = copy?.download ?? '';
+const hero = '/assets/img/30days-hero.jpg';
+const overviewImage = '/assets/img/30daysoverview.jpg';
+const promos = ['/assets/img/30promo1.jpg', '/assets/img/30promo2.jpg', '/assets/img/30promo3.jpg'];
+const title = `${heading} ${italic}`.trim();
+---
+
+<Layout title={title}>
+	<section class="px-6 py-[50px] lg:px-12 xl:px-28">
+		<div class="desktop-fit mx-auto flex w-full max-w-page flex-col gap-[30px] lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+			<div class="flex w-full flex-col gap-[18px] lg:max-w-[595px] lg:gap-7">
+				<h1 class="flex flex-col text-brick">
+					<span class="font-oswald text-[43px] font-bold uppercase leading-[47px] tracking-[-0.06em] lg:text-[80px] lg:leading-[84px] lg:tracking-[-0.08em]">
+						{heading}
+					</span>
+					<span class="font-instrument text-[53px] font-normal italic leading-[56px] lg:text-[110px] lg:leading-[0.79] lg:tracking-[-0.08em]">
+						{italic}
+					</span>
+				</h1>
+				<p class="font-jakarta text-base font-medium leading-[26px] text-brick lg:text-lg lg:leading-[1.65]">{intro}</p>
+				<div class="flex w-full flex-col items-start gap-3 sm:flex-row">
+					<Button href={copy?.youVersionHref ?? undefined} arrow uppercase>{youVersion}</Button>
+					<Button href={copy?.youTubeHref ?? undefined} variant="outline-black" arrow uppercase>{youTube}</Button>
+				</div>
+			</div>
+			<img class="w-full rounded-3xl object-cover lg:max-w-[520px]" src={hero} alt={copy?.heroAlt ?? ''} />
+		</div>
+	</section>
+
+	<section class="px-6 py-[50px] lg:px-12 lg:py-20 xl:px-28">
+		<div class="desktop-fit mx-auto flex w-full max-w-page flex-col gap-8 lg:flex-row lg:items-center lg:gap-16">
+			<img class="w-full rounded-3xl object-cover lg:w-1/2" src={overviewImage} alt={copy?.overviewAlt ?? ''} />
+			<div class="flex flex-col gap-6 lg:w-1/2">
+				{
+					overview.map((paragraph) => (
+						<p class="font-jakarta text-base font-medium leading-[26px] text-brick lg:text-lg lg:leading-[1.65]">{paragraph}</p>
+					))
+				}
+				<div class="flex flex-col items-start gap-4">
+					<h2 class="font-oswald text-[15px] font-bold uppercase leading-5 tracking-[-0.01em] text-red lg:text-[30px] lg:leading-none lg:tracking-[-0.08em]">
+						{available}
+					</h2>
+					<div class="flex flex-col items-start gap-3 sm:flex-row">
+						<Button href={copy?.youVersionHref ?? undefined} arrow uppercase>{youVersion}</Button>
+						<Button href={copy?.youTubeHref ?? undefined} variant="outline-black" arrow uppercase>{youTube}</Button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="bg-blue px-6 py-[50px] lg:px-12 lg:py-[100px] xl:px-28">
+		<div class="desktop-fit mx-auto flex w-full max-w-page flex-col gap-8">
+			<div class="flex max-w-[760px] flex-col gap-4">
+				<h2 class="font-oswald text-[32px] font-bold uppercase leading-[36px] tracking-[-0.06em] text-brick lg:text-[56px] lg:leading-[60px] lg:tracking-[-0.08em]">
+					{shareHeading}
+				</h2>
+				<p class="font-jakarta text-base font-medium leading-[26px] text-brick lg:text-lg lg:leading-[1.65]">{shareBody}</p>
+			</div>
+			<div class="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:gap-4">
+				{
+					promos.map((src) => (
+						<img class="aspect-square w-full rounded-3xl object-cover" src={src} alt={copy?.shareAlt ?? ''} />
+					))
+				}
+			</div>
+			<div>
+				<Button href={copy?.downloadHref ?? undefined} variant="solid-red" arrow uppercase>{download}</Button>
+			</div>
+		</div>
+	</section>
+</Layout>

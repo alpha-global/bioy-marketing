@@ -1,9 +1,14 @@
 ---
 import { getEntry } from 'astro:content';
 import Icon from './Icon.astro';
-import { localeFromPath, localized } from '../data/locales';
+import { localeFromPath, localized, type Locale } from '../data/locales';
 
-const locale = localeFromPath(Astro.url.pathname);
+interface Props {
+	locale?: Locale;
+}
+
+const { locale: localeProp } = Astro.props;
+const locale = localeProp ?? localeFromPath(Astro.url.pathname);
 const settings = await getEntry('settings', 'index');
 const english = settings?.data.en?.renameBanner;
 const own = localized(settings?.data, locale)?.renameBanner;
