@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import Logo from './Logo.astro';
 import Navigation from './Navigation.astro';
-import { appDownloadHref } from '../data/navigation';
+import { appDownloadHref, navigationLabels } from '../data/navigation';
 import { localeFromPath, localeHref } from '../data/locales';
 
 interface Props {
@@ -12,7 +12,9 @@ interface Props {
 }
 
 const { overlay = false } = Astro.props;
-const home = localeHref(localeFromPath(Astro.url.pathname), '/');
+const locale = localeFromPath(Astro.url.pathname);
+const home = localeHref(locale, '/');
+const labels = await navigationLabels(locale);
 ---
 
 <header
@@ -34,11 +36,11 @@ const home = localeHref(localeFromPath(Astro.url.pathname), '/');
 		<div class="hidden items-center gap-8 xl:flex">
 			<Navigation variant="desktop" tone={overlay ? 'overlay' : 'default'} />
 			<LanguageSwitcher tone={overlay ? 'overlay' : 'default'} />
-			<Button href={appDownloadHref} arrow uppercase>Download the app</Button>
+			<Button href={appDownloadHref} arrow uppercase>{labels.downloadApp}</Button>
 		</div>
 
 		<div class="flex items-center gap-2 xl:hidden">
-			<Button href={appDownloadHref} variant="solid-red">Download now</Button>
+			<Button href={appDownloadHref} variant="solid-red">{labels.downloadNow}</Button>
 			<button
 				type="button"
 				class="inline-flex h-11 w-[70px] items-center justify-center rounded-full border border-red text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
@@ -47,7 +49,7 @@ const home = localeHref(localeFromPath(Astro.url.pathname), '/');
 				aria-controls="site-menu"
 			>
 				<Icon name="menu" />
-				<span class="sr-only">Menu</span>
+				<span class="sr-only">{labels.menu}</span>
 			</button>
 		</div>
 	</div>
@@ -63,7 +65,7 @@ const home = localeHref(localeFromPath(Astro.url.pathname), '/');
 					class="inline-flex min-h-11 items-center rounded-full border border-red px-[15px] py-[11px] font-jakarta text-[14px] font-semibold leading-[19px] text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
 					data-menu-close
 				>
-					Close
+					{labels.close}
 				</button>
 			</div>
 			<div class="h-px w-full bg-[#d9c7bc]"></div>

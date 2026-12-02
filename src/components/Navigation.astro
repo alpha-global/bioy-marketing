@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { primaryNav } from '../data/navigation';
+import { navigationLabels, primaryNav } from '../data/navigation';
 import { localeFromPath, localeHref } from '../data/locales';
 
 interface Props {
@@ -11,6 +11,7 @@ interface Props {
 const { variant, tone = 'default' } = Astro.props;
 const pathname = Astro.url.pathname;
 const locale = localeFromPath(pathname);
+const labels = await navigationLabels(locale);
 
 function normalize(path: string) {
 	if (path.length > 1 && path.endsWith('/')) return path.slice(0, -1);
@@ -46,7 +47,7 @@ const desktopLinkClass =
 							tone === 'default' && !current && 'p-2.5 font-normal text-black hover:font-semibold',
 						]}
 					>
-						{item.label}
+						{labels[item.key]}
 					</a>
 				);
 			})}
@@ -62,7 +63,7 @@ const desktopLinkClass =
 							aria-current={isCurrent(href) ? 'page' : undefined}
 							class="flex min-h-11 items-center justify-between py-2.5 font-jakarta text-[17px] font-semibold leading-6 text-brick focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
 						>
-							<span>{item.label}</span>
+							<span>{labels[item.key]}</span>
 							<Icon name="arrow-right" class="shrink-0" />
 						</a>
 					);

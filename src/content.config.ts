@@ -287,11 +287,19 @@ const footerLocale = z.looseObject({
 });
 
 const navigationLocale = z.looseObject({
-	start: text,
+	home: text,
+	reading: text,
+	plans: text,
 	about: text,
-	faqs: text,
+	support: text,
+	share: text,
 	donate: text,
-	download: text,
+	downloadApp: text,
+	downloadNow: text,
+	menu: text,
+	close: text,
+	privacy: text,
+	terms: text,
 });
 
 const podcastsLocale = z.looseObject({

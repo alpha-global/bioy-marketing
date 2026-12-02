@@ -6,18 +6,20 @@ import {
 	bibleSocietyCitation,
 	footerColumns,
 	legalLinks,
+	navigationLabels,
 } from '../data/navigation';
 import { localeFromPath, localeHref } from '../data/locales';
 
 const locale = localeFromPath(Astro.url.pathname);
 const [privacy, terms] = legalLinks;
+const labels = await navigationLabels(locale);
 ---
 
 <footer class="border-t border-neutral bg-black px-6 py-[50px] text-neutral lg:p-header-x">
 	<div class="grid grid-cols-2 gap-x-3.5 gap-y-5 lg:grid-cols-3 lg:gap-12">
 		<div class="col-span-2 flex items-center justify-between lg:col-span-1 lg:h-[308px] lg:flex-col lg:items-start">
 			<Logo id="footer-logo" class="text-neutral" />
-			<Button href={appDownloadHref} variant="outline-neutral" uppercase>Download the app</Button>
+			<Button href={appDownloadHref} variant="outline-neutral" uppercase>{labels.downloadApp}</Button>
 		</div>
 		{
 			footerColumns.map((column) => (
@@ -28,7 +30,7 @@ const [privacy, terms] = legalLinks;
 								class="block font-jakarta text-sm font-normal leading-[23px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral lg:p-2.5 lg:leading-normal"
 								href={localeHref(locale, item.href)}
 							>
-								{item.label}
+								{labels[item.key]}
 							</a>
 						</li>
 					))}
@@ -40,13 +42,13 @@ const [privacy, terms] = legalLinks;
 	<p class="mt-5 text-left font-jakarta text-xs font-normal leading-normal lg:text-right">
 		<a
 			class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral"
-			href={localeHref(locale, privacy.href)}>{privacy.label}</a
+			href={localeHref(locale, privacy.href)}>{labels[privacy.key]}</a
 		>
 		<span class="lg:hidden"> · </span>
 		<span class="hidden lg:inline"> - </span>
 		<a
 			class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral"
-			href={localeHref(locale, terms.href)}>{terms.label}</a
+			href={localeHref(locale, terms.href)}>{labels[terms.key]}</a
 		>
 	</p>
 	<p class="mt-5 max-w-[534px] font-jakarta text-[11px] font-medium leading-[1.65] lg:text-[9px]">

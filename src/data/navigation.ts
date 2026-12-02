@@ -1,19 +1,52 @@
+import { getEntry } from 'astro:content';
+import { localized, type Locale } from './locales';
+
 export const primaryNav = [
-	{ href: '/', label: 'Home' },
-	{ href: '/reading', label: 'Today’s reading' },
-	{ href: '/plans', label: 'Reading Plans' },
-	{ href: '/about', label: 'About' },
-	{ href: '/support', label: 'Support' },
-	{ href: '/share', label: 'Share' },
-	{ href: '/donate', label: 'Donate' },
+	{ href: '/', key: 'home' },
+	{ href: '/reading', key: 'reading' },
+	{ href: '/plans', key: 'plans' },
+	{ href: '/about', key: 'about' },
+	{ href: '/support', key: 'support' },
+	{ href: '/share', key: 'share' },
+	{ href: '/donate', key: 'donate' },
 ] as const;
 
 export const footerColumns = [primaryNav.slice(0, 4), primaryNav.slice(4)] as const;
 
 export const legalLinks = [
-	{ href: '/privacy', label: 'Privacy Policy' },
-	{ href: '/terms', label: 'Terms and Conditions' },
+	{ href: '/privacy', key: 'privacy' },
+	{ href: '/terms', key: 'terms' },
 ] as const;
+
+const englishLabels = {
+	home: 'Home',
+	reading: 'Today’s reading',
+	plans: 'Reading Plans',
+	about: 'About',
+	support: 'Support',
+	share: 'Share',
+	donate: 'Donate',
+	downloadApp: 'Download the app',
+	downloadNow: 'Download now',
+	menu: 'Menu',
+	close: 'Close',
+	privacy: 'Privacy Policy',
+	terms: 'Terms and Conditions',
+};
+
+export type NavigationLabels = typeof englishLabels;
+
+export async function navigationLabels(locale: Locale): Promise<NavigationLabels> {
+	const entry = await getEntry('navigation', 'index');
+	const english = entry?.data.en ?? {};
+	const own = localized(entry?.data, locale) ?? {};
+	const labels = { ...englishLabels };
+	for (const key of Object.keys(labels) as (keyof NavigationLabels)[]) {
+		const value = own[key] ?? english[key];
+		if (typeof value === 'string' && value.trim()) labels[key] = value;
+	}
+	return labels;
+}
 
 export const bibleSocietyCitation = {
 	label: 'American Bible Society: State of the Bible 2025',

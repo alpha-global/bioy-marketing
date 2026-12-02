@@ -868,11 +868,19 @@ collections:
             i18n: true,
             fields:
               [
-                { name: "start", label: "Start", widget: "string", i18n: true },
+                { name: "home", label: "Home", widget: "string", i18n: true },
+                { name: "reading", label: "Today’s reading", widget: "string", i18n: true },
+                { name: "plans", label: "Reading Plans", widget: "string", i18n: true },
                 { name: "about", label: "About", widget: "string", i18n: true },
-                { name: "faqs", label: "FAQs", widget: "string", i18n: true },
+                { name: "support", label: "Support", widget: "string", i18n: true },
+                { name: "share", label: "Share", widget: "string", i18n: true },
                 { name: "donate", label: "Donate", widget: "string", i18n: true },
-                { name: "download", label: "Download", widget: "string", i18n: true },
+                { name: "downloadApp", label: "Download the app (button)", widget: "string", i18n: true },
+                { name: "downloadNow", label: "Download now (mobile button)", widget: "string", i18n: true },
+                { name: "menu", label: "Menu (screen readers)", widget: "string", i18n: true },
+                { name: "close", label: "Close (menu button)", widget: "string", i18n: true },
+                { name: "privacy", label: "Privacy Policy", widget: "string", i18n: true },
+                { name: "terms", label: "Terms and Conditions", widget: "string", i18n: true },
               ],
           },
           {
