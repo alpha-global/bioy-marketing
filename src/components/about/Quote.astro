@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../../assets/about/nicky-pippa.jpg';
+import { emphasis, splitClosingQuote } from '../../data/text';
+
+interface Props {
+	text: string;
+	attribution: string;
+	imageAlt: string;
+}
+
+const { text, attribution, imageAlt } = Astro.props;
+const [quote, closing] = splitClosingQuote(text.trim());
+---
+
+<section class="relative flex h-[485px] overflow-hidden px-6 py-[50px] text-neutral lg:h-[745px] lg:items-center lg:justify-center lg:p-5">
+	<Image
+		src={photo}
+		alt={imageAlt}
+		widths={[390, 800, 1440, 1920]}
+		sizes="100vw"
+		class="absolute inset-0 h-full w-full object-cover"
+	/>
+	<div class="absolute inset-0 bg-black/[0.53]" aria-hidden="true"></div>
+	<figure class="desktop-fit relative flex w-full max-w-[342px] flex-col gap-3 lg:max-w-[1202px] lg:gap-6">
+		<blockquote class="font-jakarta text-2xl font-semibold leading-[34px] lg:text-[55px] lg:leading-[1.18]">
+			<p>
+				{
+					emphasis(quote).map((part) =>
+						part.italic ? (
+							<em class="font-instrument text-[31px] font-normal lg:text-[70px]">{part.text}</em>
+						) : (
+							part.text
+						),
+					)
+				}
+				{closing && <span class="text-[15px] lg:text-[32px]">{closing}</span>}
+			</p>
+		</blockquote>
+		<figcaption class="font-oswald text-[17px] font-semibold uppercase leading-[34px] lg:text-[38px] lg:leading-[1.18]">
+			{attribution}
+		</figcaption>
+	</figure>
+</section>

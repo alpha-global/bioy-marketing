@@ -1,163 +1,409 @@
 {
-  "de": {
-    "title": "About",
-    "header": {
-      "title": "365 Tage mit der Bibel",
-      "strapline": "Das sind 365 gut genutzte Tage!",
-      "img": {
-        "src": "/assets/img/bioy-nicky-and-pippa-gumbel.jpg",
-        "desc": "Nicky and Pippa lesen die Bibel in einem Jahr"
-      },
-      "cta": "Hol dir die App. Wähle deinen Stil."
-    },
-    "body": "**Bibel in einem Jahr ist ein Bibelleseplan, der dich in 365 Tagen durch die gesamt Bibel führt. Er ist ideal für alle, die einen einfachen Weg suchen, die Bibel zu lesen und zu verstehen.**\n\nJeder Tag enthält Abschnitte aus einem Psalm oder den Sprüchen, dem Neuen und dem Alten Testament sowie einen ansprechenden Kommentar von Nicky und Pippa Gumbel, Leiter der [Holy Trinity Brompton (HTB)](https://htb.org/) - Kirche in London und Pioniere von [Alpha](https://alpha.org/).  \n\nBibel in einem Jahr hilft dir, dich intensiver mit der Bibel auseinanderzusetzen, die Prinzipien im täglichen Leben anzuwenden und in deiner Beziehung zu Jesus zu wachsen.\n\nDu kannst die Texte entweder lesen oder anhören. Und, je nachdem, was besser zu dir und deinem Lebensstil passt, wählst du die Classic-Version (ca. 25 Minuten) oder die etwas kürzere Express-Version (ca. 10 Minuten). \n\nÜber 4,5 Millionen Menschen aus 160 Ländern nutzen Bibel in einem Jahr . Schließ dich ihnen an, lass dich von der Bibel begeistern und komm so Gott näher.",
-    "cta": true,
-    "editions": false,
-    "testimonials": true
-  },
-  "hi": {
-    "header": {
-      "title": "365 Days in the Bible",
-      "strapline": "Join the 3 million people who start their day in the Bible"
-    },
-    "cta": true,
-    "editions": false,
-    "testimonials": true,
-    "title": "About",
-    "body": "**The Bible with Nicky and Pippa Gumbel is a daily Bible reading plan which takes you through the whole Bible in 365 days.  It is ideal for anyone who is looking for an easy and accessible way to read and understand the Bible.** \n\nEach day includes passages from a Psalm or Proverb, the New Testament and the Old Testament along with a daily commentary from Nicky and Pippa Gumbel, leaders of[ Holy Trinity Brompton (HTB)](https://htb.org/) Church in London and pioneers of [Alpha](https://alpha.org/). The Bible with Nicky and Pippa Gumbel will encourage you to engage more closely with the Bible, to apply its teachings to everyday life and to grow in your relationship with Jesus. \n\nYou can follow along by reading the text or listening to the audio commentary and you can choose the version that best suits your lifestyle; the Classic version (25 minutes), or a shorter Express or Youth version (both around 15 minutes). \n\nOver 4.5 million people from 160 countries have experienced Bible in One Year. Why not join them, find your own rhythm and draw closer to God."
-  },
-  "en": {
-    "header": {
-      "title": "365 Days in the Bible",
-      "strapline": "That's 365 days well spent!",
-      "img": {
-        "src": "/assets/img/bioy-nicky-and-pippa-gumbel.jpg",
-        "desc": "Nicky and Pippa narrating The Bible with Nicky and Pippa Gumbel"
-      },
-      "cta": "Download the app. Find your rhythm."
-    },
-    "body": "**The Bible with Nicky and Pippa Gumbel is a daily Bible reading plan which takes you through the whole Bible in 365 days.  It is ideal for anyone who is looking for an easy and accessible way to read and understand the Bible.** \n\nEach day includes passages from a Psalm or Proverb, the New Testament and the Old Testament along with a daily commentary from Nicky and Pippa Gumbel, former leaders of [ Holy Trinity Brompton (HTB)](https://htb.org/) Church in London and pioneers of [Alpha](https://alpha.org/). The Bible with Nicky and Pippa Gumbel will encourage you to engage more closely with the Bible, to apply its teachings to everyday life and to grow in your relationship with Jesus. \n\nYou can follow along by reading the text or listening to the audio commentary and you can choose the version that best suits your lifestyle; the Classic version (25 minutes), or a shorter Express or Youth version (both around 15 minutes). \n\nOver 4.5 million people from 160 countries have experienced The Bible with Nicky and Pippa Gumbel. Why not join them, find your own rhythm and draw closer to God.",
-    "cta": true,
-    "editions": false,
-    "testimonials": true,
-    "title": "About"
-  },
-  "it": {
-    "header": {
-      "title": "365 giorni nella Bibbia",
-      "strapline": "Sono 365 giorni ben spesi!",
-      "img": {
-        "src": "/assets/img/bioy-nicky-and-pippa-gumbel.jpg",
-        "desc": "Nicky e Pippa raccontano la Bibbia in un anno"
-      },
-      "cta": "Scarica l'applicazione. Trova il tuo ritmo."
-    },
-    "body": "**La Bibbia in un anno è un programma quotidiano di lettura della Bibbia che ti guida attraverso l'intera Bibbia in 365 giorni. È l'ideale per chiunque cerchi un modo semplice e accessibile per leggere e comprendere la Bibbia.**\n\nOgni giorno include passaggi di un Salmo o Proverbio, del Nuovo Testamento e dell'Antico Testamento insieme a un commento quotidiano di Nicky e Pippa Gumbel, leader di[Holy Trinity Brompton (HTB)](https://htb.org/) Churchin Londra e pionieri di[Alpha](https://alpha.org/). La Bibbia in un anno ti incoraggerà a impegnarti più da vicino con la Bibbia, ad applicare i suoi insegnamenti alla vita di tutti i giorni e a crescere nella tua relazione con Gesù.\n\nPuoi seguire leggendo il testo o ascoltando il commento audio e puoi scegliere la versione che meglio si adatta al tuo stile di vita; la versione classica (25 minuti) o una versione più breve Express o Youth (entrambe circa 15 minuti).\n\nOltre 4,5 milioni di persone di 160 paesi hanno sperimentato la Bibbia in un anno. Perché non unirti a loro, trovare il tuo ritmo e avvicinarti a Dio.",
-    "cta": true,
-    "editions": false,
-    "testimonials": true,
-    "title": "Di"
-  },
-  "fr": {
-    "title": "À propos",
-    "header": {
-      "title": "365 jours dans la Bible",
-      "strapline": "C'est 365 jours bien utilisés !",
-      "img": {
-        "src": "/assets/img/bioy-nicky-and-pippa-gumbel.jpg",
-        "desc": "Nicky et Pippa en train de raconter la Bible en 1 an"
-      },
-      "cta": "Téléchargez l'application. Trouvez votre rythme."
-    },
-    "body": "**La Bible en 1 an est un plan de lecture biblique quotidien qui vous fait parcourir toute la Bible en 365 jours. Il est idéal pour tous ceux qui recherchent un moyen simple et accessible de lire et de comprendre la Bible.**\n\nChaque jour comprend des passages d'un psaume ou d'un proverbe, du Nouveau Testament et de l'Ancien Testament, ainsi qu'un commentaire quotidien de Nicky & Pippa Gumbel, dirigeants de l'église [Holy Trinity Brompton (HTB)](https://htb.org/) à Londres et pionniers d'[Alpha](https://www.parcoursalpha.fr/). La Bible en 1 an vous encouragera à vous engager plus étroitement avec la Bible, à appliquer ses enseignements à la vie de tous les jours et à grandir dans votre relation avec Jésus.\n\nVous pouvez suivre en lisant le texte ou en écoutant le commentaire audio et vous pouvez choisir la version qui convient le mieux à votre style de vie ; la version Classique (25 minutes), ou une version plus courte, Express ou Jeunesse (environ 15 minutes chacune).\n\nPlus de 4,5 millions de personnes de 160 pays ont fait l'expérience de la Bible en 1 an. Pourquoi ne pas les rejoindre, trouver votre propre rythme et vous rapprocher de Dieu ?",
-    "cta": true,
-    "editions": false,
-    "testimonials": true
-  },
-  "es": {
-    "header": {
-      "title": "365 Días en la Biblia",
-      "strapline": "Únete a las 3 millones de personas que comienzan su día en la Biblia",
-      "cta": "Descarga la aplicación hoy",
-      "img": {
-        "src": "/assets/img/bioy-nicky-and-pippa-gumbel.jpg",
-        "desc": "Nicky y Pippa narrando la Biblia en Un Año"
-      }
-    },
-    "cta": true,
-    "editions": false,
-    "testimonials": true,
-    "body": "**La Biblia con Nicky y Pippa Gumbel es un plan diario de lectura bíblica que te lleva a través de toda la Biblia en 365 días. Es ideal para cualquier persona que busque una forma fácil y accesible de leer y comprender la Biblia.**\n\nCada día incluye pasajes del Nuevo Testamento, el Antiguo Testamento y los Salmos o Proverbios, junto con un comentario diario de Nicky y Pippa Gumbel, líderes de [Holy Trinity Brompton (HTB) Church](https://htb.org) en Londres y pioneros de [Alpha](https://alpha.org). La Biblia con Nicky y Pippa Gumbel alienta a los lectores a relacionarse más de cerca con la Biblia, a aplicar sus enseñanzas a la vida y a crecer en su relación con Jesús.\n\nLa Biblia con Nicky y Pippa Gumbel es una herramienta maravillosa para aquellos que acaban de terminar Alpha y buscan una manera fácil y accesible de leer y entender la Biblia. Cada día, los lectores pueden seguir leyendo el texto o escuchando el comentario de audio y pueden elegir la versión que mejor se adapte a su estilo de vida; la versión Clásica (25 minutos) o una versión Express más corta (10 minutos). También está disponible una versión para jóvenes. Únete a 3 millones de usuarios en todo el mundo cada día para leer La Biblia con Nicky y Pippa Gumbel.",
-    "title": "Sobre"
-  },
-  "zh": {
-    "header": {
-      "strapline": "与全球3百万人一起，用阅读圣经来开启新的一天",
-      "title": "365天 天天与圣经同行",
-      "cta": "现在就下载吧",
-      "img": {
-        "src": "/assets/img/bioy-nicky-and-pippa-gumbel.jpg",
-        "desc": "圣经日日行由力克和佩泊朗读"
-      }
-    },
-    "cta": true,
-    "editions": false,
-    "testimonials": true,
-    "title": "介绍",
-    "body": "**《圣经日日行》是一个每日读经灵修集，它帮助你在365天内读完整本圣经。本软件特别适合那些希望通过**一**种简单易懂的方式来阅读、理解《圣经》的人。**\n\n《圣经日日行》灵修集包含三部分：新约，旧约以及诗篇或箴言。每部分都附有甘力克和太太佩泊所写的圣经评注。甘力克和佩泊是启发国际事工的创始人，并且是伦敦圣三一布朗普顿（HTB）教会的领袖。《圣经日日行》帮助读者更好阅读《圣经》，并把教义应用到日常生活中，进而与耶稣建立亲密的关系。\n\n你可以阅读文本或聆听语音，也可选择最适合你的版本，它们是：经典版（25分钟）；快速版（10分钟）和青年版。（中文目前只支持经典版）\n\n在全球160个国家中，已经有450万人正在使用《圣经日日行》作为他们的每日灵修指南。现在就加入我们，按照你的节奏，每日亲近神！"
-  },
-  "ar": {
-    "header": {
-      "title": "365 giorni nella Bibbia",
-      "strapline": "Sono 365 giorni ben spesi!",
-      "img": {
-        "src": "/assets/img/bioy-nicky-and-pippa-gumbel.jpg",
-        "desc": "Nicky e Pippa raccontano la Bibbia in un anno"
-      },
-      "cta": "Scarica l'applicazione. Trova il tuo ritmo."
-    },
-    "cta": true,
-    "editions": false,
-    "testimonials": true,
-    "title": "حول",
-    "body": "**اب المقدس مع نيكي وبيبا غامبل هو خطة يومية لقراءة الكتاب المقدس تأخذك في رحلة عبر الكتاب المقدس بالكامل في 365 يومًا.**\\\nإنها مثالية لأي شخص يبحث عن طريقة سهلة وميسرة لقراءة الكتاب المقدس وفهمه.\n\nتشمل كل يوم مقاطع من المزامير أو الأمثال، العهد الجديد، والعهد القديم، بالإضافة إلى تعليق يومي من نيكي وبيبا غامبل، القادة السابقين لكنيسة [الثالوث الأقدس برومبتون (HTB)](https://htb.org/) في لندن ورواد [ألفا](https://alpha.org/).\\\nالكتاب المقدس مع نيكي وبيبا غامبل يشجعك على التفاعل بعمق مع الكتاب المقدس، وتطبيق تعاليمه في حياتك اليومية، والنمو في علاقتك مع يسوع.\n\nيمكنك متابعة الخطة بقراءة النصوص أو الاستماع إلى التعليقات الصوتية، ويمكنك اختيار النسخة التي تناسب أسلوب حياتك: النسخة الكلاسيكية (25 دقيقة)، أو النسخة الأقصر \"إكسبرس\" أو نسخة الشباب (كلاهما حوالي 15 دقيقة).\n\nأكثر من 4.5 مليون شخص من 160 دولة اختبروا الكتاب المقدس مع نيكي وبيبا غامبل. لماذا لا تنضم إليهم، تجد إيقاعك الخاص، وتقترب من الله؟"
-  },
-  "vi": {
-    "header": {
-      "title": "365 ngày trong Kinh Thánh",
-      "strapline": "Đó là 365 ngày chi tiêu tốt!",
-      "img": {
-        "src": "/assets/img/bioy-nicky-and-pippa-gumbel.jpg",
-        "desc": "Nicky and Pippa narrating The Bible with Nicky and Pippa Gumbel"
-      },
-      "cta": "Tải xuống ứng dụng. Tìm nhịp điệu của bạn."
-    },
-    "body": "**Kinh Thánh Trong Một Năm là một kế hoạch đọc Kinh Thánh hàng ngày sẽ đưa bạn qua toàn bộ Kinh Thánh trong 365 ngày. Cuốn sách lý tưởng cho bất kỳ ai đang tìm kiếm một cách dễ dàng và dễ tiếp cận để đọc và hiểu Kinh Thánh.**\n\nMỗi ngày bao gồm các đoạn từ Thi thiên hoặc Châm ngôn, Tân Ước và Cựu Ước cùng với bài bình luận hàng ngày của Nicky và Pippa Gumbel, những người lãnh đạo của [Holy Trinity Brompton (HTB)](https://htb.org/) Churchin London và những người tiên phong của [Alpha](https://alpha.org/). Cuốn Kinh Thánh Trong Một Năm sẽ khuyến khích bạn tìm hiểu Kinh Thánh chặt chẽ hơn, áp dụng những lời dạy của Kinh Thánh vào cuộc sống hàng ngày và phát triển trong mối quan hệ của bạn với Chúa Giê-su.\n\nBạn có thể theo dõi bằng cách đọc văn bản hoặc nghe bình luận bằng âm thanh và bạn có thể chọn phiên bản phù hợp nhất với lối sống của mình; phiên bản Cổ điển (25 phút) hoặc phiên bản Express hoặc Youth ngắn hơn (cả hai đều khoảng 15 phút).\n\nHơn 4,5 triệu người từ 160 quốc gia đã trải nghiệm Kinh Thánh trong một năm. Tại sao không tham gia cùng họ, tìm nhịp điệu của riêng bạn và đến gần hơn với Chúa.",
-    "cta": true,
-    "editions": false,
-    "testimonials": true,
-    "title": "Trong khoảng"
-  },
-  "th": {
-    "title": "เกี่ยวกับเรา",
-    "body": "**พระคัมภีร์ในหนึ่งปี (Bible in One Year) เป็นแผนการอ่านพระคัมภีร์ประจำวันที่จะพาคุณอ่านพระคัมภีร์ทั้งเล่มใน 365 วัน เหมาะอย่างยิ่งสำหรับผู้ที่กำลังมองหาวิธีอ่านและทำความเข้าใจพระคัมภีร์ที่ง่ายและเข้าถึงได้**\n\nในแต่ละวันประกอบด้วยพระคำจากสดุดีหรือสุภาษิต พันธสัญญาใหม่ และพันธสัญญาเดิม พร้อมด้วยคำอธิบายประจำวันจากนิคกี้ และพิพพา กัมเบล ผู้นำของคริสตจักร [Holy Trinity Brompton (HTB)](https://htb.org/) ในลอนดอน และผู้บุกเบิก  [Alpha ](https://alpha.org/)พระคัมภีร์ในหนึ่งปีจะช่วยให้คุณมีส่วนร่วมอย่างใกล้ชิดกับพระคัมภีร์ นำคำสอนของพระคัมภีร์ไปใช้ในชีวิตประจำวันและเติบโตในความสัมพันธ์กับพระเยซู\n\nคุณสามารถทำตามได้ด้วยการอ่านหรือฟังเสียงบรรยาย แล้วเลือกเวอร์ชั่นที่เหมาะกับไลฟ์สไตล์ของคุณ เวอร์ชั่นคลาสสิก (25 นาที) หรือเวอร์ชั่น ด่วนพิเศษ (Express) หรือ อนุชน (Youth) ที่สั้นกว่า (ทั้งสองประมาณ 15 นาที)\n\nผู้คนกว่า 4.5 ล้านคนจาก 160 ประเทศได้มีการใช้พระคัมภีร์ในหนึ่งปี ทำไมไม่เข้าร่วมกับพวกเขา ค้นหาจังหวะของคุณเองและเข้าใกล้พระเจ้ามากขึ้น",
-    "header": {
-      "title": "365 Thai Header",
-      "img": {
-        "src": "/assets/img/bioy-nicky-and-pippa-gumbel.jpg",
-        "desc": "Nicky and Pippa narrating The Bible with Nicky and Pippa Gumbel"
-      },
-      "strapline": "That's 365 days well spent! - Thai",
-      "cta": "Download the app. Find your rhythm. Thai"
-    },
-    "cta": true,
-    "editions": false,
-    "testimonials": true
-  },
-  "id": {
-    "title": "About",
-    "body": "**The Bible with Nicky and Pippa Gumbel is a daily Bible reading plan which takes you through the whole Bible in 365 days.  It is ideal for anyone who is looking for an easy and accessible way to read and understand the Bible.** \n\nEach day includes passages from a Psalm or Proverb, the New Testament and the Old Testament along with a daily commentary from Nicky and Pippa Gumbel, leaders of[ Holy Trinity Brompton (HTB)](https://htb.org/) Church in London and pioneers of [Alpha](https://alpha.org/). The Bible with Nicky and Pippa Gumbel will encourage you to engage more closely with the Bible, to apply its teachings to everyday life and to grow in your relationship with Jesus. \n\nYou can follow along by reading the text or listening to the audio commentary and you can choose the version that best suits your lifestyle; the Classic version (25 minutes), or a shorter Express or Youth version (both around 15 minutes). \n\nOver 4.5 million people from 160 countries have experienced Bible in One Year. Why not join them, find your own rhythm and draw closer to God.",
-    "cta": true,
-    "editions": false
-  }
+	"en": {
+		"title": "About",
+		"story": {
+			"eyebrow": "About Bible Daily From Alpha",
+			"heading": "Our",
+			"italic": "story",
+			"left": "It began with a couple who were in an Alpha group led by Nicky and Pippa Gumbel at Holy Trinity Brompton (HTB) Church in London. After the course, they wanted to start reading the Bible but weren’t sure where to begin. Nicky was already reading through the Bible over the course of a year and he offered to send them the daily readings along with some reflections from him and Pippa.\n\nBefore long, others were asking to receive the readings and reflections too.\n\nOn 1 January 2009, Nicky and Pippa began sharing the daily readings and their reflections by email with the wider HTB congregation. Many took up the challenge of reading the whole Bible in a year.",
+			"right": "For the next few years, Nicky dedicated several hours each day to refining the reflections, even on Christmas Day! As the readership grew, the devotions were brought together in an app, and the 365-day reading plan was later adopted by YouVersion. People around the world began asking to access the plan in their own language.\n\nToday, Bible Daily From Alpha is available in 12 languages, with audio versions in English, German, Arabic, Mandarin, Hindi and Italian.",
+			"highlight": "What began as a simple offer to help two people read the Bible has reached more than 14 million people across the globe."
+		},
+		"mission": {
+			"eyebrow": "Why we exist",
+			"heading": "Our",
+			"italic": "mission",
+			"body": "Bible Daily From Alpha is a trusted companion for everyday faith. Our mission is to help people to discover and develop a relationship with Jesus, and to apply the wisdom of the Bible to everyday life. Through guided Bible reading plans, topical series and practical teaching, Bible Daily From Alpha makes the Bible accessible, relevant and engaging for people at every stage of their faith journey."
+		},
+		"photoAlt": "Nicky Gumbel smiling at his desk, wearing headphones in front of a microphone",
+		"connection": {
+			"eyebrow": "How does it work?",
+			"heading": "Our",
+			"italic": "connection",
+			"headingEnd": "with Alpha",
+			"body": "Bible Daily From Alpha is a resource provided by Alpha International, which exists to equip the church to help people discover and develop a relationship with Jesus. Alpha is a free course, pioneered by Nicky Gumbel. It unpacks the basics of the Christian faith in an open, friendly environment. If you’re curious about the Christian faith, Alpha is a great place to begin and you will find it running all around the world."
+		},
+		"learnMore": {
+			"eyebrow": "About Nicky and Pippa Gumbel",
+			"heading": "Learn",
+			"italic": "more",
+			"headingEnd": "about Alpha",
+			"body": "Nicky Gumbel is the pioneer of Alpha and the former Vicar of Holy Trinity Brompton in London, which he led with his wife Pippa. Together, they introduced Bible commentary as a daily email for their congregation in 2009. Since then, Bible Daily From Alpha has become a successful app, book, podcast, and website with a global following."
+		},
+		"quote": {
+			"text": "“Join us as we read the Bible *each day*. It’s practice that we have been doing for over 30 years and we hope it will benefit your life as much as it *has ours*.”",
+			"attribution": "Nicky and Pippa Gumbel",
+			"imageAlt": "Nicky and Pippa Gumbel smiling as they look at a phone together"
+		}
+	},
+	"de": {
+		"title": "Über uns",
+		"story": {
+			"eyebrow": "Über Bible Daily From Alpha",
+			"heading": "Unsere",
+			"italic": "Geschichte",
+			"left": "Alles begann mit einem Ehepaar, das in einer Alpha-Gruppe von Nicky und Pippa Gumbel an der Holy Trinity Brompton (HTB) Church in London war. Nach dem Kurs wollten die beiden anfangen, die Bibel zu lesen, wussten aber nicht, wo sie beginnen sollten. Nicky las die Bibel damals schon innerhalb eines Jahres durch und bot an, ihnen die täglichen Lesungen zusammen mit ein paar Gedanken von ihm und Pippa zu schicken.\n\nSchon bald wollten auch andere die Lesungen und Gedanken bekommen.\n\nAm 1. Januar 2009 begannen Nicky und Pippa, die täglichen Lesungen und ihre Gedanken per E-Mail mit der ganzen HTB-Gemeinde zu teilen. Viele nahmen die Herausforderung an, die ganze Bibel in einem Jahr zu lesen.",
+			"right": "In den folgenden Jahren verbrachte Nicky jeden Tag mehrere Stunden damit, die Gedanken zu überarbeiten – sogar am ersten Weihnachtstag! Als die Leserschaft wuchs, wurden die Andachten in einer App zusammengeführt, und der 365-Tage-Leseplan wurde später von YouVersion übernommen. Menschen auf der ganzen Welt fragten nach dem Plan in ihrer eigenen Sprache.\n\nHeute gibt es Bible Daily From Alpha in 12 Sprachen, mit Audioversionen auf Englisch, Deutsch, Arabisch, Mandarin, Hindi und Italienisch.",
+			"highlight": "Was als einfaches Angebot begann, zwei Menschen beim Bibellesen zu helfen, hat inzwischen mehr als 14 Millionen Menschen auf der ganzen Welt erreicht."
+		},
+		"mission": {
+			"eyebrow": "Warum es uns gibt",
+			"heading": "Unsere",
+			"italic": "Mission",
+			"body": "Bible Daily From Alpha ist ein verlässlicher Begleiter für den Glauben im Alltag. Unsere Mission ist es, Menschen zu helfen, eine Beziehung zu Jesus zu entdecken und zu vertiefen und die Weisheit der Bibel im Alltag anzuwenden. Mit begleiteten Bibelleseplänen, thematischen Reihen und praktischer Lehre macht Bible Daily From Alpha die Bibel zugänglich, relevant und lebendig – für Menschen in jeder Phase ihres Glaubensweges."
+		},
+		"photoAlt": "Nicky Gumbel lächelt an seinem Schreibtisch, mit Kopfhörern vor einem Mikrofon",
+		"connection": {
+			"eyebrow": "Wie funktioniert das?",
+			"heading": "Unsere",
+			"italic": "Verbindung",
+			"headingEnd": "zu Alpha",
+			"body": "Bible Daily From Alpha ist ein Angebot von Alpha International. Alpha International befähigt Kirchen, Menschen zu helfen, eine Beziehung zu Jesus zu entdecken und zu vertiefen. Alpha ist ein kostenloser Kurs, den Nicky Gumbel entwickelt hat. Er erklärt die Grundlagen des christlichen Glaubens in einer offenen, freundlichen Atmosphäre. Wenn du neugierig auf den christlichen Glauben bist, ist Alpha ein guter Anfang – Alpha-Kurse gibt es auf der ganzen Welt."
+		},
+		"learnMore": {
+			"eyebrow": "Über Nicky und Pippa Gumbel",
+			"heading": "Erfahre",
+			"italic": "mehr",
+			"headingEnd": "über Alpha",
+			"body": "Nicky Gumbel hat Alpha ins Leben gerufen und war Pfarrer der Holy Trinity Brompton in London, die er gemeinsam mit seiner Frau Pippa leitete. 2009 begannen die beiden, ihrer Gemeinde täglich einen Bibelkommentar per E-Mail zu schicken. Daraus ist Bible Daily From Alpha geworden: eine erfolgreiche App, ein Buch, ein Podcast und eine Website, die Menschen auf der ganzen Welt nutzen."
+		},
+		"quote": {
+			"text": "„Lies mit uns *jeden Tag* in der Bibel. Wir tun das seit über 30 Jahren und hoffen, dass es dein Leben genauso bereichert, wie es *unseres bereichert hat*.“",
+			"attribution": "Nicky und Pippa Gumbel",
+			"imageAlt": "Nicky und Pippa Gumbel schauen lächelnd gemeinsam auf ein Handy"
+		}
+	},
+	"es": {
+		"title": "Quiénes somos",
+		"story": {
+			"eyebrow": "Acerca de Bible Daily From Alpha",
+			"heading": "Nuestra",
+			"italic": "historia",
+			"left": "Todo comenzó con una pareja que estaba en un grupo de Alpha dirigido por Nicky y Pippa Gumbel en la iglesia Holy Trinity Brompton (HTB) de Londres. Después del curso, querían empezar a leer la Biblia, pero no sabían por dónde empezar. Nicky ya estaba leyendo la Biblia entera a lo largo de un año y se ofreció a enviarles las lecturas diarias junto con algunas reflexiones suyas y de Pippa.\n\nAl poco tiempo, otras personas también pidieron recibir las lecturas y las reflexiones.\n\nEl 1 de enero de 2009, Nicky y Pippa empezaron a compartir por correo electrónico las lecturas diarias y sus reflexiones con toda la congregación de HTB. Muchos aceptaron el reto de leer toda la Biblia en un año.",
+			"right": "Durante los años siguientes, Nicky dedicó varias horas al día a pulir las reflexiones, ¡incluso el día de Navidad! A medida que crecía el número de lectores, los devocionales se reunieron en una aplicación, y más tarde YouVersion adoptó el plan de lectura de 365 días. Personas de todo el mundo empezaron a pedir el plan en su propio idioma.\n\nHoy, Bible Daily From Alpha está disponible en 12 idiomas, con versiones en audio en inglés, alemán, árabe, mandarín, hindi e italiano.",
+			"highlight": "Lo que empezó como un sencillo ofrecimiento para ayudar a dos personas a leer la Biblia ha llegado a más de 14 millones de personas en todo el mundo."
+		},
+		"mission": {
+			"eyebrow": "Por qué existimos",
+			"heading": "Nuestra",
+			"italic": "misión",
+			"body": "Bible Daily From Alpha es un compañero de confianza para la fe de cada día. Nuestra misión es ayudar a las personas a descubrir y desarrollar una relación con Jesús, y a aplicar la sabiduría de la Biblia a la vida diaria. A través de planes de lectura bíblica guiados, series temáticas y enseñanza práctica, Bible Daily From Alpha hace que la Biblia sea accesible, relevante y atractiva para personas en cualquier etapa de su camino de fe."
+		},
+		"photoAlt": "Nicky Gumbel sonríe en su escritorio, con auriculares frente a un micrófono",
+		"connection": {
+			"eyebrow": "¿Cómo funciona?",
+			"heading": "Nuestra",
+			"italic": "conexión",
+			"headingEnd": "con Alpha",
+			"body": "Bible Daily From Alpha es un recurso de Alpha International, que existe para equipar a la iglesia a ayudar a las personas a descubrir y desarrollar una relación con Jesús. Alpha es un curso gratuito creado por Nicky Gumbel. Explica los fundamentos de la fe cristiana en un ambiente abierto y acogedor. Si sientes curiosidad por la fe cristiana, Alpha es un gran lugar para empezar, y lo encontrarás en todo el mundo."
+		},
+		"learnMore": {
+			"eyebrow": "Acerca de Nicky y Pippa Gumbel",
+			"heading": "Descubre",
+			"italic": "más",
+			"headingEnd": "sobre Alpha",
+			"body": "Nicky Gumbel es el creador de Alpha y fue vicario de Holy Trinity Brompton en Londres, iglesia que dirigió junto con su esposa Pippa. En 2009 empezaron a enviar a su congregación un comentario bíblico diario por correo electrónico. Desde entonces, Bible Daily From Alpha se ha convertido en una aplicación, un libro, un pódcast y un sitio web con seguidores en todo el mundo."
+		},
+		"quote": {
+			"text": "«Acompáñanos a leer la Biblia *cada día*. Es una práctica que llevamos haciendo más de 30 años y esperamos que bendiga tu vida tanto como *ha bendecido la nuestra*.»",
+			"attribution": "Nicky y Pippa Gumbel",
+			"imageAlt": "Nicky y Pippa Gumbel sonríen mientras miran juntos un teléfono"
+		}
+	},
+	"fr": {
+		"title": "À propos",
+		"story": {
+			"eyebrow": "À propos de Bible Daily From Alpha",
+			"heading": "Notre",
+			"italic": "histoire",
+			"left": "Tout a commencé avec un couple qui participait à un groupe Alpha animé par Nicky et Pippa Gumbel à l’église Holy Trinity Brompton (HTB), à Londres. Après le parcours, ils voulaient commencer à lire la Bible, mais ne savaient pas par où commencer. Nicky lisait déjà la Bible en entier sur une année et il leur a proposé de leur envoyer les lectures du jour accompagnées de quelques réflexions de sa part et de celle de Pippa.\n\nTrès vite, d’autres ont demandé à recevoir eux aussi les lectures et les réflexions.\n\nLe 1er janvier 2009, Nicky et Pippa ont commencé à partager les lectures du jour et leurs réflexions par e-mail avec toute l’assemblée de HTB. Beaucoup ont relevé le défi de lire toute la Bible en un an.",
+			"right": "Pendant les années qui ont suivi, Nicky a consacré plusieurs heures par jour à retravailler les réflexions, même le jour de Noël ! À mesure que le nombre de lecteurs augmentait, les méditations ont été réunies dans une application, et le plan de lecture sur 365 jours a ensuite été repris par YouVersion. Partout dans le monde, des personnes ont demandé à pouvoir le lire dans leur propre langue.\n\nAujourd’hui, Bible Daily From Alpha est disponible en 12 langues, avec des versions audio en anglais, allemand, arabe, mandarin, hindi et italien.",
+			"highlight": "Ce qui a commencé comme une simple proposition pour aider deux personnes à lire la Bible a touché plus de 14 millions de personnes dans le monde."
+		},
+		"mission": {
+			"eyebrow": "Notre raison d’être",
+			"heading": "Notre",
+			"italic": "mission",
+			"body": "Bible Daily From Alpha est un compagnon de confiance pour vivre sa foi au quotidien. Notre mission est d’aider chacun à découvrir et à approfondir une relation avec Jésus, et à appliquer la sagesse de la Bible à la vie de tous les jours. Grâce à des plans de lecture guidés, des séries thématiques et un enseignement concret, Bible Daily From Alpha rend la Bible accessible, pertinente et vivante pour chacun, quelle que soit l’étape de son parcours de foi."
+		},
+		"photoAlt": "Nicky Gumbel sourit à son bureau, un casque sur les oreilles, devant un micro",
+		"connection": {
+			"eyebrow": "Comment ça marche ?",
+			"heading": "Notre",
+			"italic": "lien",
+			"headingEnd": "avec Alpha",
+			"body": "Bible Daily From Alpha est une ressource proposée par Alpha International, qui a pour vocation d’équiper l’Église pour aider chacun à découvrir et à approfondir une relation avec Jésus. Alpha est un parcours gratuit lancé par Nicky Gumbel. Il présente les bases de la foi chrétienne dans un cadre ouvert et convivial. Si la foi chrétienne vous intrigue, Alpha est un excellent point de départ, et vous le trouverez partout dans le monde."
+		},
+		"learnMore": {
+			"eyebrow": "À propos de Nicky et Pippa Gumbel",
+			"heading": "En savoir",
+			"italic": "plus",
+			"headingEnd": "sur Alpha",
+			"body": "Nicky Gumbel est le fondateur d’Alpha et l’ancien pasteur de Holy Trinity Brompton à Londres, église qu’il a dirigée avec sa femme Pippa. En 2009, ils ont commencé à envoyer chaque jour un commentaire biblique par e-mail à leur assemblée. Depuis, Bible Daily From Alpha est devenu une application, un livre, un podcast et un site web suivis dans le monde entier."
+		},
+		"quote": {
+			"text": "« Rejoignez-nous pour lire la Bible *chaque jour*. C’est une habitude que nous avons depuis plus de 30 ans, et nous espérons qu’elle sera aussi bénéfique pour votre vie qu’elle *l’a été pour la nôtre*. »",
+			"attribution": "Nicky et Pippa Gumbel",
+			"imageAlt": "Nicky et Pippa Gumbel sourient en regardant ensemble un téléphone"
+		}
+	},
+	"it": {
+		"title": "Chi siamo",
+		"story": {
+			"eyebrow": "Chi è Bible Daily From Alpha",
+			"heading": "La nostra",
+			"italic": "storia",
+			"left": "Tutto è cominciato con una coppia che partecipava a un gruppo Alpha guidato da Nicky e Pippa Gumbel nella chiesa di Holy Trinity Brompton (HTB) a Londra. Dopo il corso, volevano iniziare a leggere la Bibbia, ma non sapevano da dove cominciare. Nicky stava già leggendo tutta la Bibbia nel corso di un anno e si offrì di mandare loro le letture quotidiane insieme ad alcune riflessioni sue e di Pippa.\n\nIn poco tempo, anche altri chiesero di ricevere le letture e le riflessioni.\n\nIl 1° gennaio 2009 Nicky e Pippa iniziarono a condividere via e-mail le letture quotidiane e le loro riflessioni con tutta la comunità di HTB. Molti accettarono la sfida di leggere tutta la Bibbia in un anno.",
+			"right": "Negli anni successivi Nicky dedicò ogni giorno diverse ore a perfezionare le riflessioni, perfino il giorno di Natale! Con la crescita dei lettori, le meditazioni furono raccolte in un’app e il piano di lettura di 365 giorni fu poi adottato da YouVersion. Persone di tutto il mondo iniziarono a chiedere il piano nella propria lingua.\n\nOggi Bible Daily From Alpha è disponibile in 12 lingue, con versioni audio in inglese, tedesco, arabo, mandarino, hindi e italiano.",
+			"highlight": "Quello che era iniziato come una semplice offerta per aiutare due persone a leggere la Bibbia ha raggiunto più di 14 milioni di persone in tutto il mondo."
+		},
+		"mission": {
+			"eyebrow": "Perché esistiamo",
+			"heading": "La nostra",
+			"italic": "missione",
+			"body": "Bible Daily From Alpha è un compagno affidabile per la fede di ogni giorno. La nostra missione è aiutare le persone a scoprire e approfondire una relazione con Gesù e ad applicare la saggezza della Bibbia alla vita quotidiana. Con piani di lettura biblica guidati, serie tematiche e insegnamenti pratici, Bible Daily From Alpha rende la Bibbia accessibile, attuale e coinvolgente per le persone in ogni fase del loro cammino di fede."
+		},
+		"photoAlt": "Nicky Gumbel sorride alla sua scrivania, con le cuffie davanti a un microfono",
+		"connection": {
+			"eyebrow": "Come funziona?",
+			"heading": "Il nostro",
+			"italic": "legame",
+			"headingEnd": "con Alpha",
+			"body": "Bible Daily From Alpha è una risorsa offerta da Alpha International, che esiste per preparare la chiesa ad aiutare le persone a scoprire e approfondire una relazione con Gesù. Alpha è un corso gratuito ideato da Nicky Gumbel. Presenta le basi della fede cristiana in un ambiente aperto e accogliente. Se sei curioso di conoscere la fede cristiana, Alpha è un ottimo punto di partenza e lo trovi in tutto il mondo."
+		},
+		"learnMore": {
+			"eyebrow": "Chi sono Nicky e Pippa Gumbel",
+			"heading": "Scopri di",
+			"italic": "più",
+			"headingEnd": "su Alpha",
+			"body": "Nicky Gumbel è l’ideatore di Alpha ed è stato vicario di Holy Trinity Brompton a Londra, chiesa che ha guidato insieme alla moglie Pippa. Nel 2009 hanno iniziato a inviare alla loro comunità un commento biblico quotidiano via e-mail. Da allora Bible Daily From Alpha è diventato un’app, un libro, un podcast e un sito web seguiti in tutto il mondo."
+		},
+		"quote": {
+			"text": "«Unisciti a noi nella lettura della Bibbia *ogni giorno*. È una pratica che portiamo avanti da più di 30 anni e speriamo che arricchisca la tua vita quanto *ha arricchito la nostra*.»",
+			"attribution": "Nicky e Pippa Gumbel",
+			"imageAlt": "Nicky e Pippa Gumbel sorridono guardando insieme un telefono"
+		}
+	},
+	"id": {
+		"title": "Tentang kami",
+		"story": {
+			"eyebrow": "Tentang Bible Daily From Alpha",
+			"heading": "Kisah",
+			"italic": "kami",
+			"left": "Semuanya dimulai dari sepasang suami istri yang mengikuti kelompok Alpha yang dipimpin Nicky dan Pippa Gumbel di Gereja Holy Trinity Brompton (HTB) di London. Setelah kursus selesai, mereka ingin mulai membaca Alkitab, tetapi tidak tahu harus mulai dari mana. Saat itu Nicky sedang membaca seluruh Alkitab dalam satu tahun, dan ia menawarkan untuk mengirimkan bacaan harian beserta beberapa renungan darinya dan Pippa.\n\nTidak lama kemudian, orang lain juga meminta untuk menerima bacaan dan renungan itu.\n\nPada 1 Januari 2009, Nicky dan Pippa mulai membagikan bacaan harian dan renungan mereka melalui email kepada seluruh jemaat HTB. Banyak yang menerima tantangan untuk membaca seluruh Alkitab dalam satu tahun.",
+			"right": "Selama beberapa tahun berikutnya, Nicky menghabiskan beberapa jam setiap hari untuk menyempurnakan renungan, bahkan pada hari Natal! Seiring bertambahnya pembaca, renungan-renungan itu dihimpun dalam sebuah aplikasi, dan rencana baca 365 hari kemudian diadopsi oleh YouVersion. Orang-orang di seluruh dunia mulai meminta rencana ini dalam bahasa mereka sendiri.\n\nKini, Bible Daily From Alpha tersedia dalam 12 bahasa, dengan versi audio dalam bahasa Inggris, Jerman, Arab, Mandarin, Hindi, dan Italia.",
+			"highlight": "Apa yang dimulai sebagai tawaran sederhana untuk membantu dua orang membaca Alkitab kini telah menjangkau lebih dari 14 juta orang di seluruh dunia."
+		},
+		"mission": {
+			"eyebrow": "Mengapa kami ada",
+			"heading": "Misi",
+			"italic": "kami",
+			"body": "Bible Daily From Alpha adalah teman tepercaya untuk iman sehari-hari. Misi kami adalah membantu orang menemukan dan mengembangkan hubungan dengan Yesus, serta menerapkan hikmat Alkitab dalam kehidupan sehari-hari. Melalui rencana baca Alkitab terpandu, seri bertema, dan pengajaran praktis, Bible Daily From Alpha membuat Alkitab mudah diakses, relevan, dan menarik bagi orang di setiap tahap perjalanan iman mereka."
+		},
+		"photoAlt": "Nicky Gumbel tersenyum di mejanya, memakai headphone di depan mikrofon",
+		"connection": {
+			"eyebrow": "Bagaimana cara kerjanya?",
+			"heading": "Hubungan",
+			"italic": "kami",
+			"headingEnd": "dengan Alpha",
+			"body": "Bible Daily From Alpha adalah sumber yang disediakan oleh Alpha International, yang hadir untuk memperlengkapi gereja agar dapat membantu orang menemukan dan mengembangkan hubungan dengan Yesus. Alpha adalah kursus gratis yang dirintis oleh Nicky Gumbel. Kursus ini menjelaskan dasar-dasar iman Kristen dalam suasana yang terbuka dan bersahabat. Jika Anda ingin tahu tentang iman Kristen, Alpha adalah tempat yang tepat untuk memulai, dan Alpha diadakan di seluruh dunia."
+		},
+		"learnMore": {
+			"eyebrow": "Tentang Nicky dan Pippa Gumbel",
+			"heading": "Kenali",
+			"italic": "lebih jauh",
+			"headingEnd": "tentang Alpha",
+			"body": "Nicky Gumbel adalah perintis Alpha dan mantan Vikaris Holy Trinity Brompton di London, gereja yang ia pimpin bersama istrinya, Pippa. Pada 2009, mereka mulai mengirimkan tafsiran Alkitab harian melalui email kepada jemaat mereka. Sejak itu, Bible Daily From Alpha telah menjadi aplikasi, buku, podcast, dan situs web yang diikuti orang di seluruh dunia."
+		},
+		"quote": {
+			"text": "“Bergabunglah bersama kami membaca Alkitab *setiap hari*. Kebiasaan ini telah kami jalani selama lebih dari 30 tahun, dan kami berharap ini memberkati hidup Anda sebagaimana ini *telah memberkati hidup kami*.”",
+			"attribution": "Nicky dan Pippa Gumbel",
+			"imageAlt": "Nicky dan Pippa Gumbel tersenyum sambil melihat ponsel bersama"
+		}
+	},
+	"vi": {
+		"title": "Giới thiệu",
+		"story": {
+			"eyebrow": "Về Bible Daily From Alpha",
+			"heading": "Câu chuyện",
+			"italic": "của chúng tôi",
+			"left": "Mọi chuyện bắt đầu từ một cặp vợ chồng tham gia nhóm Alpha do Nicky và Pippa Gumbel hướng dẫn tại Hội thánh Holy Trinity Brompton (HTB) ở London. Sau khóa học, họ muốn bắt đầu đọc Kinh Thánh nhưng không biết bắt đầu từ đâu. Khi ấy Nicky đang đọc hết Kinh Thánh trong một năm, và ông đề nghị gửi cho họ các bài đọc hằng ngày kèm theo một vài suy ngẫm của ông và Pippa.\n\nKhông lâu sau, nhiều người khác cũng xin được nhận các bài đọc và suy ngẫm.\n\nNgày 1 tháng 1 năm 2009, Nicky và Pippa bắt đầu chia sẻ các bài đọc hằng ngày và suy ngẫm của mình qua email với toàn thể hội chúng HTB. Nhiều người đã nhận lời thử thách đọc hết Kinh Thánh trong một năm.",
+			"right": "Trong những năm tiếp theo, mỗi ngày Nicky dành nhiều giờ để trau chuốt các bài suy ngẫm, kể cả vào ngày Giáng Sinh! Khi số người đọc tăng lên, các bài tĩnh nguyện được tập hợp vào một ứng dụng, và kế hoạch đọc 365 ngày sau đó được YouVersion đưa vào sử dụng. Mọi người trên khắp thế giới bắt đầu xin được đọc kế hoạch bằng ngôn ngữ của mình.\n\nNgày nay, Bible Daily From Alpha có mặt bằng 12 ngôn ngữ, với bản âm thanh tiếng Anh, Đức, Ả Rập, Quan Thoại, Hindi và Ý.",
+			"highlight": "Điều bắt đầu từ một lời đề nghị đơn sơ nhằm giúp hai người đọc Kinh Thánh nay đã đến với hơn 14 triệu người trên khắp thế giới."
+		},
+		"mission": {
+			"eyebrow": "Lý do chúng tôi tồn tại",
+			"heading": "Sứ mệnh",
+			"italic": "của chúng tôi",
+			"body": "Bible Daily From Alpha là người bạn đồng hành đáng tin cậy cho đức tin mỗi ngày. Sứ mệnh của chúng tôi là giúp mọi người khám phá và phát triển mối quan hệ với Chúa Giê-xu, đồng thời áp dụng sự khôn ngoan của Kinh Thánh vào đời sống hằng ngày. Qua các kế hoạch đọc Kinh Thánh có hướng dẫn, các loạt bài theo chủ đề và sự dạy dỗ thực tế, Bible Daily From Alpha giúp Kinh Thánh trở nên dễ tiếp cận, thiết thực và cuốn hút với mọi người, dù họ đang ở giai đoạn nào trên hành trình đức tin."
+		},
+		"photoAlt": "Nicky Gumbel mỉm cười bên bàn làm việc, đeo tai nghe trước micrô",
+		"connection": {
+			"eyebrow": "Hoạt động như thế nào?",
+			"heading": "Mối liên hệ",
+			"italic": "của chúng tôi",
+			"headingEnd": "với Alpha",
+			"body": "Bible Daily From Alpha là tài nguyên do Alpha International cung cấp. Alpha International tồn tại để trang bị cho hội thánh giúp mọi người khám phá và phát triển mối quan hệ với Chúa Giê-xu. Alpha là một khóa học miễn phí do Nicky Gumbel khởi xướng. Khóa học giới thiệu những điều căn bản của đức tin Cơ Đốc trong một bầu không khí cởi mở, thân thiện. Nếu bạn muốn tìm hiểu về đức tin Cơ Đốc, Alpha là nơi tuyệt vời để bắt đầu, và bạn có thể tìm thấy Alpha ở khắp nơi trên thế giới."
+		},
+		"learnMore": {
+			"eyebrow": "Về Nicky và Pippa Gumbel",
+			"heading": "Tìm hiểu",
+			"italic": "thêm",
+			"headingEnd": "về Alpha",
+			"body": "Nicky Gumbel là người khởi xướng Alpha và từng là mục sư quản nhiệm Holy Trinity Brompton ở London, hội thánh mà ông dẫn dắt cùng vợ là Pippa. Năm 2009, hai ông bà bắt đầu gửi bài giải nghĩa Kinh Thánh hằng ngày qua email cho hội chúng. Từ đó, Bible Daily From Alpha đã trở thành một ứng dụng, cuốn sách, podcast và trang web được nhiều người trên khắp thế giới theo dõi."
+		},
+		"quote": {
+			"text": "“Hãy cùng chúng tôi đọc Kinh Thánh *mỗi ngày*. Đây là thói quen chúng tôi đã giữ hơn 30 năm, và chúng tôi mong nó sẽ đem lại lợi ích cho cuộc sống của bạn như *đã đem lại cho chúng tôi*.”",
+			"attribution": "Nicky và Pippa Gumbel",
+			"imageAlt": "Nicky và Pippa Gumbel mỉm cười cùng nhìn vào điện thoại"
+		}
+	},
+	"th": {
+		"title": "เกี่ยวกับเรา",
+		"story": {
+			"eyebrow": "เกี่ยวกับ Bible Daily From Alpha",
+			"heading": "เรื่องราว",
+			"italic": "ของเรา",
+			"left": "ทุกอย่างเริ่มต้นจากคู่สามีภรรยาคู่หนึ่งที่อยู่ในกลุ่ม Alpha ซึ่งนำโดยนิคกี้และพิปปา กัมเบิล ที่คริสตจักรโฮลีทรินิตีบรอมป์ตัน (HTB) ในลอนดอน หลังจบหลักสูตร พวกเขาอยากเริ่มอ่านพระคัมภีร์แต่ไม่รู้จะเริ่มจากตรงไหน ตอนนั้นนิคกี้กำลังอ่านพระคัมภีร์ทั้งเล่มภายในหนึ่งปีอยู่แล้ว เขาจึงเสนอจะส่งบทอ่านประจำวันพร้อมข้อคิดสั้น ๆ จากเขาและพิปปาให้\n\nไม่นานนัก คนอื่น ๆ ก็ขอรับบทอ่านและข้อคิดด้วย\n\nวันที่ 1 มกราคม 2009 นิคกี้และพิปปาเริ่มแบ่งปันบทอ่านประจำวันและข้อคิดทางอีเมลกับสมาชิกทั้งคริสตจักร HTB หลายคนรับคำท้าที่จะอ่านพระคัมภีร์ทั้งเล่มภายในหนึ่งปี",
+			"right": "ในช่วงหลายปีต่อมา นิคกี้ใช้เวลาหลายชั่วโมงทุกวันเพื่อขัดเกลาข้อคิด แม้แต่ในวันคริสต์มาส! เมื่อผู้อ่านเพิ่มขึ้น บทเฝ้าเดี่ยวเหล่านี้ก็ถูกรวบรวมไว้ในแอป และต่อมา YouVersion ได้นำแผนการอ่าน 365 วันไปใช้ ผู้คนทั่วโลกเริ่มขออ่านแผนนี้ในภาษาของตนเอง\n\nวันนี้ Bible Daily From Alpha มีให้บริการใน 12 ภาษา พร้อมฉบับเสียงภาษาอังกฤษ เยอรมัน อาหรับ จีนกลาง ฮินดี และอิตาลี",
+			"highlight": "สิ่งที่เริ่มต้นจากข้อเสนอง่าย ๆ เพื่อช่วยคนสองคนอ่านพระคัมภีร์ ได้เข้าถึงผู้คนกว่า 14 ล้านคนทั่วโลก"
+		},
+		"mission": {
+			"eyebrow": "เหตุผลที่เรามีอยู่",
+			"heading": "พันธกิจ",
+			"italic": "ของเรา",
+			"body": "Bible Daily From Alpha คือเพื่อนคู่ใจที่ไว้ใจได้สำหรับความเชื่อในทุกวัน พันธกิจของเราคือช่วยให้ผู้คนค้นพบและพัฒนาความสัมพันธ์กับพระเยซู และนำสติปัญญาจากพระคัมภีร์ไปใช้ในชีวิตประจำวัน ผ่านแผนการอ่านพระคัมภีร์แบบมีแนวทาง ชุดบทอ่านตามหัวข้อ และคำสอนที่นำไปใช้ได้จริง Bible Daily From Alpha ทำให้พระคัมภีร์เข้าถึงง่าย เกี่ยวข้องกับชีวิต และน่าติดตามสำหรับผู้คนในทุกช่วงของเส้นทางความเชื่อ"
+		},
+		"photoAlt": "นิคกี้ กัมเบิล ยิ้มอยู่ที่โต๊ะทำงาน สวมหูฟังอยู่หน้าไมโครโฟน",
+		"connection": {
+			"eyebrow": "ทำงานอย่างไร?",
+			"heading": "ความเชื่อมโยง",
+			"italic": "ของเรา",
+			"headingEnd": "กับ Alpha",
+			"body": "Bible Daily From Alpha เป็นแหล่งข้อมูลจาก Alpha International ซึ่งมีเป้าหมายเพื่อเตรียมคริสตจักรให้ช่วยผู้คนค้นพบและพัฒนาความสัมพันธ์กับพระเยซู Alpha เป็นหลักสูตรฟรีที่ริเริ่มโดยนิคกี้ กัมเบิล หลักสูตรนี้อธิบายพื้นฐานของความเชื่อคริสเตียนในบรรยากาศที่เปิดกว้างและเป็นกันเอง หากคุณสนใจความเชื่อคริสเตียน Alpha คือจุดเริ่มต้นที่ดี และมีการจัดหลักสูตรนี้ทั่วโลก"
+		},
+		"learnMore": {
+			"eyebrow": "เกี่ยวกับนิคกี้และพิปปา กัมเบิล",
+			"heading": "รู้จัก Alpha",
+			"italic": "มากขึ้น",
+			"headingEnd": "",
+			"body": "นิคกี้ กัมเบิล คือผู้ริเริ่ม Alpha และอดีตศิษยาภิบาลของโฮลีทรินิตีบรอมป์ตันในลอนดอน ซึ่งเขานำร่วมกับพิปปาภรรยาของเขา ในปี 2009 ทั้งสองเริ่มส่งคำอธิบายพระคัมภีร์ทางอีเมลให้สมาชิกคริสตจักรทุกวัน ตั้งแต่นั้นมา Bible Daily From Alpha ได้กลายเป็นแอป หนังสือ พอดแคสต์ และเว็บไซต์ที่มีผู้ติดตามทั่วโลก"
+		},
+		"quote": {
+			"text": "“มาอ่านพระคัมภีร์ด้วยกันกับเรา *ทุกวัน* นี่คือสิ่งที่เราทำมากว่า 30 ปี และเราหวังว่าสิ่งนี้จะเป็นประโยชน์ต่อชีวิตของคุณ เหมือนที่ *เป็นประโยชน์ต่อชีวิตของเรา*”",
+			"attribution": "นิคกี้และพิปปา กัมเบิล",
+			"imageAlt": "นิคกี้และพิปปา กัมเบิล ยิ้มขณะดูโทรศัพท์ด้วยกัน"
+		}
+	},
+	"zh": {
+		"title": "关于我们",
+		"story": {
+			"eyebrow": "关于 Bible Daily From Alpha",
+			"heading": "我们的",
+			"italic": "故事",
+			"left": "一切始于一对夫妇。他们参加了由甘力奇和琵帕·甘力奇（Nicky and Pippa Gumbel）在伦敦圣三一布朗普顿教会（HTB）带领的启发课程小组。课程结束后，他们想开始读圣经，却不知道从哪里开始。当时，甘力奇正在用一年时间通读圣经，于是他提出每天把读经内容连同他和琵帕的一些默想发给他们。\n\n不久之后，其他人也希望收到这些读经内容和默想。\n\n2009 年 1 月 1 日，甘力奇和琵帕开始通过电子邮件，与整个 HTB 会众分享每日读经和他们的默想。许多人接受了一年读完整本圣经的挑战。",
+			"right": "在接下来的几年里，甘力奇每天花好几个小时修改默想，甚至在圣诞节当天也不例外！随着读者越来越多，这些灵修内容被整理进一个应用，365 天读经计划后来也被 YouVersion 采用。世界各地的人开始希望用自己的语言阅读这个计划。\n\n如今，Bible Daily From Alpha 已提供 12 种语言版本，并有英语、德语、阿拉伯语、普通话、印地语和意大利语的音频版本。",
+			"highlight": "一开始只是想帮助两个人读圣经，如今已触及全球超过 1400 万人。"
+		},
+		"mission": {
+			"eyebrow": "我们为何存在",
+			"heading": "我们的",
+			"italic": "使命",
+			"body": "Bible Daily From Alpha 是日常信仰生活中值得信赖的同伴。我们的使命是帮助人们发现并发展与耶稣的关系，并把圣经的智慧应用在日常生活中。通过有引导的读经计划、专题系列和实用的教导，Bible Daily From Alpha 让圣经对处在信仰旅程各个阶段的人都易于接触、贴近生活、引人入胜。"
+		},
+		"photoAlt": "甘力奇坐在书桌前微笑，戴着耳机，面前是麦克风",
+		"connection": {
+			"eyebrow": "如何运作？",
+			"heading": "我们与启发课程的",
+			"italic": "联系",
+			"headingEnd": "",
+			"body": "Bible Daily From Alpha 是由启发国际（Alpha International）提供的资源。启发国际致力于装备教会，帮助人们发现并发展与耶稣的关系。启发课程（Alpha）是由甘力奇开创的免费课程，在开放、友善的环境中讲解基督教信仰的基础。如果你对基督教信仰感到好奇，启发课程是一个很好的起点，世界各地都有开办。"
+		},
+		"learnMore": {
+			"eyebrow": "关于甘力奇和琵帕",
+			"heading": "进一步",
+			"italic": "了解",
+			"headingEnd": "启发课程",
+			"body": "甘力奇是启发课程的开创者，也曾任伦敦圣三一布朗普顿教会的主任牧师，与妻子琵帕一同带领这间教会。2009 年，他们开始每天通过电子邮件为会众提供圣经注释。从那时起，Bible Daily From Alpha 已发展成为拥有全球读者的应用、书籍、播客和网站。"
+		},
+		"quote": {
+			"text": "“欢迎和我们一起*每天*读圣经。我们已经坚持了 30 多年，希望它能像*祝福我们一样*祝福你的生命。”",
+			"attribution": "甘力奇和琵帕",
+			"imageAlt": "甘力奇和琵帕微笑着一起看手机"
+		}
+	},
+	"ar": {
+		"title": "من نحن",
+		"story": {
+			"eyebrow": "عن Bible Daily From Alpha",
+			"heading": "قصتنا",
+			"italic": "من البداية",
+			"left": "بدأ كل شيء مع زوجين كانا في مجموعة ألفا يقودها نيكي وبيبا غمبل في كنيسة هولي ترينيتي برومبتون (HTB) في لندن. بعد انتهاء الدورة، أرادا أن يبدآ قراءة الكتاب المقدس لكنهما لم يعرفا من أين يبدآن. كان نيكي يقرأ الكتاب المقدس كاملًا على مدار سنة، فعرض أن يرسل إليهما القراءات اليومية مع بعض التأملات منه ومن بيبا.\n\nوسرعان ما طلب آخرون أن يتلقوا القراءات والتأملات أيضًا.\n\nفي 1 يناير 2009، بدأ نيكي وبيبا بمشاركة القراءات اليومية وتأملاتهما عبر البريد الإلكتروني مع جماعة HTB كلها. وقبل كثيرون التحدي بقراءة الكتاب المقدس كله في سنة.",
+			"right": "خلال السنوات التالية، كرّس نيكي عدة ساعات كل يوم لتنقيح التأملات، حتى في يوم عيد الميلاد! ومع ازدياد عدد القرّاء، جُمعت التأملات في تطبيق، ثم اعتمدت YouVersion لاحقًا خطة القراءة لمدة 365 يومًا. وبدأ أناس حول العالم يطلبون الخطة بلغتهم.\n\nاليوم، يتوفر Bible Daily From Alpha بـ 12 لغة، مع نسخ صوتية بالإنجليزية والألمانية والعربية والصينية الماندرين والهندية والإيطالية.",
+			"highlight": "ما بدأ كعرض بسيط لمساعدة شخصين على قراءة الكتاب المقدس وصل إلى أكثر من 14 مليون شخص حول العالم."
+		},
+		"mission": {
+			"eyebrow": "لماذا نحن هنا",
+			"heading": "رسالتنا",
+			"italic": "وهدفنا",
+			"body": "Bible Daily From Alpha رفيق موثوق للإيمان في الحياة اليومية. رسالتنا هي مساعدة الناس على اكتشاف علاقة مع يسوع وتنميتها، وتطبيق حكمة الكتاب المقدس في الحياة اليومية. من خلال خطط قراءة موجّهة للكتاب المقدس وسلاسل موضوعية وتعليم عملي، يجعل Bible Daily From Alpha الكتاب المقدس سهل الوصول وقريبًا من الحياة وجذابًا للناس في كل مرحلة من رحلة إيمانهم."
+		},
+		"photoAlt": "نيكي غمبل يبتسم إلى مكتبه، ويضع سماعات أمام ميكروفون",
+		"connection": {
+			"eyebrow": "كيف يعمل؟",
+			"heading": "علاقتنا",
+			"italic": "الوثيقة",
+			"headingEnd": "مع ألفا",
+			"body": "Bible Daily From Alpha مورد تقدّمه ألفا الدولية، التي تعمل على تجهيز الكنيسة لمساعدة الناس على اكتشاف علاقة مع يسوع وتنميتها. ألفا دورة مجانية أطلقها نيكي غمبل، تشرح أساسيات الإيمان المسيحي في جو منفتح وودود. إن كنت فضوليًا لمعرفة المزيد عن الإيمان المسيحي، فألفا مكان رائع للبداية، وستجدها تُقام في كل أنحاء العالم."
+		},
+		"learnMore": {
+			"eyebrow": "عن نيكي وبيبا غمبل",
+			"heading": "اعرف",
+			"italic": "المزيد",
+			"headingEnd": "عن ألفا",
+			"body": "نيكي غمبل هو مؤسس ألفا والقس السابق لكنيسة هولي ترينيتي برومبتون في لندن، التي قادها مع زوجته بيبا. في عام 2009، بدأ الاثنان بإرسال تفسير يومي للكتاب المقدس عبر البريد الإلكتروني إلى جماعتهما. ومنذ ذلك الحين أصبح Bible Daily From Alpha تطبيقًا وكتابًا وبودكاست وموقعًا إلكترونيًا يتابعه الناس في أنحاء العالم."
+		},
+		"quote": {
+			"text": "«انضم إلينا ونحن نقرأ الكتاب المقدس *كل يوم*. إنها عادة نمارسها منذ أكثر من 30 عامًا، ونرجو أن تفيد حياتك بقدر ما *أفادت حياتنا*.»",
+			"attribution": "نيكي وبيبا غمبل",
+			"imageAlt": "نيكي وبيبا غمبل يبتسمان وهما ينظران معًا إلى هاتف"
+		}
+	},
+	"hi": {
+		"title": "हमारे बारे में",
+		"story": {
+			"eyebrow": "Bible Daily From Alpha के बारे में",
+			"heading": "हमारी",
+			"italic": "कहानी",
+			"left": "इसकी शुरुआत एक दंपति से हुई जो लंदन के होली ट्रिनिटी ब्रॉम्पटन (HTB) चर्च में निकी और पिप्पा गम्बल के अगुवाई वाले एक अल्फा समूह में थे। कोर्स के बाद वे बाइबल पढ़ना शुरू करना चाहते थे, पर उन्हें नहीं पता था कि कहाँ से शुरू करें। निकी उस समय एक साल में पूरी बाइबल पढ़ रहे थे, और उन्होंने उन्हें रोज़ के पाठ अपने और पिप्पा के कुछ विचारों के साथ भेजने की पेशकश की।\n\nजल्द ही दूसरे लोग भी ये पाठ और विचार पाने के लिए कहने लगे।\n\n1 जनवरी 2009 को निकी और पिप्पा ने रोज़ के पाठ और अपने विचार ईमेल से पूरी HTB मंडली के साथ बाँटना शुरू किया। बहुत से लोगों ने एक साल में पूरी बाइबल पढ़ने की चुनौती स्वीकार की।",
+			"right": "अगले कुछ सालों तक निकी हर दिन कई घंटे इन विचारों को निखारने में लगाते रहे, क्रिसमस के दिन भी! जैसे-जैसे पाठक बढ़े, इन मननों को एक ऐप में इकट्ठा किया गया, और बाद में YouVersion ने 365 दिन की पठन योजना को अपनाया। दुनिया भर के लोग यह योजना अपनी भाषा में माँगने लगे।\n\nआज Bible Daily From Alpha 12 भाषाओं में उपलब्ध है, और अंग्रेज़ी, जर्मन, अरबी, मंदारिन, हिंदी और इतालवी में इसके ऑडियो संस्करण भी हैं।",
+			"highlight": "दो लोगों को बाइबल पढ़ने में मदद करने की एक सरल पेशकश से जो शुरू हुआ, वह आज दुनिया भर में 1.4 करोड़ से ज़्यादा लोगों तक पहुँच चुका है।"
+		},
+		"mission": {
+			"eyebrow": "हम क्यों हैं",
+			"heading": "हमारा",
+			"italic": "मिशन",
+			"body": "Bible Daily From Alpha रोज़मर्रा के विश्वास का एक भरोसेमंद साथी है। हमारा मिशन लोगों को यीशु के साथ रिश्ता खोजने और उसे बढ़ाने में मदद करना है, और बाइबल की बुद्धि को रोज़ के जीवन में लागू करना है। मार्गदर्शित बाइबल पठन योजनाओं, विषय-आधारित शृंखलाओं और व्यावहारिक शिक्षा के ज़रिए Bible Daily From Alpha विश्वास की यात्रा के हर पड़ाव पर लोगों के लिए बाइबल को सुलभ, प्रासंगिक और रोचक बनाता है।"
+		},
+		"photoAlt": "निकी गम्बल अपनी मेज़ पर मुस्कुराते हुए, हेडफ़ोन लगाए माइक्रोफ़ोन के सामने",
+		"connection": {
+			"eyebrow": "यह कैसे काम करता है?",
+			"heading": "अल्फा से हमारा",
+			"italic": "जुड़ाव",
+			"headingEnd": "",
+			"body": "Bible Daily From Alpha अल्फा इंटरनेशनल द्वारा दिया गया एक संसाधन है, जो चर्च को इस तरह तैयार करता है कि वह लोगों को यीशु के साथ रिश्ता खोजने और उसे बढ़ाने में मदद कर सके। अल्फा एक मुफ़्त कोर्स है, जिसकी शुरुआत निकी गम्बल ने की। यह एक खुले, दोस्ताना माहौल में मसीही विश्वास की बुनियादी बातें समझाता है। अगर आप मसीही विश्वास के बारे में जानना चाहते हैं, तो अल्फा शुरुआत के लिए बढ़िया जगह है, और यह दुनिया भर में चलाया जाता है।"
+		},
+		"learnMore": {
+			"eyebrow": "निकी और पिप्पा गम्बल के बारे में",
+			"heading": "अल्फा के बारे में",
+			"italic": "और जानें",
+			"headingEnd": "",
+			"body": "निकी गम्बल अल्फा के प्रवर्तक हैं और लंदन के होली ट्रिनिटी ब्रॉम्पटन के पूर्व पादरी हैं, जिसकी अगुवाई उन्होंने अपनी पत्नी पिप्पा के साथ की। 2009 में उन्होंने अपनी मंडली के लिए रोज़ ईमेल से बाइबल टीका भेजना शुरू किया। तब से Bible Daily From Alpha एक सफल ऐप, किताब, पॉडकास्ट और वेबसाइट बन चुका है, जिसे दुनिया भर में लोग पढ़ते और सुनते हैं।"
+		},
+		"quote": {
+			"text": "“*हर दिन* बाइबल पढ़ने में हमारे साथ जुड़ें। हम 30 से ज़्यादा सालों से ऐसा करते आ रहे हैं, और हमें उम्मीद है कि इससे आपके जीवन को भी उतना ही लाभ होगा जितना *हमारे जीवन को हुआ है*।”",
+			"attribution": "निकी और पिप्पा गम्बल",
+			"imageAlt": "निकी और पिप्पा गम्बल साथ में फ़ोन देखते हुए मुस्कुरा रहे हैं"
+		}
+	}
 }

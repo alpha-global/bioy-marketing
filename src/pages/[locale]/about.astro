@@ -1,6 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
-import CopyPage from '../../components/CopyPage.astro';
+import deskPhoto from '../../assets/about/nicky-desk.jpg';
+import Band from '../../components/about/Band.astro';
+import Quote from '../../components/about/Quote.astro';
+import Story from '../../components/about/Story.astro';
 import Layout from '../../layouts/Layout.astro';
 import { localePaths, localized, type Locale } from '../../data/locales';
 
@@ -11,10 +15,67 @@ export function getStaticPaths() {
 const locale = Astro.params.locale as Locale;
 const entry = await getEntry('about', 'index');
 if (!entry) throw new Error('Missing about content');
+
 const copy = localized(entry.data, locale);
-const title = copy?.title || copy?.header?.title || 'About';
+const english = entry.data.en;
+const title = copy?.title ?? english?.title ?? 'About';
+const story = copy?.story ?? english?.story;
+const mission = copy?.mission ?? english?.mission;
+const connection = copy?.connection ?? english?.connection;
+const learnMore = copy?.learnMore ?? english?.learnMore;
+const quote = copy?.quote ?? english?.quote;
+const photoAlt = copy?.photoAlt ?? english?.photoAlt ?? '';
+
+if (!story?.eyebrow || !story.heading || !story.italic || !story.left || !story.right || !story.highlight) {
+	throw new Error('Missing about story copy');
+}
+for (const [name, band] of Object.entries({ mission, connection, learnMore })) {
+	if (!band?.eyebrow || !band.heading || !band.italic || !band.body) throw new Error(`Missing about ${name} copy`);
+}
+if (!mission || !connection || !learnMore) throw new Error('Missing about copy');
+if (!quote?.text || !quote.attribution) throw new Error('Missing about quote copy');
 ---
 
 <Layout title={title}>
-	<CopyPage title={title} lede={copy?.header?.strapline} body={copy?.body} image={copy?.header?.img} />
+	<Story
+		eyebrow={story.eyebrow}
+		heading={story.heading}
+		italic={story.italic}
+		left={story.left}
+		right={story.right}
+		highlight={story.highlight}
+	/>
+	<Band
+		tone="blue"
+		eyebrow={mission.eyebrow ?? ''}
+		heading={mission.heading ?? ''}
+		italic={mission.italic ?? ''}
+		body={mission.body ?? ''}
+	/>
+	<div class="bg-neutral py-[50px] lg:py-0">
+		<Image
+			src={deskPhoto}
+			alt={photoAlt}
+			widths={[390, 800, 1440]}
+			sizes="100vw"
+			class="h-[220px] w-full object-cover lg:aspect-[1440/750] lg:h-auto"
+		/>
+	</div>
+	<Band
+		tone="maroon"
+		eyebrow={connection.eyebrow ?? ''}
+		heading={connection.heading ?? ''}
+		italic={connection.italic ?? ''}
+		headingEnd={connection.headingEnd ?? undefined}
+		body={connection.body ?? ''}
+	/>
+	<Band
+		tone="maroon"
+		eyebrow={learnMore.eyebrow ?? ''}
+		heading={learnMore.heading ?? ''}
+		italic={learnMore.italic ?? ''}
+		headingEnd={learnMore.headingEnd ?? undefined}
+		body={learnMore.body ?? ''}
+	/>
+	<Quote text={quote.text} attribution={quote.attribution} imageAlt={quote.imageAlt ?? ''} />
 </Layout>

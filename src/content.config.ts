@@ -116,18 +116,37 @@ const homeLocale = z.looseObject({
 		.nullish(),
 });
 
+const aboutBand = z
+	.looseObject({
+		eyebrow: text,
+		heading: text,
+		italic: text,
+		headingEnd: text,
+		body: text,
+	})
+	.nullish();
+
 const aboutLocale = z.looseObject({
 	title: text,
-	body: text,
-	cta: z.boolean().nullish(),
-	editions: z.boolean().nullish(),
-	testimonials: z.boolean().nullish(),
-	header: z
+	story: z
 		.looseObject({
-			title: text,
-			strapline: text,
-			cta: text,
-			img: image.nullish(),
+			eyebrow: text,
+			heading: text,
+			italic: text,
+			left: text,
+			right: text,
+			highlight: text,
+		})
+		.nullish(),
+	mission: aboutBand,
+	photoAlt: text,
+	connection: aboutBand,
+	learnMore: aboutBand,
+	quote: z
+		.looseObject({
+			text: text,
+			attribution: text,
+			imageAlt: text,
 		})
 		.nullish(),
 });
