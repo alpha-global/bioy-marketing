@@ -277,7 +277,10 @@ collections:
             fields:
               [
                 { name: 'title', label: 'title', widget: 'string', i18n: true },
-                { name: 'intro', label: 'Introduction', widget: 'markdown', i18n: true },
+                { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
+                { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
+                { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
+                { name: 'intro', label: 'Introduction', hint: 'Separate paragraphs with a blank line', widget: 'text', i18n: true },
                 {
                   name: 'blackbaud_id',
                   label: 'Blackbaud ID',
@@ -296,12 +299,29 @@ collections:
             fields:
               [
                 { name: 'title', label: 'Title', widget: 'string', i18n: true },
+                { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
+                { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
+                { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
                 {
                   name: 'intro',
                   label: 'Introduction',
-                  widget: 'markdown',
+                  widget: 'text',
                   i18n: true,
                   required: false,
+                },
+                {
+                  name: 'contact',
+                  label: 'Contact',
+                  widget: 'object',
+                  collapsed: true,
+                  i18n: true,
+                  fields:
+                    [
+                      { name: 'label', label: 'Label', widget: 'string', i18n: true },
+                      { name: 'question', label: 'Question', widget: 'string', i18n: true },
+                      { name: 'body', label: 'Body', widget: 'text', i18n: true },
+                      { name: 'email', label: 'Email', widget: 'string', i18n: true },
+                    ],
                 },
                 { name: 'filter', label: 'Filter label', widget: 'string', i18n: true },
                 { name: 'seeMore', label: 'See More', widget: 'string', i18n: true },
@@ -454,6 +474,17 @@ collections:
                   fields:
                     [
                       { label: 'Title', name: 'title', widget: 'string', i18n: true },
+                      { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
+                      { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
+                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
+                      {
+                        label: 'Image descriptions',
+                        name: 'imageAlts',
+                        hint: 'One per gallery photo, in order',
+                        widget: 'list',
+                        field: { label: 'Description', name: 'alt', widget: 'string' },
+                        i18n: true,
+                      },
                       {
                         label: 'Sub Title',
                         name: 'subTitle',

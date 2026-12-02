@@ -214,7 +214,7 @@
     ],
     "seeMore": "Mehr anzeigen",
     "submitButton": "Eine Supportanfrage stellen",
-    "intro": "**Hast du eine Frage zu Bibel in einem Jahr?**\n\nEin Problem mit der App? Gib deine Frage hier ein...",
+    "intro": "Ob du einen Jahresplan suchst oder wissen möchtest, was die Bibel zu bestimmten Themen sagt – du kannst die Bibel in deinem eigenen Tempo entdecken.",
     "notFoundMessage": "Leider haben wir kein Ergebnis gefunden für ",
     "title": "FAQs",
     "filter": "Filter",
@@ -224,7 +224,16 @@
       "Content": "Inhalt",
       "App": "App"
     },
-    "filterHint": "Wonach suchst du?"
+    "filterHint": "Wonach suchst du?",
+    "eyebrow": "Support",
+    "heading": "Häufig gestellte",
+    "italic": "Fragen",
+    "contact": {
+      "label": "Kontakt",
+      "question": "Brauchst du Hilfe?",
+      "body": "Schick uns eine Frage, eine Korrektur oder Feedback zu den täglichen Gedanken. Jede Nachricht wird gelesen und persönlich beantwortet. Wir sind ein kleines Team und versuchen, dir innerhalb von fünf Werktagen zu antworten.",
+      "email": "bible@alpha.org"
+    }
   },
   "hi": {
     "faqsItems": [
@@ -235,7 +244,17 @@
         "detailedAnswer": "Answer"
       }
     ],
-    "title": "FAQs"
+    "title": "FAQs",
+    "eyebrow": "सहायता",
+    "heading": "अक्सर पूछे जाने वाले",
+    "italic": "सवाल",
+    "intro": "चाहे आप साल भर की पठन योजना ढूँढ रहे हों या जानना चाहते हों कि बाइबल किसी खास विषय के बारे में क्या कहती है, आप अपनी गति से बाइबल को खोज सकते हैं।",
+    "contact": {
+      "label": "संपर्क",
+      "question": "मदद चाहिए?",
+      "body": "रोज़ के मननों के बारे में कोई सवाल, सुधार या सुझाव हमें भेजें। हर संदेश पढ़ा जाता है और उसका जवाब व्यक्तिगत रूप से दिया जाता है। हम एक छोटी टीम हैं और पाँच कार्यदिवसों के भीतर जवाब देने की कोशिश करते हैं।",
+      "email": "bible@alpha.org"
+    }
   },
   "en": {
     "faqsItems": [
@@ -518,7 +537,7 @@
     ],
     "seeMore": "See More",
     "submitButton": "Submit a support request",
-    "intro": "**Got a question about The Bible with Nicky and Pippa Gumbel?**\n\nA problem with app? Start typing your question here...",
+    "intro": "Whether you’re looking for a year-long plan or want to know what the Bible says about specific topics, you can explore the Bible at your own pace.",
     "notFoundMessage": "Sorry, we don’t have any results for",
     "title": "FAQs",
     "filter": "Filter",
@@ -528,7 +547,16 @@
       "Content": "Content",
       "App": "App"
     },
-    "filterHint": "What are you looking for?"
+    "filterHint": "What are you looking for?",
+    "eyebrow": "Support",
+    "heading": "Frequently asked",
+    "italic": "questions",
+    "contact": {
+      "label": "Contact",
+      "question": "Need help?",
+      "body": "Send a question, a correction, or any feedback about the daily reflections. Every message is read and answered personally. We are a small team, and aim to get back to you in five working days.",
+      "email": "bible@alpha.org"
+    }
   },
   "it": {
     "faqsItems": [
@@ -823,7 +851,7 @@
     ],
     "seeMore": "Mostra altro",
     "submitButton": "Invia una richiesta di supporto",
-    "intro": "**Domande su Bibbia in un anno?**\n\nHai problemi con l'app? Inizia a descrivere qui il problema che hai riscontrato...",
+    "intro": "Che tu stia cercando un piano di un anno o voglia sapere cosa dice la Bibbia su temi specifici, puoi esplorare la Bibbia con i tuoi tempi.",
     "notFoundMessage": "Ci dispiace, non abbiamo risultati per",
     "title": "FAQs",
     "filter": "Filter",
@@ -833,7 +861,16 @@
       "Content": "Contenuti",
       "App": "App"
     },
-    "filterHint": "Cosa stai cercando?"
+    "filterHint": "Cosa stai cercando?",
+    "eyebrow": "Assistenza",
+    "heading": "Domande",
+    "italic": "frequenti",
+    "contact": {
+      "label": "Contatti",
+      "question": "Hai bisogno di aiuto?",
+      "body": "Inviaci una domanda, una correzione o un commento sulle riflessioni quotidiane. Ogni messaggio viene letto e riceve una risposta personale. Siamo un piccolo team e cerchiamo di rispondere entro cinque giorni lavorativi.",
+      "email": "bible@alpha.org"
+    }
   },
   "fr": {
     "faqsItems": [
@@ -1068,7 +1105,7 @@
     ],
     "seeMore": "Voir plus",
     "submitButton": "Soumettre une demande d'assistance",
-    "intro": "**Vous avez une question à propos de la Bible en 1 an ?**\n\nUn problème avec l'application ? Écrivez votre question ici…",
+    "intro": "Que vous cherchiez un plan sur un an ou que vous vouliez savoir ce que la Bible dit sur des sujets précis, vous pouvez explorer la Bible à votre rythme.",
     "notFoundMessage": "Désolé, nous n'avons aucun résultat",
     "title": "FAQ",
     "filter": "Filtrer",
@@ -1078,7 +1115,16 @@
       "Content": "Contenu",
       "App": "Application"
     },
-    "filterHint": "Que recherchez-vous?"
+    "filterHint": "Que recherchez-vous?",
+    "eyebrow": "Assistance",
+    "heading": "Questions",
+    "italic": "fréquentes",
+    "contact": {
+      "label": "Contact",
+      "question": "Besoin d’aide ?",
+      "body": "Envoyez-nous une question, une correction ou un commentaire sur les réflexions du jour. Chaque message est lu et reçoit une réponse personnelle. Nous sommes une petite équipe et nous efforçons de répondre sous cinq jours ouvrés.",
+      "email": "bible@alpha.org"
+    }
   },
   "es": {
     "faqsItems": [
@@ -1103,7 +1149,7 @@
     ],
     "seeMore": "Ver Más",
     "submitButton": "Enviar una solicitud",
-    "intro": "**¿Tienes alguna pregunta sobre la Biblia con Nicky y Pippa Gumbel?** ¿Algún problema con la aplicación? Empieza aqui…",
+    "intro": "Tanto si buscas un plan de un año como si quieres saber qué dice la Biblia sobre temas concretos, puedes explorar la Biblia a tu ritmo.",
     "notFoundMessage": "Lo sentimos, no tenemos ningún resultado para",
     "title": "Ayuda",
     "filter": "Filtró",
@@ -1113,7 +1159,16 @@
       "Content": "Contenido",
       "App": "Aplicación"
     },
-    "filterHint": "¿Qué estás buscando?"
+    "filterHint": "¿Qué estás buscando?",
+    "eyebrow": "Ayuda",
+    "heading": "Preguntas",
+    "italic": "frecuentes",
+    "contact": {
+      "label": "Contacto",
+      "question": "¿Necesitas ayuda?",
+      "body": "Envíanos una pregunta, una corrección o cualquier comentario sobre las reflexiones diarias. Leemos y respondemos personalmente cada mensaje. Somos un equipo pequeño y procuramos responder en un plazo de cinco días laborables.",
+      "email": "bible@alpha.org"
+    }
   },
   "zh": {
     "faqsItems": [
@@ -1126,7 +1181,7 @@
     ],
     "seeMore": "查看更多",
     "submitButton": "提交附加证据",
-    "intro": "**对《圣经日日行》有疑问吗？**\n\n不知道该如何使用本软件？请点击这里……",
+    "intro": "无论你是在寻找一年读经计划，还是想了解圣经对特定主题的教导，都可以按自己的节奏探索圣经。",
     "notFoundMessage": "对不起，暂时无法提供答案",
     "title": "帮助",
     "filter": "过滤器",
@@ -1136,7 +1191,16 @@
       "Content": "内容",
       "App": "APP"
     },
-    "filterHint": "你在寻找什么？"
+    "filterHint": "你在寻找什么？",
+    "eyebrow": "支持",
+    "heading": "常见",
+    "italic": "问题",
+    "contact": {
+      "label": "联系我们",
+      "question": "需要帮助？",
+      "body": "欢迎发送关于每日默想的问题、更正或任何反馈。每条信息我们都会阅读并亲自回复。我们是一个小团队，会尽量在五个工作日内回复你。",
+      "email": "bible@alpha.org"
+    }
   },
   "ar": {
     "faqsItems": [
@@ -1431,7 +1495,7 @@
     ],
     "seeMore": "See More",
     "submitButton": "Submit a support request",
-    "intro": "**Got a question about The Bible with Nicky and Pippa Gumbel?**\n\nA problem with app? Start typing your question here...",
+    "intro": "سواء كنت تبحث عن خطة قراءة لمدة عام أو تريد أن تعرف ما يقوله الكتاب المقدس عن مواضيع محددة، يمكنك استكشاف الكتاب المقدس بالسرعة التي تناسبك.",
     "notFoundMessage": "Sorry, we don’t have any results for",
     "title": "FAQs",
     "filter": "Filter",
@@ -1441,7 +1505,16 @@
       "Content": "Content",
       "App": "App"
     },
-    "filterHint": "What are you looking for?"
+    "filterHint": "What are you looking for?",
+    "eyebrow": "الدعم",
+    "heading": "الأسئلة",
+    "italic": "الشائعة",
+    "contact": {
+      "label": "تواصل معنا",
+      "question": "هل تحتاج إلى مساعدة؟",
+      "body": "أرسل إلينا سؤالًا أو تصحيحًا أو أي ملاحظات عن التأملات اليومية. نقرأ كل رسالة ونرد عليها شخصيًا. نحن فريق صغير ونسعى للرد خلال خمسة أيام عمل.",
+      "email": "bible@alpha.org"
+    }
   },
   "vi": {
     "faqsItems": [
@@ -1736,7 +1809,7 @@
     ],
     "seeMore": "See More",
     "submitButton": "Submit a support request",
-    "intro": "**Got a question about Bible in One Year?**\n\nA problem with app? Start typing your question here…",
+    "intro": "Dù bạn đang tìm một kế hoạch đọc cả năm hay muốn biết Kinh Thánh nói gì về những chủ đề cụ thể, bạn đều có thể khám phá Kinh Thánh theo nhịp độ của riêng mình.",
     "notFoundMessage": "Sorry, we don’t have any results for",
     "title": "FAQs",
     "filter": "Filter",
@@ -1746,7 +1819,16 @@
       "Content": "Content",
       "App": "App"
     },
-    "filterHint": "What are you looking for?"
+    "filterHint": "What are you looking for?",
+    "eyebrow": "Hỗ trợ",
+    "heading": "Câu hỏi",
+    "italic": "thường gặp",
+    "contact": {
+      "label": "Liên hệ",
+      "question": "Bạn cần giúp đỡ?",
+      "body": "Hãy gửi cho chúng tôi câu hỏi, góp ý sửa lỗi hoặc bất kỳ phản hồi nào về các bài suy ngẫm hằng ngày. Mỗi tin nhắn đều được đọc và trả lời riêng. Chúng tôi là một nhóm nhỏ và cố gắng phản hồi trong vòng năm ngày làm việc.",
+      "email": "bible@alpha.org"
+    }
   },
   "th": {
     "faqsItems": [
@@ -1867,12 +1949,21 @@
     ],
     "seeMore": "ดูเพิ่มเติม",
     "submitButton": "ส่งคำขอรับการช่วยเหลือ",
-    "intro": "**มีคำถามเกี่ยวกับ พระคัมภีร์ในหนึ่งปี หรือไม่?**\n\nมีปัญหาการใช้งานบนแอพ? เริ่มพิมพ์คำถามของคุณที่นี่...",
+    "intro": "ไม่ว่าคุณจะมองหาแผนการอ่านตลอดทั้งปี หรืออยากรู้ว่าพระคัมภีร์พูดถึงหัวข้อต่าง ๆ ว่าอย่างไร คุณก็สำรวจพระคัมภีร์ได้ตามจังหวะของคุณเอง",
     "notFoundMessage": "ขออภัย เราไม่มีผลลัพธ์ใดๆ สำหรับ",
     "title": "FAQs คำถามที่พบบ่อย",
     "filter": "ตัวกรอง",
     "backButton": "Back to all Frequently Asked Questions (FAQs)",
-    "filterHint": "คุณกำลังมองหาอะไร?"
+    "filterHint": "คุณกำลังมองหาอะไร?",
+    "eyebrow": "ช่วยเหลือ",
+    "heading": "คำถามที่",
+    "italic": "พบบ่อย",
+    "contact": {
+      "label": "ติดต่อ",
+      "question": "ต้องการความช่วยเหลือ?",
+      "body": "ส่งคำถาม คำแก้ไข หรือความคิดเห็นเกี่ยวกับข้อคิดประจำวันมาหาเราได้ ทุกข้อความจะได้รับการอ่านและตอบกลับเป็นการส่วนตัว เราเป็นทีมเล็ก ๆ และตั้งใจจะตอบกลับภายในห้าวันทำการ",
+      "email": "bible@alpha.org"
+    }
   },
   "id": {
     "faqsItems": [
@@ -2101,7 +2192,7 @@
     ],
     "seeMore": "See More",
     "submitButton": "Submit a support request",
-    "intro": "**Got a question about Bible in One Year?**\n\nA problem with app? Start typing your question here…",
+    "intro": "Baik Anda mencari rencana baca setahun maupun ingin tahu apa kata Alkitab tentang topik tertentu, Anda bisa menjelajahi Alkitab sesuai kecepatan Anda sendiri.",
     "notFoundMessage": "Sorry, we don’t have any results for",
     "title": "FAQs",
     "filter": "Filter",
@@ -2111,6 +2202,15 @@
       "Content": "Content",
       "App": "App"
     },
-    "filterHint": "What are you looking for?"
+    "filterHint": "What are you looking for?",
+    "eyebrow": "Bantuan",
+    "heading": "Pertanyaan yang",
+    "italic": "sering diajukan",
+    "contact": {
+      "label": "Kontak",
+      "question": "Butuh bantuan?",
+      "body": "Kirimkan pertanyaan, koreksi, atau masukan apa pun tentang renungan harian. Setiap pesan kami baca dan jawab secara pribadi. Kami tim kecil dan berusaha membalas dalam lima hari kerja.",
+      "email": "bible@alpha.org"
+    }
   }
 }

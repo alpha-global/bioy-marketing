@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	images: [ImageMetadata, ImageMetadata, ImageMetadata, ImageMetadata];
+	imageAlts: string[];
+	class?: string;
+}
+
+const { images, imageAlts, class: className } = Astro.props;
+
+const slots = [
+	{
+		class:
+			'col-start-1 row-start-1 lg:h-[320px] lg:self-end lg:hover:h-[342px] lg:hover:w-[315px] lg:aria-pressed:h-[342px] lg:aria-pressed:w-[315px]',
+	},
+	{
+		class:
+			'col-start-2 row-span-2 row-start-1 lg:row-span-1 lg:h-[390px] lg:self-end lg:hover:h-[417px] lg:hover:w-[315px] lg:aria-pressed:h-[417px] lg:aria-pressed:w-[315px]',
+	},
+	{
+		class:
+			'col-start-1 row-span-2 row-start-2 lg:row-span-1 lg:h-[406px] lg:self-start lg:hover:h-[434px] lg:hover:w-[315px] lg:aria-pressed:h-[434px] lg:aria-pressed:w-[315px]',
+	},
+	{
+		class:
+			'col-start-2 row-start-3 lg:row-start-2 lg:h-[320px] lg:self-start lg:hover:h-[342px] lg:hover:w-[315px] lg:aria-pressed:h-[342px] lg:aria-pressed:w-[315px]',
+	},
+];
+
+const photos = slots.map((slot, index) => ({ ...slot, src: images[index] }));
+---
+
+<div class:list={['relative w-full lg:flex lg:w-[598px] lg:shrink-0 lg:justify-end', className]}>
+	<div class="grid grid-cols-2 grid-rows-[155px_39px_155px] gap-2 lg:shrink-0 lg:grid-cols-[auto_auto] lg:grid-rows-[auto_auto] lg:gap-2.5" data-gallery>
+		{
+			photos.map((photo, index) => (
+				<button
+					type="button"
+					aria-pressed="false"
+					class:list={[
+						'relative h-full w-full overflow-hidden rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red lg:w-[294px] lg:justify-self-end lg:transition-[width,height] lg:duration-300 lg:ease-out motion-reduce:transition-none',
+						photo.class,
+					]}
+					data-gallery-item
+				>
+					<Image
+						src={photo.src}
+						alt={imageAlts[index] ?? ''}
+						width={630}
+						height={870}
+						class="absolute inset-0 h-full w-full object-cover"
+					/>
+				</button>
+			))
+		}
+	</div>
+	<slot />
+</div>
+
+<script>
+	document.querySelectorAll('[data-gallery]').forEach((gallery) => {
+		const items = gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-item]');
+		items.forEach((item) => {
+			item.addEventListener('click', () => {
+				const pressed = item.getAttribute('aria-pressed') === 'true';
+				items.forEach((other) => other.setAttribute('aria-pressed', 'false'));
+				item.setAttribute('aria-pressed', String(!pressed));
+			});
+		});
+	});
+</script>

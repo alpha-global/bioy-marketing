@@ -1,44 +1,16 @@
 ---
 import { getEntry } from 'astro:content';
-import CopyPage from '../../../components/CopyPage.astro';
-import Layout from '../../../layouts/Layout.astro';
-import { legacySlug, localized, locales, type Locale } from '../../../data/locales';
+import { faqSlugs } from '../../../data/faqs';
+import { localized, locales } from '../../../data/locales';
 
 export async function getStaticPaths() {
 	const entry = await getEntry('faqs', 'index');
 	if (!entry) return [];
-	return locales.flatMap((locale) => {
-		const copy = localized(entry.data, locale);
-		const items = copy?.faqsItems ?? [];
-		const used = new Set<string>();
-		return items.map((item, index) => {
-			const base = legacySlug(item.title ?? '') || `item-${index + 1}`;
-			let slug = base;
-			let count = 2;
-			while (used.has(slug)) slug = `${base}-${count++}`;
-			used.add(slug);
-			return { params: { locale, slug }, props: { index } };
-		});
-	});
+	return locales.flatMap((locale) =>
+		faqSlugs(localized(entry.data, locale)?.faqsItems ?? []).map(({ slug }) => ({ params: { locale, slug } })),
+	);
 }
 
-interface Props {
-	index: number;
-}
-
-const locale = Astro.params.locale as Locale;
-const { index } = Astro.props;
-const entry = await getEntry('faqs', 'index');
-if (!entry) throw new Error('Missing FAQ content');
-const copy = localized(entry.data, locale);
-const item = copy?.faqsItems?.[index];
-const title = item?.title || 'FAQ';
+const { locale, slug } = Astro.params;
+return Astro.redirect(`/${locale}/support/#${slug}`);
 ---
-
-<Layout title={title}>
-	<CopyPage title={title} lede={item?.shortAnswer} body={item?.detailedAnswer}>
-		<p>
-			<a class="underline" href={`/${locale}/faqs/`}>{copy?.backButton || 'Back'}</a>
-		</p>
-	</CopyPage>
-</Layout>

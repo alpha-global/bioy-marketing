@@ -153,6 +153,9 @@ const aboutLocale = z.looseObject({
 
 const donateLocale = z.looseObject({
 	title: text,
+	eyebrow: text,
+	heading: text,
+	italic: text,
 	intro: text,
 	blackbaud_id: text,
 });
@@ -166,7 +169,18 @@ const faqItem = z.looseObject({
 
 const faqsLocale = z.looseObject({
 	title: text,
+	eyebrow: text,
+	heading: text,
+	italic: text,
 	intro: text,
+	contact: z
+		.looseObject({
+			label: text,
+			question: text,
+			body: text,
+			email: text,
+		})
+		.nullish(),
 	filter: text,
 	seeMore: text,
 	backButton: text,
@@ -198,9 +212,13 @@ const promoteLocale = z.looseObject({
 	share: z
 		.looseObject({
 			title: text,
+			eyebrow: text,
+			heading: text,
+			italic: text,
 			subTitle: text,
 			cta: z.looseObject({ text: text, link: text }).nullish(),
 			images: z.array(z.looseObject({ image: text })).nullish(),
+			imageAlts: z.array(z.string()).nullish(),
 		})
 		.nullish(),
 });

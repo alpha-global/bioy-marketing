@@ -1,0 +1,75 @@
+---
+import { getEntry } from 'astro:content';
+import reader from '../../assets/home/gallery-reader.jpg';
+import year from '../../assets/home/gallery-year.png';
+import poster from '../../assets/home/gallery-hands.jpg';
+import city from '../../assets/home/gallery-city.jpg';
+import Button from '../../components/Button.astro';
+import Gallery from '../../components/Gallery.astro';
+import Layout from '../../layouts/Layout.astro';
+import { localePaths, localized, type Locale } from '../../data/locales';
+
+export function getStaticPaths() {
+	return localePaths();
+}
+
+const locale = Astro.params.locale as Locale;
+const entry = await getEntry('promote', 'index');
+if (!entry) throw new Error('Missing share content');
+
+const share = localized(entry.data, locale)?.share;
+const english = entry.data.en?.share;
+const eyebrow = share?.eyebrow ?? english?.eyebrow ?? '';
+const heading = share?.heading ?? english?.heading ?? '';
+const italic = share?.italic ?? english?.italic ?? '';
+const body = share?.subTitle ?? english?.subTitle ?? '';
+const cta = share?.cta?.text ?? english?.cta?.text ?? '';
+const link = share?.cta?.link ?? english?.cta?.link ?? '';
+const imageAlts = share?.imageAlts ?? english?.imageAlts ?? [];
+const title = `${heading} ${italic}`.trim() || 'Share';
+---
+
+<Layout title={title}>
+	<section class="bg-blue px-6 py-[50px] lg:px-12 lg:py-[100px] xl:px-28">
+		<div class="desktop-fit mx-auto flex w-full max-w-page flex-col gap-[18px] lg:min-h-[836px] lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+			<div class="flex w-full flex-col gap-[18px] lg:max-w-[534px] lg:gap-6">
+				<div class="flex flex-col gap-[18px] lg:gap-2">
+					<p class="font-oswald text-[15px] font-bold uppercase leading-5 tracking-[-0.01em] text-brick lg:text-[30px] lg:leading-none lg:tracking-[-0.08em]">
+						{eyebrow}
+					</p>
+					<h1 class="flex flex-col text-maroon lg:text-neutral">
+						<span class="font-oswald text-[56px] font-bold uppercase leading-[60px] tracking-[-0.06em] lg:text-[80px] lg:leading-none lg:tracking-[-0.08em]">
+							{heading}
+						</span>
+						<span class="font-instrument text-[66px] italic leading-[69px] lg:text-[110px] lg:leading-[0.79] lg:tracking-[-0.08em]">
+							{italic}
+						</span>
+					</h1>
+				</div>
+				<div class="flex flex-col items-start gap-[18px] lg:gap-[58px]">
+					<p class="font-jakarta text-base font-medium leading-[26px] text-brick lg:text-body-large lg:text-neutral">
+						{body}
+					</p>
+					{
+						link && (
+							<>
+								<div class="w-full lg:hidden">
+									<Button href={link} variant="outline-maroon" arrow uppercase spread>
+										{cta}
+									</Button>
+								</div>
+								<div class="hidden lg:block">
+									<Button href={link} variant="outline-neutral" arrow uppercase>
+										{cta}
+									</Button>
+								</div>
+							</>
+						)
+					}
+				</div>
+			</div>
+
+			<Gallery images={[reader, year, poster, city]} imageAlts={imageAlts} />
+		</div>
+	</section>
+</Layout>

@@ -233,3 +233,145 @@ body {
 		zoom: 0.88;
 	}
 }
+
+#BNAP {
+	font: initial;
+	line-height: normal;
+	text-align: initial;
+}
+
+:where(#BNAP)
+	:is(
+		a,
+		b,
+		blockquote,
+		button,
+		dd,
+		div,
+		dl,
+		dt,
+		fieldset,
+		figcaption,
+		figure,
+		form,
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6,
+		hr,
+		img,
+		input,
+		label,
+		legend,
+		li,
+		ol,
+		optgroup,
+		option,
+		p,
+		select,
+		small,
+		span,
+		strong,
+		table,
+		tbody,
+		td,
+		textarea,
+		tfoot,
+		th,
+		thead,
+		tr,
+		ul
+	) {
+	all: revert;
+}
+
+:where(#BNAP)
+	:is(
+		[multiple],
+		[type='checkbox'],
+		[type='date'],
+		[type='datetime-local'],
+		[type='email'],
+		[type='month'],
+		[type='number'],
+		[type='password'],
+		[type='radio'],
+		[type='search'],
+		[type='tel'],
+		[type='text'],
+		[type='time'],
+		[type='url'],
+		[type='week'],
+		input:not([type]),
+		select,
+		textarea
+	) {
+	all: revert;
+}
+
+:where(#BNAP) :is(input, textarea)::placeholder {
+	all: revert;
+}
+
+:where(#BNAP) ::before,
+:where(#BNAP) ::after {
+	box-sizing: content-box;
+}
+
+:where(#BNAP)
+	:is([type='checkbox'], [type='radio']):is(:checked, :focus, :indeterminate) {
+	all: revert;
+}
+
+:where(#BNAP) :is([type='checkbox'], [type='radio']):checked:is(:focus, :hover) {
+	all: revert;
+}
+
+:where(#BNAP) :is(.block, .flex, .hidden, .inline, .inline-block, .inline-flex) {
+	all: revert;
+}
+
+#BNAP .wFormContainer {
+	zoom: 0.8;
+	max-width: none;
+	margin: 0;
+	border: 0;
+}
+
+@media (min-width: 64rem) {
+	#BNAP .wFormContainer {
+		zoom: 0.7;
+	}
+}
+
+#BNAP :is(.wFormHeader, .wFormFooter) {
+	display: none;
+}
+
+#BNAP :is(.wForm, .wForm form) {
+	margin: 0;
+	border: 0;
+	padding: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+#BNAP .wfPageNextButton {
+	border: 1px solid var(--color-red);
+	border-radius: 100px;
+	padding: 14px 28px;
+	background: transparent;
+	color: var(--color-red);
+	font-size: 20px;
+	font-weight: 600;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: background-color 0.3s ease-out, color 0.3s ease-out;
+}
+
+#BNAP .wfPageNextButton:hover {
+	background: var(--color-red);
+	color: var(--color-neutral);
+}

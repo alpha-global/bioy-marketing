@@ -1,43 +1,10 @@
 ---
-import { getEntry } from 'astro:content';
-import CopyPage from '../../../components/CopyPage.astro';
-import Layout from '../../../layouts/Layout.astro';
-import { legacySlug, localePaths, localized, type Locale } from '../../../data/locales';
+import { localePaths } from '../../../data/locales';
 
 export function getStaticPaths() {
 	return localePaths();
 }
 
-const locale = Astro.params.locale as Locale;
-const entry = await getEntry('faqs', 'index');
-if (!entry) throw new Error('Missing FAQ content');
-const copy = localized(entry.data, locale);
-const items = copy?.faqsItems ?? [];
-const used = new Set<string>();
-const links = items.map((item, index) => {
-	const base = legacySlug(item.title ?? '') || `item-${index + 1}`;
-	let slug = base;
-	let count = 2;
-	while (used.has(slug)) slug = `${base}-${count++}`;
-	used.add(slug);
-	return { slug, item };
-});
-const title = copy?.title || 'FAQs';
+const { locale } = Astro.params;
+return Astro.redirect(`/${locale}/support/`);
 ---
-
-<Layout title={title}>
-	<CopyPage title={title} body={copy?.intro}>
-		<ul class="flex flex-col gap-4">
-			{
-				links.map(({ slug, item }) => (
-					<li>
-						<a class="underline" href={`/${locale}/faqs/${slug}/`}>
-							{item.title}
-						</a>
-						{item.shortAnswer && <p class="mt-1 text-body">{item.shortAnswer}</p>}
-					</li>
-				))
-			}
-		</ul>
-	</CopyPage>
-</Layout>

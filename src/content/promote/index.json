@@ -29,7 +29,10 @@
         {
           "image": "/assets/img/cs-social-all-1-square2.png"
         }
-      ]
+      ],
+      "eyebrow": "Material",
+      "heading": "Erzähl es",
+      "italic": "weiter"
     }
   },
   "hi": {
@@ -62,7 +65,10 @@
         {
           "image": "/assets/img/cs-social-all-1-square2.png"
         }
-      ]
+      ],
+      "eyebrow": "संसाधन",
+      "heading": "बात",
+      "italic": "फैलाएँ"
     }
   },
   "en": {
@@ -82,7 +88,7 @@
       "title": "Share with your church, friends or anyone you know.",
       "subTitle": "This promotional pack includes images and videos for you to share on social media or at church, Alpha, Christian events and elsewhere.",
       "cta": {
-        "text": "Download Promotional Pack",
+        "text": "Download promo pack now",
         "link": "https://storage.googleapis.com/bnap-website/uploads/BNAP_2025_SharetheBible.zip"
       },
       "images": [
@@ -95,6 +101,15 @@
         {
           "image": "/assets/img/cs-social-all-1-square2.png"
         }
+      ],
+      "eyebrow": "Resources",
+      "heading": "Spread the",
+      "italic": "word",
+      "imageAlts": [
+        "A woman in a coat smiling as she holds her phone",
+        "Poster: A lot can change in a year",
+        "Poster: Start where you are",
+        "A woman standing on a city street"
       ]
     }
   },
@@ -128,7 +143,10 @@
         {
           "image": "/assets/img/cs-social-all-1-square2.png"
         }
-      ]
+      ],
+      "eyebrow": "Risorse",
+      "heading": "Passa",
+      "italic": "parola"
     }
   },
   "fr": {
@@ -161,7 +179,10 @@
         {
           "image": "/assets/img/cs-social-all-1-square2.png"
         }
-      ]
+      ],
+      "eyebrow": "Ressources",
+      "heading": "Faites passer le",
+      "italic": "mot"
     }
   },
   "es": {
@@ -194,7 +215,10 @@
         {
           "image": "/assets/img/cs-social-all-1-square2.png"
         }
-      ]
+      ],
+      "eyebrow": "Recursos",
+      "heading": "Corre la",
+      "italic": "voz"
     }
   },
   "zh": {
@@ -227,7 +251,10 @@
         {
           "image": "/assets/img/cs-social-all-1-square2.png"
         }
-      ]
+      ],
+      "eyebrow": "资源",
+      "heading": "广为",
+      "italic": "传扬"
     }
   },
   "ar": {
@@ -260,7 +287,10 @@
         {
           "image": "/assets/img/cs-social-all-1-square2.png"
         }
-      ]
+      ],
+      "eyebrow": "موارد",
+      "heading": "انشر",
+      "italic": "الخبر"
     }
   },
   "vi": {
@@ -293,7 +323,10 @@
         {
           "image": "/assets/img/cs-social-all-1-square2.png"
         }
-      ]
+      ],
+      "eyebrow": "Tài nguyên",
+      "heading": "Lan tỏa",
+      "italic": "thông điệp"
     }
   },
   "th": {
@@ -326,7 +359,10 @@
         {
           "image": "/assets/img/cs-social-all-1-square2.png"
         }
-      ]
+      ],
+      "eyebrow": "สื่อ",
+      "heading": "บอกต่อ",
+      "italic": "ให้ทั่ว"
     }
   },
   "id": {
@@ -359,7 +395,10 @@
         {
           "image": "/assets/img/cs-social-all-1-square2.png"
         }
-      ]
+      ],
+      "eyebrow": "Materi",
+      "heading": "Sebarkan",
+      "italic": "kabarnya"
     }
   }
 }
