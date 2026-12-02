@@ -50,6 +50,28 @@
 	}
 }
 
+@custom-variant header-snug {
+	:where(html[data-header-fit='snug'], html[data-header-fit='tight']) & {
+		@slot;
+	}
+	@media (width < 400px) {
+		:where(html:not([data-header-fit])) & {
+			@slot;
+		}
+	}
+}
+
+@custom-variant header-tight {
+	:where(html[data-header-fit='tight']) & {
+		@slot;
+	}
+	@media (width < 360px) {
+		:where(html:not([data-header-fit])) & {
+			@slot;
+		}
+	}
+}
+
 html[data-header-ready] [data-header-group] {
 	transition:
 		opacity 300ms ease-out,

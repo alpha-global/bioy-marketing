@@ -315,6 +315,7 @@ const navigationLocale = z.looseObject({
 	donate: text,
 	downloadApp: text,
 	downloadNow: text,
+	download: text,
 	menu: text,
 	close: text,
 	privacy: text,

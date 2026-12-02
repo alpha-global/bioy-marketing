@@ -28,6 +28,7 @@ const englishLabels = {
 	donate: 'Donate',
 	downloadApp: 'Download the app',
 	downloadNow: 'Download now',
+	download: 'Download',
 	menu: 'Menu',
 	close: 'Close',
 	privacy: 'Privacy Policy',

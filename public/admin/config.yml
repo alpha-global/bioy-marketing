@@ -878,6 +878,7 @@ collections:
                 { name: "donate", label: "Donate", widget: "string", i18n: true },
                 { name: "downloadApp", label: "Download the app (button)", widget: "string", i18n: true },
                 { name: "downloadNow", label: "Download now (mobile button)", widget: "string", i18n: true },
+                { name: "download", label: "Download (smallest phones)", widget: "string", i18n: true },
                 { name: "menu", label: "Menu (screen readers)", widget: "string", i18n: true },
                 { name: "close", label: "Close (menu button)", widget: "string", i18n: true },
                 { name: "privacy", label: "Privacy Policy", widget: "string", i18n: true },
