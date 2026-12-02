@@ -5,9 +5,10 @@ import { localeFromPath, localeHref } from '../data/locales';
 
 interface Props {
 	variant: 'desktop' | 'mobile';
+	tone?: 'default' | 'overlay';
 }
 
-const { variant } = Astro.props;
+const { variant, tone = 'default' } = Astro.props;
 const pathname = Astro.url.pathname;
 const locale = localeFromPath(pathname);
 
@@ -39,9 +40,10 @@ const desktopLinkClass =
 						aria-current={current ? 'page' : undefined}
 						class:list={[
 							desktopLinkClass,
-							current
-								? 'p-2.5 text-[20px] font-extrabold text-red'
-								: 'p-2.5 font-normal text-black hover:font-semibold',
+							tone === 'overlay' && current && 'rounded-full bg-neutral/10 px-6 py-2.5 text-[20px] font-extrabold text-neutral',
+							tone === 'overlay' && !current && 'p-2.5 font-normal text-neutral hover:font-semibold',
+							tone === 'default' && current && 'p-2.5 text-[20px] font-extrabold text-red',
+							tone === 'default' && !current && 'p-2.5 font-normal text-black hover:font-semibold',
 						]}
 					>
 						{item.label}

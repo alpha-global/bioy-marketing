@@ -15,6 +15,79 @@ const codeWidget = z
 
 const homeLocale = z.looseObject({
 	intro: text,
+	hero: z
+		.looseObject({
+			title: text,
+			italic: text,
+			cta: text,
+			imageAlt: text,
+		})
+		.nullish(),
+	start: z
+		.looseObject({
+			eyebrow: text,
+			heading: text,
+			italic: text,
+			body: z.array(z.string()).nullish(),
+			cta: text,
+			imageAlts: z.array(z.string()).nullish(),
+		})
+		.nullish(),
+	impact: z
+		.looseObject({
+			stat: text,
+			statBefore: text,
+			statEmphasis: text,
+			statMiddle: text,
+			statClose: text,
+			quote: text,
+			attribution: text,
+			usersFigure: text,
+			usersWord: text,
+			usersSince: text,
+			countries: text,
+			languagesFigure: text,
+			languagesLabel: text,
+			photoAlt: text,
+		})
+		.nullish(),
+	video: z
+		.looseObject({
+			url: text,
+			alt: text,
+		})
+		.nullish(),
+	plans: z
+		.looseObject({
+			eyebrow: text,
+			heading: text,
+			italic: text,
+			body: text,
+			cta: text,
+			cards: z
+				.array(
+					z.looseObject({
+						title: text,
+						italic: text,
+						body: text,
+						actionLabel: text,
+						actionHref: text,
+						imageAlt: text,
+					}),
+				)
+				.nullish(),
+		})
+		.nullish(),
+	download: z
+		.looseObject({
+			eyebrow: text,
+			heading: text,
+			italic: text,
+			body: text,
+			cta: text,
+			imageAlt: text,
+		})
+		.nullish(),
 	header: z
 		.looseObject({
 			title: text,

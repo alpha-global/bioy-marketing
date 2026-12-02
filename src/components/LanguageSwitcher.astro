@@ -3,9 +3,10 @@ import { languages, localeFromPath, swapLocale, type Locale } from '../data/loca
 
 interface Props {
 	placement?: 'header' | 'menu';
+	tone?: 'default' | 'overlay';
 }
 
-const { placement = 'header' } = Astro.props;
+const { placement = 'header', tone = 'default' } = Astro.props;
 const pathname = Astro.url.pathname;
 const locale = localeFromPath(pathname);
 
@@ -16,7 +17,10 @@ function hrefFor(next: Locale) {
 
 <details class:list={['relative', placement === 'menu' && 'w-full']}>
 	<summary
-		class="inline-flex cursor-pointer list-none items-center justify-center rounded-full border border-black px-button-x py-button-y font-jakarta text-[14px] font-semibold uppercase leading-normal text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red [&::-webkit-details-marker]:hidden"
+		class:list={[
+			'inline-flex cursor-pointer list-none items-center justify-center rounded-full border px-button-x py-button-y font-jakarta text-[14px] font-semibold uppercase leading-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red [&::-webkit-details-marker]:hidden',
+			tone === 'overlay' ? 'border-neutral text-neutral' : 'border-black text-black',
+		]}
 		aria-label="Language"
 	>
 		{locale}

@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import heroPhoto from '../../assets/home/gallery-hands.jpg';
+import Button from '../Button.astro';
+import Sticker from './Sticker.astro';
+
+interface Props {
+	title: string;
+	italic: string;
+	cta: string;
+	imageAlt: string;
+}
+
+const { title, italic, cta, imageAlt } = Astro.props;
+---
+
+<div class="relative">
+	<section class="relative isolate flex h-[500px] items-center justify-center overflow-hidden px-6 xl:h-[844px]">
+		<Image
+			src={heroPhoto}
+			alt={imageAlt}
+			widths={[780, 1440, 2000]}
+			sizes="100vw"
+			class="absolute inset-0 h-full w-full object-cover object-[center_35%]"
+		/>
+		<div class="absolute inset-0 bg-black/40" aria-hidden="true"></div>
+		<div class="relative z-10 flex max-w-[944px] flex-col items-center gap-8 text-center text-neutral xl:gap-10 xl:pt-16">
+			<h1 class="flex flex-col items-center">
+				<span class="font-oswald text-[40px] font-bold uppercase leading-none tracking-[-0.08em] sm:text-[64px] xl:text-[80px]">
+					{title}
+				</span>
+				<span class="font-instrument text-[64px] italic leading-[0.79] tracking-[-0.08em] sm:text-[88px] xl:text-[110px]">
+					{italic}
+				</span>
+			</h1>
+			<Button href="#download" variant="outline-neutral" arrow uppercase>{cta}</Button>
+		</div>
+	</section>
+	<Sticker
+		class="top-[72%] end-[8%] z-10 hidden xl:block"
+		width={164}
+		height={178}
+		rotate={-19.12}
+		crop={{ width: '431%', height: '300.96%', left: '-192.31%', top: '-9.6%' }}
+	/>
+</div>

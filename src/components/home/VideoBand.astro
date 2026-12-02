@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import still from '../../assets/home/video-still.png';
+
+interface Props {
+	url?: string | null;
+	alt: string;
+}
+
+const { url, alt } = Astro.props;
+
+function embedSrc(value: string | null | undefined): string | undefined {
+	const raw = value?.trim();
+	if (!raw) return undefined;
+	let parsed: URL;
+	try {
+		parsed = new URL(raw);
+	} catch {
+		return undefined;
+	}
+	if (parsed.protocol !== 'https:') return undefined;
+	const host = parsed.hostname.replace(/^www\./, '');
+	if (host === 'youtu.be') {
+		const id = parsed.pathname.split('/').filter(Boolean)[0];
+		return id ? `https://www.youtube.com/embed/${encodeURIComponent(id)}` : undefined;
+	}
+	if (host === 'youtube.com' || host === 'm.youtube.com') {
+		if (parsed.pathname.startsWith('/embed/')) return parsed.toString();
+		const id = parsed.searchParams.get('v');
+		return id ? `https://www.youtube.com/embed/${encodeURIComponent(id)}` : undefined;
+	}
+	if (host === 'player.vimeo.com') return parsed.toString();
+	if (host === 'vimeo.com') {
+		const id = parsed.pathname.split('/').filter(Boolean).pop();
+		return id ? `https://player.vimeo.com/video/${encodeURIComponent(id)}` : undefined;
+	}
+	return undefined;
+}
+
+const embed = embedSrc(url);
+---
+
+<section class="bg-neutral" aria-label={alt}>
+	{
+		embed ? (
+			<div class="aspect-[1467/825] w-full">
+				<iframe
+					class="h-full w-full"
+					src={embed}
+					title={alt}
+					loading="lazy"
+					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+					allowfullscreen
+				/>
+			</div>
+		) : (
+			<Image
+				src={still}
+				alt={alt}
+				widths={[780, 1440]}
+				sizes="100vw"
+				class="aspect-[1467/825] h-auto w-full object-cover"
+			/>
+		)
+	}
+</section>

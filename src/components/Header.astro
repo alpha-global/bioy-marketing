@@ -7,22 +7,36 @@ import Navigation from './Navigation.astro';
 import { appDownloadHref } from '../data/navigation';
 import { localeFromPath, localeHref } from '../data/locales';
 
+interface Props {
+	overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
 const home = localeHref(localeFromPath(Astro.url.pathname), '/');
 ---
 
-<header class="relative z-50 bg-neutral px-6 py-3 xl:py-header-y xl:pr-[43.5px] xl:pl-header-x" data-site-header>
+<header
+	class:list={[
+		'relative z-50 px-6 py-3 xl:py-header-y xl:pr-[43.5px] xl:pl-header-x',
+		overlay ? 'bg-neutral xl:absolute xl:inset-x-0 xl:top-0 xl:bg-transparent' : 'bg-neutral',
+	]}
+	data-site-header
+>
 	<div class="flex items-center justify-between">
 		<a
 			href={home}
-			class="inline-flex text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red xl:h-[104px] xl:items-center"
+			class:list={[
+				'inline-flex text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red xl:h-[104px] xl:items-center',
+				overlay && 'xl:text-neutral',
+			]}
 			aria-label="Bible Daily From Alpha, home"
 		>
 			<Logo id="header-logo" />
 		</a>
 
 		<div class="hidden items-center gap-8 xl:flex">
-			<Navigation variant="desktop" />
-			<LanguageSwitcher />
+			<Navigation variant="desktop" tone={overlay ? 'overlay' : 'default'} />
+			<LanguageSwitcher tone={overlay ? 'overlay' : 'default'} />
 			<Button href={appDownloadHref} arrow uppercase>Download the app</Button>
 		</div>
 

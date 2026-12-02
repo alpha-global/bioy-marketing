@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import impactPhoto from '../../assets/home/impact-99.jpg';
+import Sticker from './Sticker.astro';
+
+interface Props {
+	stat: string;
+	statBefore: string;
+	statEmphasis: string;
+	statMiddle: string;
+	statClose: string;
+	quote: string;
+	attribution: string;
+	usersFigure: string;
+	usersWord: string;
+	usersSince: string;
+	countries: string;
+	languagesFigure: string;
+	languagesLabel: string;
+	photoAlt: string;
+}
+
+const props = Astro.props;
+---
+
+<section class="px-6 py-12 xl:px-28 xl:py-[50px]">
+	<div class="mx-auto grid w-full max-w-page grid-cols-1 gap-4 xl:grid-cols-[1.22fr_1fr_1fr] xl:items-start">
+		<article class="relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl p-7 text-neutral xl:row-span-2 xl:min-h-[594px] xl:h-full">
+			<Image
+				src={impactPhoto}
+				alt={props.photoAlt}
+				widths={[466, 800]}
+				sizes="(min-width: 1280px) 466px, 100vw"
+				class="absolute inset-0 h-full w-full object-cover"
+			/>
+			<div class="absolute inset-0 bg-black/40" aria-hidden="true"></div>
+			<p class="relative font-instrument text-[120px] italic leading-[0.9] xl:text-[180px]">{props.stat}</p>
+			<p class="relative text-balance font-oswald text-[22px] font-semibold uppercase leading-[0.95] tracking-[-0.04em] xl:text-[42px] xl:leading-[0.83] xl:tracking-[-0.06em]">
+				{props.statBefore}{' '}
+				<span class="font-instrument text-[28px] italic normal-case tracking-[-0.04em] xl:text-[60px]">
+					{props.statEmphasis}
+				</span>{' '}
+				{props.statMiddle}{' '}
+				<span class="font-instrument text-[28px] italic normal-case tracking-[-0.04em] xl:text-[60px]">
+					{props.statClose}
+				</span>
+			</p>
+		</article>
+
+		<article class="flex min-h-[280px] flex-col justify-between gap-6 rounded-3xl bg-blue p-7 text-brick xl:min-h-[404px]">
+			<p class="font-oswald text-[32px] font-bold uppercase leading-none tracking-[-0.06em] xl:text-[55px]">
+				“{props.quote}”
+			</p>
+			<p class="text-body">{props.attribution}</p>
+		</article>
+
+		<article class="relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl bg-red p-7 text-neutral xl:row-span-2 xl:h-full">
+			<div>
+				<p class="font-instrument text-[100px] italic leading-[0.5] xl:text-[133px]">{props.usersFigure}</p>
+				<p class="font-oswald text-[64px] font-bold uppercase leading-none xl:text-[100px]">{props.usersWord}</p>
+				<p class="font-oswald text-[40px] font-bold uppercase leading-none tracking-[-0.06em] xl:text-[55px]">
+					{props.usersSince}
+				</p>
+			</div>
+			<Sticker
+				class="end-4 bottom-4 hidden xl:block"
+				width={105}
+				height={116}
+				rotate={20.4}
+				crop={{ width: '929.99%', height: '637.87%', left: '-665.92%', top: '-395.71%' }}
+			/>
+		</article>
+
+		<article class="rounded-xl bg-pinks px-[22px] py-5 text-maroon xl:hidden">
+			<p class="font-instrument text-[76px] italic leading-[76px]">{props.languagesFigure}</p>
+			<p class="font-jakarta text-[22px] font-semibold leading-[27px]">{props.languagesLabel}</p>
+		</article>
+
+		<article class="relative self-start overflow-hidden rounded-3xl bg-pinks p-7 text-maroon/80 xl:col-start-2">
+			<p class="max-w-[16rem] font-oswald text-[28px] font-bold uppercase leading-none tracking-[-0.06em] xl:text-[35px]">
+				{props.countries}
+			</p>
+			<Sticker
+				class="end-2 top-4 hidden xl:block"
+				width={123}
+				height={121}
+				crop={{ width: '642.43%', height: '493.29%', left: '-542.53%', top: '-165.23%' }}
+			/>
+		</article>
+	</div>
+</section>

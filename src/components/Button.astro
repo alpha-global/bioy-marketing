@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 
-type Variant = 'outline-red' | 'solid-red' | 'outline-neutral' | 'outline-black';
+type Variant = 'outline-red' | 'solid-red' | 'outline-neutral' | 'outline-black' | 'outline-blue';
 
 interface Props {
 	href?: string;
@@ -30,6 +30,7 @@ const variants: Record<Variant, string> = {
 	'solid-red': 'border-red bg-red text-neutral',
 	'outline-neutral': 'border-neutral text-neutral',
 	'outline-black': 'border-black text-black',
+	'outline-blue': 'border-blue text-blue hover:bg-blue hover:text-maroon',
 };
 
 const classes = [

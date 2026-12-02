@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import reader from '../../assets/home/gallery-reader.jpg';
+import year from '../../assets/home/gallery-year.png';
+import hands from '../../assets/home/gallery-hands.jpg';
+import city from '../../assets/home/gallery-city.jpg';
+import Button from '../Button.astro';
+import Sticker from './Sticker.astro';
+
+interface Props {
+	eyebrow: string;
+	heading: string;
+	italic: string;
+	body: string[];
+	cta: string;
+	imageAlts: string[];
+}
+
+const { eyebrow, heading, italic, body, cta, imageAlts } = Astro.props;
+
+const photos: { src: ImageMetadata; class: string }[] = [
+	{ src: reader, class: 'h-[155px] self-end xl:h-[320px]' },
+	{ src: year, class: 'h-[202px] self-end xl:h-[390px]' },
+	{ src: hands, class: 'h-[202px] self-start xl:h-[406px]' },
+	{ src: city, class: 'h-[155px] self-start xl:h-[320px]' },
+];
+---
+
+<section class="relative px-6 py-12 xl:px-28 xl:py-[50px]">
+	<div class="mx-auto flex w-full max-w-page flex-col items-center gap-10 xl:flex-row xl:gap-10">
+		<div class="flex w-full flex-col gap-6 xl:max-w-[534px] xl:flex-1">
+			<div class="text-brick">
+				<p class="text-eyebrow text-red">{eyebrow}</p>
+				<h2 class="mt-2 flex flex-col">
+					<span class="font-oswald text-[40px] font-bold uppercase leading-none tracking-[-0.08em] xl:text-[80px]">
+						{heading}
+					</span>
+					<span class="font-instrument text-[56px] italic leading-[0.79] tracking-[-0.08em] xl:text-[110px]">
+						{italic}
+					</span>
+				</h2>
+			</div>
+			<div class="flex flex-col gap-4 text-body-large text-brick">
+				{body.map((paragraph) => <p>{paragraph}</p>)}
+			</div>
+			<Button href="#plans" arrow uppercase>{cta}</Button>
+		</div>
+		<div class="grid w-full grid-cols-2 gap-2.5 xl:w-auto xl:max-w-[608px]">
+			{
+				photos.map((photo, index) => (
+					<Image
+						src={photo.src}
+						alt={imageAlts[index] ?? ''}
+						width={294}
+						height={406}
+						class:list={['w-full rounded-lg object-cover', photo.class]}
+					/>
+				))
+			}
+		</div>
+	</div>
+	<Sticker
+		class="end-[4%] bottom-8 z-10 hidden xl:block"
+		width={81}
+		height={97}
+		rotate={-19.12}
+		crop={{ width: '871.84%', height: '554.5%', left: '-561.17%', top: '-188.85%' }}
+	/>
+</section>

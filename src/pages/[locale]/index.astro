@@ -1,8 +1,13 @@
 ---
 import { getEntry } from 'astro:content';
-import CopyPage from '../../components/CopyPage.astro';
-import Layout from '../../layouts/Layout.astro';
+import DownloadBand from '../../components/home/DownloadBand.astro';
+import Hero from '../../components/home/Hero.astro';
+import Impact from '../../components/home/Impact.astro';
+import Plans from '../../components/home/Plans.astro';
+import StartToday from '../../components/home/StartToday.astro';
+import VideoBand from '../../components/home/VideoBand.astro';
 import { localePaths, localized, type Locale } from '../../data/locales';
+import Layout from '../../layouts/Layout.astro';
 
 export function getStaticPaths() {
 	return localePaths();
@@ -11,15 +16,85 @@ export function getStaticPaths() {
 const locale = Astro.params.locale as Locale;
 const entry = await getEntry('home', 'index');
 if (!entry) throw new Error('Missing home content');
+
 const copy = localized(entry.data, locale);
-const title = copy?.header?.title || 'Home';
+const english = entry.data.en;
+const hero = copy?.hero ?? english?.hero;
+const start = copy?.start ?? english?.start;
+const impact = copy?.impact ?? english?.impact;
+const video = copy?.video ?? english?.video;
+const plans = copy?.plans ?? english?.plans;
+const download = copy?.download ?? english?.download;
+
+if (!hero?.title || !hero.italic || !hero.cta || !hero.imageAlt) throw new Error('Missing hero copy');
+if (!start?.eyebrow || !start.heading || !start.italic || !start.cta) throw new Error('Missing start copy');
+if (!impact?.stat || !impact.quote || !impact.countries) throw new Error('Missing impact copy');
+if (!video?.alt) throw new Error('Missing video copy');
+if (!plans?.eyebrow || !plans.heading || !plans.italic || !plans.body || !plans.cta) {
+	throw new Error('Missing plans copy');
+}
+if (!download?.eyebrow || !download.heading || !download.italic || !download.body || !download.cta) {
+	throw new Error('Missing download copy');
+}
+
+const cards = (plans.cards ?? []).flatMap((card) => {
+	if (!card.title || !card.italic || !card.body || !card.actionLabel || !card.actionHref || !card.imageAlt) {
+		return [];
+	}
+	return [
+		{
+			title: card.title,
+			italic: card.italic,
+			body: card.body,
+			actionLabel: card.actionLabel,
+			actionHref: card.actionHref,
+			imageAlt: card.imageAlt,
+		},
+	];
+});
 ---
 
-<Layout title={title}>
-	<CopyPage
-		title={title}
-		lede={copy?.header?.strapline}
-		body={copy?.intro}
-		image={copy?.header?.img}
+<Layout title={hero.title} overlay>
+	<Hero title={hero.title} italic={hero.italic} cta={hero.cta} imageAlt={hero.imageAlt} />
+	<StartToday
+		eyebrow={start.eyebrow}
+		heading={start.heading}
+		italic={start.italic}
+		body={(start.body ?? []).filter((paragraph): paragraph is string => Boolean(paragraph))}
+		cta={start.cta}
+		imageAlts={(start.imageAlts ?? []).filter((alt): alt is string => Boolean(alt))}
+	/>
+	<Impact
+		stat={impact.stat}
+		statBefore={impact.statBefore ?? ''}
+		statEmphasis={impact.statEmphasis ?? ''}
+		statMiddle={impact.statMiddle ?? ''}
+		statClose={impact.statClose ?? ''}
+		quote={impact.quote}
+		attribution={impact.attribution ?? ''}
+		usersFigure={impact.usersFigure ?? ''}
+		usersWord={impact.usersWord ?? ''}
+		usersSince={impact.usersSince ?? ''}
+		countries={impact.countries}
+		languagesFigure={impact.languagesFigure ?? ''}
+		languagesLabel={impact.languagesLabel ?? ''}
+		photoAlt={impact.photoAlt ?? ''}
+	/>
+	<VideoBand url={video.url} alt={video.alt} />
+	<Plans
+		eyebrow={plans.eyebrow}
+		heading={plans.heading}
+		italic={plans.italic}
+		body={plans.body}
+		cta={plans.cta}
+		cards={cards}
+	/>
+	<DownloadBand
+		eyebrow={download.eyebrow}
+		heading={download.heading}
+		italic={download.italic}
+		body={download.body}
+		cta={download.cta}
+		imageAlt={download.imageAlt ?? ''}
 	/>
 </Layout>

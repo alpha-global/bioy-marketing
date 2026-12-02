@@ -1,0 +1,65 @@
+---
+import type { ImageMetadata } from 'astro';
+import plan365 from '../../assets/home/plan-365.jpg';
+import planThemed from '../../assets/home/plan-themed.jpg';
+import Button from '../Button.astro';
+import PlanCard from '../PlanCard.astro';
+import { localeFromPath, localeHref } from '../../data/locales';
+
+interface Card {
+	title: string;
+	italic: string;
+	body: string;
+	actionLabel: string;
+	actionHref: string;
+	imageAlt: string;
+}
+
+interface Props {
+	eyebrow: string;
+	heading: string;
+	italic: string;
+	body: string;
+	cta: string;
+	cards: Card[];
+}
+
+const { eyebrow, heading, italic, body, cta, cards } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const photos: ImageMetadata[] = [plan365, planThemed];
+---
+
+<section id="plans" class="bg-maroon px-6 py-12 text-neutral xl:px-28 xl:py-[50px]">
+	<div class="mx-auto flex w-full max-w-page flex-col gap-10 xl:flex-row xl:items-center xl:gap-10">
+		<div class="flex w-full flex-col gap-7 xl:max-w-[544px] xl:shrink-0">
+			<div>
+				<p class="text-eyebrow text-pinks">{eyebrow}</p>
+				<h2 class="mt-2 flex flex-col text-neutral">
+					<span class="font-oswald text-[40px] font-bold uppercase leading-[0.83] tracking-[-0.08em] xl:text-[80px]">
+						{heading}
+					</span>
+					<span class="font-instrument text-[56px] italic leading-[0.83] tracking-[-0.08em] xl:text-[110px]">
+						{italic}
+					</span>
+				</h2>
+			</div>
+			<p class="max-w-[534px] text-body-large">{body}</p>
+			<Button href="#plans" variant="outline-blue" arrow uppercase>{cta}</Button>
+		</div>
+		<div class="grid w-full gap-4 xl:grid-cols-2">
+			{
+				cards.slice(0, photos.length).map((card, index) => (
+					<PlanCard
+						image={photos[index]}
+						imageAlt={card.imageAlt}
+						title={card.title}
+						italic={card.italic}
+						body={card.body}
+						actionLabel={card.actionLabel}
+						actionHref={localeHref(locale, card.actionHref)}
+					/>
+				))
+			}
+		</div>
+	</div>
+</section>

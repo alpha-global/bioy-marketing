@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../../assets/home/download-app.jpg';
+import Button from '../Button.astro';
+import { appDownloadHref } from '../../data/navigation';
+
+interface Props {
+	eyebrow: string;
+	heading: string;
+	italic: string;
+	body: string;
+	cta: string;
+	imageAlt: string;
+}
+
+const { eyebrow, heading, italic, body, cta, imageAlt } = Astro.props;
+---
+
+<section id="download" class="bg-blue">
+	<div class="mx-auto flex w-full max-w-page flex-col xl:flex-row-reverse xl:items-center">
+		<div class="flex flex-col gap-7 px-6 py-12 xl:w-1/2 xl:px-16 xl:py-24">
+			<div>
+				<p class="text-eyebrow text-brick">{eyebrow}</p>
+				<h2 class="mt-2 flex flex-col text-neutral">
+					<span class="font-oswald text-[40px] font-bold uppercase leading-none tracking-[-0.08em] xl:text-[80px]">
+						{heading}
+					</span>
+					<span class="font-instrument text-[56px] italic leading-[0.79] tracking-[-0.08em] xl:text-[110px]">
+						{italic}
+					</span>
+				</h2>
+			</div>
+			<p class="max-w-[534px] text-body-large text-brick">{body}</p>
+			<Button href={appDownloadHref} variant="outline-neutral" arrow uppercase>{cta}</Button>
+		</div>
+		<Image
+			src={photo}
+			alt={imageAlt}
+			widths={[718, 1200]}
+			sizes="(min-width: 1280px) 50vw, 100vw"
+			class="h-[330px] w-full object-cover xl:h-[784px] xl:w-1/2 xl:rounded-ss-[11px]"
+		/>
+	</div>
+</section>

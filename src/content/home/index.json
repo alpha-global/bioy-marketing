@@ -26,6 +26,81 @@
     }
   },
   "en": {
+    "hero": {
+      "title": "Curious about",
+      "italic": "the Bible?",
+      "cta": "Download the app",
+      "imageAlt": "Hands holding a phone open on Bible Daily from Alpha"
+    },
+    "start": {
+      "eyebrow": "There's an app for that",
+      "heading": "Start small",
+      "italic": "start today",
+      "body": [
+        "Reading the Word of God has a positive impact on stress, anxiety, loneliness, and hope*. Bible Daily from Alpha makes the Bible accessible, relevant and engaging, helping you apply its wisdom to everyday life.",
+        "Explore free reading plans and read or listen wherever you are on your journey."
+      ],
+      "cta": "Discover our plans",
+      "imageAlts": [
+        "A woman outdoors holding a phone, with earphones in",
+        "A man in a cap beside the words a lot can change in a year",
+        "Hands holding a phone open on Bible Daily from Alpha",
+        "A woman in headphones waiting beside a passing bus"
+      ]
+    },
+    "impact": {
+      "stat": "99%",
+      "statBefore": "of regular users said that Bible Daily From Alpha has had a",
+      "statEmphasis": "positive impact",
+      "statMiddle": "on their",
+      "statClose": "life",
+      "quote": "My heart leaps every morning when I read Bible Daily",
+      "attribution": "Darlene Zschech, Worship Leader",
+      "usersFigure": "14.4m",
+      "usersWord": "users",
+      "usersSince": "since 2010",
+      "countries": "Users in every country in the world",
+      "languagesFigure": "12",
+      "languagesLabel": "languages... and counting!",
+      "photoAlt": "A smiling woman with headphones holding a phone"
+    },
+    "video": {
+      "url": "",
+      "alt": "A man walking past a teal front door"
+    },
+    "plans": {
+      "eyebrow": "Reading plans",
+      "heading": "Find a plan that suits",
+      "italic": "your life",
+      "body": "Whether you’re looking for a year-long plan or want to know what the Bible says about specific topics, you can explore the Bible at your own pace.",
+      "cta": "Discover our plans",
+      "cards": [
+        {
+          "title": "365-day",
+          "italic": "plans",
+          "body": "Written by Nicky and Pippa Gumbel, the Classic 365, Express 365 and Youth 365 plans cover the whole Bible, including a part of the Old and New Testaments plus a Psalm or Proverb every day. The Gumbels’ commentary draws out themes each day to give a deeper understanding of God’s Word, helping you apply it practically to your life.",
+          "actionLabel": "Try today’s Classic 365",
+          "actionHref": "/reading",
+          "imageAlt": "A man recording at a desk in front of bookshelves"
+        },
+        {
+          "title": "Themed",
+          "italic": "plans",
+          "body": "If you’d like to focus on topics such as anxiety, relationships and purpose, our themed plans – taken from the Express 365 plan – will help you apply the wisdom of the Bible to your everyday life.",
+          "actionLabel": "Try our Themed Plans",
+          "actionHref": "/plans",
+          "imageAlt": "A woman in headphones waiting beside a passing bus"
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Get going",
+      "heading": "Download the free app",
+      "italic": "today",
+      "body": "For the best experience of our 365-Plans and Themed Plans, download the free Bible Daily From Alpha app.",
+      "cta": "Download now",
+      "imageAlt": "A man with earphones smiling at his phone"
+    },
     "intro": "Form a daily habit of reading Scripture",
     "about": {
       "img": "/assets/img/bioy-nicky-and-pippa-gumbel.jpg",
