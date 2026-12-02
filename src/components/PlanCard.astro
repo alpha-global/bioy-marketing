@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Button from './Button.astro';
+
+interface Props {
+	image: ImageMetadata;
+	imageAlt: string;
+	title: string;
+	italic: string;
+	body: string;
+	actionLabel: string;
+	actionHref: string;
+}
+
+const { image, imageAlt, title, italic, body, actionLabel, actionHref } = Astro.props;
+---
+
+<article class="flex flex-col overflow-hidden rounded-xl border border-blue bg-neutral">
+	<Image src={image} alt={imageAlt} width={684} height={414} class="h-[207px] w-full object-cover" />
+	<div class="flex flex-col gap-[14px] p-[17px] text-brick">
+		<h3>
+			<span class="block font-oswald text-[39px] font-bold uppercase leading-[43px] tracking-[-2.34px]">
+				{title}
+			</span>
+			<span class="block font-instrument text-[49px] italic leading-[52px]">{italic}</span>
+		</h3>
+		<p class="font-jakarta text-[15px] font-medium leading-6">{body}</p>
+		<Button href={actionHref} arrow uppercase spread>{actionLabel}</Button>
+	</div>
+</article>

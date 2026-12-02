@@ -1,8 +1,13 @@
 ---
+import planPhoto from '../assets/plans/classic-365.jpg';
 import bookmark from '../assets/logo/bookmark.svg';
 import wordmark from '../assets/logo/wordmark.svg';
 import wordmarkAndIcon from '../assets/logo/wordmark-and-icon.svg';
+import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
+import Noise from '../components/Noise.astro';
+import PageIntro from '../components/PageIntro.astro';
+import PlanCard from '../components/PlanCard.astro';
 import Layout from '../layouts/Layout.astro';
 
 const colors = [
@@ -36,6 +41,7 @@ const textStyles = [
 ] as const;
 
 const icons = [
+	'menu',
 	'arrow-right',
 	'check',
 	'chevron-left',
@@ -56,7 +62,41 @@ const logos = [
 ---
 
 <Layout title="BDFA foundations">
+	<PageIntro eyebrow="Reading plans" heading="Find what you’re" italic="looking for" />
 	<main class="mx-auto flex max-w-page flex-col gap-section px-content-y py-header-y">
+		<section class="flex max-w-content flex-col gap-content-y" aria-labelledby="buttons">
+			<h2 id="buttons" class="text-h5 text-brick">Buttons</h2>
+			<div class="flex flex-wrap items-center gap-button-x">
+				<Button href="#download" arrow uppercase>Download the app</Button>
+				<Button href="#download" variant="solid-red">Download now</Button>
+				<Button variant="outline-black" uppercase>EN</Button>
+			</div>
+			<div class="bg-black p-button-x">
+				<Button href="#download" variant="outline-neutral" uppercase>Download the app</Button>
+			</div>
+		</section>
+
+		<section class="flex max-w-[342px] flex-col gap-content-y" aria-labelledby="plan-card">
+			<h2 id="plan-card" class="text-h5 text-brick">Plan card</h2>
+			<PlanCard
+				image={planPhoto}
+				imageAlt="A person recording a reading at a desk"
+				title="365-day"
+				italic="plans"
+				body="Written by Nicky and Pippa Gumbel, the Classic 365, Express 365 and Youth 365 plans cover the whole Bible, including a part of the Old and New Testaments plus a Psalm or Proverb every day. The Gumbels’ commentary draws out themes each day to give a deeper understanding of God’s Word, helping you apply it practically to your life."
+				actionLabel="Try today’s Classic 365"
+				actionHref="/reading"
+			/>
+		</section>
+
+		<section class="flex max-w-content flex-col gap-content-y" aria-labelledby="noise">
+			<h2 id="noise" class="text-h5 text-brick">Multitone noise</h2>
+			<div class="grid grid-cols-2 gap-button-gap">
+				<Noise class="h-40 border border-black/10 bg-neutral" />
+				<Noise class="h-40 bg-brick" />
+			</div>
+		</section>
+
 		<header class="max-w-content">
 			<p class="text-eyebrow text-brick">Foundations</p>
 			<h1 class="text-h2 text-black">Design system</h1>

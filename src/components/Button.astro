@@ -1,0 +1,60 @@
+---
+import Icon from './Icon.astro';
+
+type Variant = 'outline-red' | 'solid-red' | 'outline-neutral' | 'outline-black';
+
+interface Props {
+	href?: string;
+	type?: 'button' | 'submit';
+	variant?: Variant;
+	arrow?: boolean;
+	uppercase?: boolean;
+	spread?: boolean;
+	class?: string;
+	id?: string;
+}
+
+const {
+	href,
+	type = 'button',
+	variant = 'outline-red',
+	arrow = false,
+	uppercase = false,
+	spread = false,
+	class: className,
+	id,
+} = Astro.props;
+
+const variants: Record<Variant, string> = {
+	'outline-red': 'border-red text-red hover:bg-red hover:text-neutral',
+	'solid-red': 'border-red bg-red text-neutral',
+	'outline-neutral': 'border-neutral text-neutral',
+	'outline-black': 'border-black text-black',
+};
+
+const classes = [
+	'inline-flex items-center justify-center gap-button-gap rounded-full border border-solid px-button-x py-button-y font-jakarta text-[14px] font-semibold leading-normal transition-colors duration-300 ease-out motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red',
+	variants[variant],
+	uppercase && 'uppercase',
+	spread && 'w-full justify-between',
+	className,
+];
+---
+
+{
+	href ? (
+		<a id={id} href={href} class:list={classes}>
+			<span class:list={[spread && 'min-w-0 flex-1 text-left']}>
+				<slot />
+			</span>
+			{arrow && <Icon name="arrow-right" class="shrink-0" />}
+		</a>
+	) : (
+		<button id={id} type={type} class:list={classes}>
+			<span class:list={[spread && 'min-w-0 flex-1 text-left']}>
+				<slot />
+			</span>
+			{arrow && <Icon name="arrow-right" class="shrink-0" />}
+		</button>
+	)
+}
