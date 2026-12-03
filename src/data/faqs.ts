@@ -7,11 +7,6 @@ interface FaqItem {
 
 export const faqCategories = ['Content', 'App', 'Audio'] as const;
 
-/**
- * A question's anchor on the FAQs page and its old address (/{locale}/faqs/{slug}). Like the
- * old site's slugs, letters in any script are kept, so Thai questions get Thai anchors; Latin
- * accents are dropped (é → e).
- */
 export function faqSlug(title: string): string {
 	return title
 		.normalize('NFD')

@@ -1,9 +1,7 @@
 import { dayOfYear } from '../../src/data/devotions';
 
-/** Today's day number, which every build includes. */
 export const today = dayOfYear();
 
-/** The pages every check covers: each kind of page, plus Arabic for right-to-left. */
 export const keyPages = [
 	{ name: 'home', path: '/en/' },
 	{ name: 'home-arabic', path: '/ar/' },

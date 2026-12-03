@@ -50,11 +50,6 @@ const photos: ImageMetadata[] = [plan365, planThemed];
 				<Button href={localeHref(locale, '/plans')} variant="outline-blue" arrow uppercase>{cta}</Button>
 			</div>
 		</div>
-		<!--
-			Desktop: clicking the group (but not its buttons) switches which card is larger; the other
-			shrinks to 90%, as in the spec's two compact variants. Both start the same size, and the
-			first click enlarges the second card. 300ms ease-out both ways.
-		-->
 		<div
 			class="group/plans flex w-full flex-col gap-[18px] lg:flex-1 lg:cursor-pointer lg:flex-row lg:justify-end lg:gap-[15px]"
 			data-plan-group

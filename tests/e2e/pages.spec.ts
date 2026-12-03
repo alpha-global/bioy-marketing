@@ -11,7 +11,6 @@ for (const { name, path } of keyPages) {
 			if (message.type() === 'error') errors.push(message.text());
 		});
 		page.on('requestfailed', (request) => {
-			// Browsers cancel and re-request video in ranges: that is not a failure.
 			if (request.failure()?.errorText === 'net::ERR_ABORTED' && request.resourceType() === 'media') return;
 			if (new URL(request.url()).hostname === 'localhost') errors.push(`${request.failure()?.errorText}: ${request.url()}`);
 		});
@@ -21,7 +20,6 @@ for (const { name, path } of keyPages) {
 		await expect(page.locator('h1').first()).toBeVisible();
 		await expect(page.locator('main')).toHaveCount(1);
 		await page.waitForLoadState('networkidle');
-		// Third-party embeds (the Zoho form, YouTube) log their own errors; only ours count.
 		expect(errors.filter((error) => !/zoho|youtube|google|doubleclick/i.test(error))).toEqual([]);
 	});
 }
@@ -49,7 +47,6 @@ test.describe('links', () => {
 	});
 });
 
-// Ported from bnap/marketing tests/e2e/devotions.spec.ts: today's devotion in every edition and language.
 test.describe('devotions', () => {
 	test.skip(({ isMobile }) => isMobile, 'Checked once');
 

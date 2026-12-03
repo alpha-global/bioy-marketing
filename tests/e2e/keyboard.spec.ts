@@ -14,7 +14,6 @@ test.describe('mobile menu', () => {
 		await expect(open).toHaveAttribute('aria-expanded', 'true');
 		await expect(page.locator('[data-menu-close]:visible')).toBeFocused();
 
-		// Tab through more stops than the menu has: focus must never reach the page behind it.
 		for (let step = 0; step < 15; step++) {
 			await page.keyboard.press('Tab');
 			const inMenu = await page.evaluate(() => {

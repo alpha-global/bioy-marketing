@@ -11,7 +11,6 @@
 	--color-pinks: #fba5e4;
 	--color-dark-gray: #333333;
 
-	/* Self-hosted through Astro's fonts (astro.config.mjs, <Fonts /> in the page head). */
 	--font-garamond: var(--font-garamond-src);
 	--font-oswald: var(--font-oswald-src);
 	--font-jakarta: var(--font-jakarta-src);
@@ -86,7 +85,6 @@ html[data-header-ready] [data-site-header] {
 		background-color 300ms ease-out;
 }
 
-/* People who prefer reduced motion get every state change at once, without movement. */
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
@@ -389,7 +387,6 @@ body {
 	color: var(--color-neutral);
 }
 
-/* Bible passages on devotion pages: running prose with inline verse numbers, as in the design. */
 .scripture :is(h4, h5, h6) {
 	font-size: 18px;
 	font-style: italic;
@@ -398,7 +395,6 @@ body {
 	color: var(--color-brick);
 }
 
-/* A new section of the passage starts after a blank line; its heading sits on the text. */
 .scripture * + :is(h4, h5, h6) {
 	margin-top: 32px;
 }

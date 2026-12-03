@@ -1,17 +1,17 @@
 backend:
-  name: "git-gateway"
-  branch: "main"
+  name: 'git-gateway'
+  branch: 'sco-3505-checks-tests-seo-accessibility-and-performance'
 
 i18n:
-  structure: "single_file"
+  structure: 'single_file'
   locales: [en, ar, de, es, fr, hi, id, it, th, vi, zh]
-  default_locale: "en"
+  default_locale: 'en'
 
 media_folder: 'public/assets/img'
 public_folder: '/assets/img'
 local_backend: true
 
-display_url: "bible.alpha.org"
+display_url: 'bible.alpha.org'
 logo_url: '/assets/img/BWNPG_Red.svg'
 
 collections:
@@ -19,9 +19,9 @@ collections:
     {
       name: 'site',
       label: 'Core Pages',
-      i18n: { structure: 'single_file' },
-      identifier_field: "name",
-      format: "json",
+      i18n: {structure: 'single_file'},
+      identifier_field: 'name',
+      format: 'json',
       files:
         [
           {
@@ -38,7 +38,7 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { name: 'title', label: 'Title', widget: 'string', i18n: true },
+                      {name: 'title', label: 'Title', widget: 'string', i18n: true},
                       {
                         name: 'strapline',
                         label: 'Strapline',
@@ -60,15 +60,15 @@ collections:
                           [
                             {
                               name: 'src',
-                              label: "Image",
-                              widget: "image",
+                              label: 'Image',
+                              widget: 'image',
                               i18n: true,
                               required: true,
                             },
                             {
                               name: 'desc',
-                              label: "Description",
-                              widget: "string",
+                              label: 'Description',
+                              widget: 'string',
                               i18n: true,
                               required: true,
                             },
@@ -84,10 +84,15 @@ collections:
                   required: false,
                   fields:
                     [
-                      { name: 'title', label: 'Title', widget: 'string', i18n: true },
-                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
-                      { name: 'cta', label: 'Button', widget: 'string', i18n: true },
-                      { name: 'imageAlt', label: 'Image description', widget: 'string', i18n: true },
+                      {name: 'title', label: 'Title', widget: 'string', i18n: true},
+                      {name: 'italic', label: 'Italic', widget: 'string', i18n: true},
+                      {name: 'cta', label: 'Button', widget: 'string', i18n: true},
+                      {
+                        name: 'imageAlt',
+                        label: 'Image description',
+                        widget: 'string',
+                        i18n: true,
+                      },
                     ],
                 },
                 {
@@ -98,12 +103,36 @@ collections:
                   required: false,
                   fields:
                     [
-                      { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
-                      { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
-                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
-                      { name: 'body', label: 'Paragraphs', widget: 'list', i18n: true, field: { name: 'paragraph', label: 'Paragraph', widget: 'text', i18n: true } },
-                      { name: 'cta', label: 'Button', widget: 'string', i18n: true },
-                      { name: 'imageAlts', label: 'Gallery descriptions', widget: 'list', i18n: true, field: { name: 'alt', label: 'Description', widget: 'string', i18n: true } },
+                      {name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true},
+                      {name: 'heading', label: 'Heading', widget: 'string', i18n: true},
+                      {name: 'italic', label: 'Italic', widget: 'string', i18n: true},
+                      {
+                        name: 'body',
+                        label: 'Paragraphs',
+                        widget: 'list',
+                        i18n: true,
+                        field:
+                          {
+                            name: 'paragraph',
+                            label: 'Paragraph',
+                            widget: 'text',
+                            i18n: true,
+                          },
+                      },
+                      {name: 'cta', label: 'Button', widget: 'string', i18n: true},
+                      {
+                        name: 'imageAlts',
+                        label: 'Gallery descriptions',
+                        widget: 'list',
+                        i18n: true,
+                        field:
+                          {
+                            name: 'alt',
+                            label: 'Description',
+                            widget: 'string',
+                            i18n: true,
+                          },
+                      },
                     ],
                 },
                 {
@@ -114,20 +143,80 @@ collections:
                   required: false,
                   fields:
                     [
-                      { name: 'stat', label: 'Statistic', widget: 'string', i18n: true },
-                      { name: 'statBefore', label: 'Statistic lead', widget: 'text', i18n: true },
-                      { name: 'statEmphasis', label: 'Statistic emphasis', widget: 'string', i18n: true },
-                      { name: 'statMiddle', label: 'Statistic middle', widget: 'string', i18n: true },
-                      { name: 'statClose', label: 'Statistic close', widget: 'string', i18n: true },
-                      { name: 'quote', label: 'Quote', widget: 'text', i18n: true },
-                      { name: 'attribution', label: 'Attribution', widget: 'string', i18n: true },
-                      { name: 'usersFigure', label: 'Users figure', widget: 'string', i18n: true },
-                      { name: 'usersWord', label: 'Users word', widget: 'string', i18n: true },
-                      { name: 'usersSince', label: 'Users since', widget: 'string', i18n: true },
-                      { name: 'countries', label: 'Countries', widget: 'string', i18n: true },
-                      { name: 'languagesFigure', label: 'Languages figure', widget: 'string', i18n: true },
-                      { name: 'languagesLabel', label: 'Languages label', widget: 'string', i18n: true },
-                      { name: 'photoAlt', label: 'Photo description', widget: 'string', i18n: true },
+                      {name: 'stat', label: 'Statistic', widget: 'string', i18n: true},
+                      {
+                        name: 'statBefore',
+                        label: 'Statistic lead',
+                        widget: 'text',
+                        i18n: true,
+                      },
+                      {
+                        name: 'statEmphasis',
+                        label: 'Statistic emphasis',
+                        widget: 'string',
+                        i18n: true,
+                      },
+                      {
+                        name: 'statMiddle',
+                        label: 'Statistic middle',
+                        widget: 'string',
+                        i18n: true,
+                      },
+                      {
+                        name: 'statClose',
+                        label: 'Statistic close',
+                        widget: 'string',
+                        i18n: true,
+                      },
+                      {name: 'quote', label: 'Quote', widget: 'text', i18n: true},
+                      {
+                        name: 'attribution',
+                        label: 'Attribution',
+                        widget: 'string',
+                        i18n: true,
+                      },
+                      {
+                        name: 'usersFigure',
+                        label: 'Users figure',
+                        widget: 'string',
+                        i18n: true,
+                      },
+                      {
+                        name: 'usersWord',
+                        label: 'Users word',
+                        widget: 'string',
+                        i18n: true,
+                      },
+                      {
+                        name: 'usersSince',
+                        label: 'Users since',
+                        widget: 'string',
+                        i18n: true,
+                      },
+                      {
+                        name: 'countries',
+                        label: 'Countries',
+                        widget: 'string',
+                        i18n: true,
+                      },
+                      {
+                        name: 'languagesFigure',
+                        label: 'Languages figure',
+                        widget: 'string',
+                        i18n: true,
+                      },
+                      {
+                        name: 'languagesLabel',
+                        label: 'Languages label',
+                        widget: 'string',
+                        i18n: true,
+                      },
+                      {
+                        name: 'photoAlt',
+                        label: 'Photo description',
+                        widget: 'string',
+                        i18n: true,
+                      },
                     ],
                 },
                 {
@@ -138,8 +227,19 @@ collections:
                   required: false,
                   fields:
                     [
-                      { name: 'url', label: 'Embed URL', widget: 'string', i18n: true, required: false },
-                      { name: 'alt', label: 'Still description', widget: 'string', i18n: true },
+                      {
+                        name: 'url',
+                        label: 'Embed URL',
+                        widget: 'string',
+                        i18n: true,
+                        required: false,
+                      },
+                      {
+                        name: 'alt',
+                        label: 'Still description',
+                        widget: 'string',
+                        i18n: true,
+                      },
                     ],
                 },
                 {
@@ -150,11 +250,11 @@ collections:
                   required: false,
                   fields:
                     [
-                      { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
-                      { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
-                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
-                      { name: 'body', label: 'Body', widget: 'text', i18n: true },
-                      { name: 'cta', label: 'Button', widget: 'string', i18n: true },
+                      {name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true},
+                      {name: 'heading', label: 'Heading', widget: 'string', i18n: true},
+                      {name: 'italic', label: 'Italic', widget: 'string', i18n: true},
+                      {name: 'body', label: 'Body', widget: 'text', i18n: true},
+                      {name: 'cta', label: 'Button', widget: 'string', i18n: true},
                       {
                         name: 'cards',
                         label: 'Cards',
@@ -162,12 +262,32 @@ collections:
                         i18n: true,
                         fields:
                           [
-                            { name: 'title', label: 'Title', widget: 'string', i18n: true },
-                            { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
-                            { name: 'body', label: 'Body', widget: 'text', i18n: true },
-                            { name: 'actionLabel', label: 'Button', widget: 'string', i18n: true },
-                            { name: 'actionHref', label: 'Button link', widget: 'string', i18n: true },
-                            { name: 'imageAlt', label: 'Image description', widget: 'string', i18n: true },
+                            {name: 'title', label: 'Title', widget: 'string', i18n: true},
+                            {
+                              name: 'italic',
+                              label: 'Italic',
+                              widget: 'string',
+                              i18n: true,
+                            },
+                            {name: 'body', label: 'Body', widget: 'text', i18n: true},
+                            {
+                              name: 'actionLabel',
+                              label: 'Button',
+                              widget: 'string',
+                              i18n: true,
+                            },
+                            {
+                              name: 'actionHref',
+                              label: 'Button link',
+                              widget: 'string',
+                              i18n: true,
+                            },
+                            {
+                              name: 'imageAlt',
+                              label: 'Image description',
+                              widget: 'string',
+                              i18n: true,
+                            },
                           ],
                       },
                     ],
@@ -180,12 +300,17 @@ collections:
                   required: false,
                   fields:
                     [
-                      { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
-                      { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
-                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
-                      { name: 'body', label: 'Body', widget: 'text', i18n: true },
-                      { name: 'cta', label: 'Button', widget: 'string', i18n: true },
-                      { name: 'imageAlt', label: 'Image description', widget: 'string', i18n: true },
+                      {name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true},
+                      {name: 'heading', label: 'Heading', widget: 'string', i18n: true},
+                      {name: 'italic', label: 'Italic', widget: 'string', i18n: true},
+                      {name: 'body', label: 'Body', widget: 'text', i18n: true},
+                      {name: 'cta', label: 'Button', widget: 'string', i18n: true},
+                      {
+                        name: 'imageAlt',
+                        label: 'Image description',
+                        widget: 'string',
+                        i18n: true,
+                      },
                     ],
                 },
               ],
@@ -197,7 +322,7 @@ collections:
             i18n: true,
             fields:
               [
-                { name: 'title', label: 'Title', widget: 'string', i18n: true },
+                {name: 'title', label: 'Title', widget: 'string', i18n: true},
                 {
                   name: 'story',
                   label: 'Our story',
@@ -205,12 +330,24 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
-                      { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
-                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
-                      { name: 'left', label: 'Left column', hint: 'Separate paragraphs with a blank line', widget: 'text', i18n: true },
-                      { name: 'right', label: 'Right column', hint: 'Separate paragraphs with a blank line', widget: 'text', i18n: true },
-                      { name: 'highlight', label: 'Highlight', widget: 'text', i18n: true },
+                      {name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true},
+                      {name: 'heading', label: 'Heading', widget: 'string', i18n: true},
+                      {name: 'italic', label: 'Italic', widget: 'string', i18n: true},
+                      {
+                        name: 'left',
+                        label: 'Left column',
+                        hint: 'Separate paragraphs with a blank line',
+                        widget: 'text',
+                        i18n: true,
+                      },
+                      {
+                        name: 'right',
+                        label: 'Right column',
+                        hint: 'Separate paragraphs with a blank line',
+                        widget: 'text',
+                        i18n: true,
+                      },
+                      {name: 'highlight', label: 'Highlight', widget: 'text', i18n: true},
                     ],
                 },
                 {
@@ -220,13 +357,18 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
-                      { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
-                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
-                      { name: 'body', label: 'Body', widget: 'text', i18n: true },
+                      {name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true},
+                      {name: 'heading', label: 'Heading', widget: 'string', i18n: true},
+                      {name: 'italic', label: 'Italic', widget: 'string', i18n: true},
+                      {name: 'body', label: 'Body', widget: 'text', i18n: true},
                     ],
                 },
-                { name: 'photoAlt', label: 'Photo description', widget: 'string', i18n: true },
+                {
+                  name: 'photoAlt',
+                  label: 'Photo description',
+                  widget: 'string',
+                  i18n: true,
+                },
                 {
                   name: 'connection',
                   label: 'Our connection with Alpha',
@@ -234,11 +376,17 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
-                      { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
-                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
-                      { name: 'headingEnd', label: 'Heading, second line', widget: 'string', required: false, i18n: true },
-                      { name: 'body', label: 'Body', widget: 'text', i18n: true },
+                      {name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true},
+                      {name: 'heading', label: 'Heading', widget: 'string', i18n: true},
+                      {name: 'italic', label: 'Italic', widget: 'string', i18n: true},
+                      {
+                        name: 'headingEnd',
+                        label: 'Heading, second line',
+                        widget: 'string',
+                        required: false,
+                        i18n: true,
+                      },
+                      {name: 'body', label: 'Body', widget: 'text', i18n: true},
                     ],
                 },
                 {
@@ -248,11 +396,17 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
-                      { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
-                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
-                      { name: 'headingEnd', label: 'Heading, second line', widget: 'string', required: false, i18n: true },
-                      { name: 'body', label: 'Body', widget: 'text', i18n: true },
+                      {name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true},
+                      {name: 'heading', label: 'Heading', widget: 'string', i18n: true},
+                      {name: 'italic', label: 'Italic', widget: 'string', i18n: true},
+                      {
+                        name: 'headingEnd',
+                        label: 'Heading, second line',
+                        widget: 'string',
+                        required: false,
+                        i18n: true,
+                      },
+                      {name: 'body', label: 'Body', widget: 'text', i18n: true},
                     ],
                 },
                 {
@@ -262,9 +416,25 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { name: 'text', label: 'Quote', hint: 'Wrap italic words in *asterisks*', widget: 'text', i18n: true },
-                      { name: 'attribution', label: 'Attribution', widget: 'string', i18n: true },
-                      { name: 'imageAlt', label: 'Image description', widget: 'string', i18n: true },
+                      {
+                        name: 'text',
+                        label: 'Quote',
+                        hint: 'Wrap italic words in *asterisks*',
+                        widget: 'text',
+                        i18n: true,
+                      },
+                      {
+                        name: 'attribution',
+                        label: 'Attribution',
+                        widget: 'string',
+                        i18n: true,
+                      },
+                      {
+                        name: 'imageAlt',
+                        label: 'Image description',
+                        widget: 'string',
+                        i18n: true,
+                      },
                     ],
                 },
               ],
@@ -276,7 +446,7 @@ collections:
             i18n: true,
             fields:
               [
-                { name: 'title', label: 'Title', widget: 'string', i18n: true },
+                {name: 'title', label: 'Title', widget: 'string', i18n: true},
                 {
                   name: 'intro',
                   label: 'Introduction',
@@ -284,9 +454,9 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
-                      { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
-                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
+                      {name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true},
+                      {name: 'heading', label: 'Heading', widget: 'string', i18n: true},
+                      {name: 'italic', label: 'Italic', widget: 'string', i18n: true},
                     ],
                 },
                 {
@@ -296,11 +466,31 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { name: 'download', label: 'Download now', widget: 'string', i18n: true },
-                      { name: 'readNow', label: 'Read now', widget: 'string', i18n: true },
-                      { name: 'readOnline', label: 'Read online', widget: 'string', i18n: true },
-                      { name: 'buyBook', label: 'Buy as a book', widget: 'string', i18n: true },
-                      { name: 'youVersion', label: 'Read on YouVersion', widget: 'string', i18n: true },
+                      {
+                        name: 'download',
+                        label: 'Download now',
+                        widget: 'string',
+                        i18n: true,
+                      },
+                      {name: 'readNow', label: 'Read now', widget: 'string', i18n: true},
+                      {
+                        name: 'readOnline',
+                        label: 'Read online',
+                        widget: 'string',
+                        i18n: true,
+                      },
+                      {
+                        name: 'buyBook',
+                        label: 'Buy as a book',
+                        widget: 'string',
+                        i18n: true,
+                      },
+                      {
+                        name: 'youVersion',
+                        label: 'Read on YouVersion',
+                        widget: 'string',
+                        i18n: true,
+                      },
                     ],
                 },
                 {
@@ -310,14 +500,40 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
-                      { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
-                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
-                      { name: 'points', label: 'Points', widget: 'list', field: { name: 'point', label: 'Point', widget: 'string' }, i18n: true },
-                      { name: 'readHref', label: 'Read now link', widget: 'string', i18n: true },
-                      { name: 'bookHref', label: 'Buy as a book link', widget: 'string', i18n: true },
-                      { name: 'youVersionHref', label: 'YouVersion link', widget: 'string', i18n: true },
-                      { name: 'imageAlt', label: 'Image description', widget: 'string', i18n: true },
+                      {name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true},
+                      {name: 'heading', label: 'Heading', widget: 'string', i18n: true},
+                      {name: 'italic', label: 'Italic', widget: 'string', i18n: true},
+                      {
+                        name: 'points',
+                        label: 'Points',
+                        widget: 'list',
+                        field: {name: 'point', label: 'Point', widget: 'string'},
+                        i18n: true,
+                      },
+                      {
+                        name: 'readHref',
+                        label: 'Read now link',
+                        widget: 'string',
+                        i18n: true,
+                      },
+                      {
+                        name: 'bookHref',
+                        label: 'Buy as a book link',
+                        widget: 'string',
+                        i18n: true,
+                      },
+                      {
+                        name: 'youVersionHref',
+                        label: 'YouVersion link',
+                        widget: 'string',
+                        i18n: true,
+                      },
+                      {
+                        name: 'imageAlt',
+                        label: 'Image description',
+                        widget: 'string',
+                        i18n: true,
+                      },
                     ],
                 },
                 {
@@ -327,13 +543,34 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
-                      { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
-                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
-                      { name: 'points', label: 'Points', widget: 'list', field: { name: 'point', label: 'Point', widget: 'string' }, i18n: true },
-                      { name: 'readHref', label: 'Read online link', widget: 'string', i18n: true },
-                      { name: 'youVersionHref', label: 'YouVersion link', widget: 'string', i18n: true },
-                      { name: 'imageAlt', label: 'Image description', widget: 'string', i18n: true },
+                      {name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true},
+                      {name: 'heading', label: 'Heading', widget: 'string', i18n: true},
+                      {name: 'italic', label: 'Italic', widget: 'string', i18n: true},
+                      {
+                        name: 'points',
+                        label: 'Points',
+                        widget: 'list',
+                        field: {name: 'point', label: 'Point', widget: 'string'},
+                        i18n: true,
+                      },
+                      {
+                        name: 'readHref',
+                        label: 'Read online link',
+                        widget: 'string',
+                        i18n: true,
+                      },
+                      {
+                        name: 'youVersionHref',
+                        label: 'YouVersion link',
+                        widget: 'string',
+                        i18n: true,
+                      },
+                      {
+                        name: 'imageAlt',
+                        label: 'Image description',
+                        widget: 'string',
+                        i18n: true,
+                      },
                     ],
                 },
                 {
@@ -343,10 +580,16 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
-                      { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
-                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
-                      { name: 'points', label: 'Points', widget: 'list', field: { name: 'point', label: 'Point', widget: 'string' }, i18n: true },
+                      {name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true},
+                      {name: 'heading', label: 'Heading', widget: 'string', i18n: true},
+                      {name: 'italic', label: 'Italic', widget: 'string', i18n: true},
+                      {
+                        name: 'points',
+                        label: 'Points',
+                        widget: 'list',
+                        field: {name: 'point', label: 'Point', widget: 'string'},
+                        i18n: true,
+                      },
                       {
                         name: 'editions',
                         label: 'Editions',
@@ -361,10 +604,30 @@ collections:
                               i18n: true,
                               fields:
                                 [
-                                  { name: 'title', label: 'Title', widget: 'string', i18n: true },
-                                  { name: 'summary', label: 'Summary', widget: 'string', i18n: true },
-                                  { name: 'duration', label: 'Time per day', widget: 'string', i18n: true },
-                                  { name: 'imageAlt', label: 'Image description', widget: 'string', i18n: true },
+                                  {
+                                    name: 'title',
+                                    label: 'Title',
+                                    widget: 'string',
+                                    i18n: true,
+                                  },
+                                  {
+                                    name: 'summary',
+                                    label: 'Summary',
+                                    widget: 'string',
+                                    i18n: true,
+                                  },
+                                  {
+                                    name: 'duration',
+                                    label: 'Time per day',
+                                    widget: 'string',
+                                    i18n: true,
+                                  },
+                                  {
+                                    name: 'imageAlt',
+                                    label: 'Image description',
+                                    widget: 'string',
+                                    i18n: true,
+                                  },
                                 ],
                             },
                             {
@@ -374,10 +637,30 @@ collections:
                               i18n: true,
                               fields:
                                 [
-                                  { name: 'title', label: 'Title', widget: 'string', i18n: true },
-                                  { name: 'summary', label: 'Summary', widget: 'string', i18n: true },
-                                  { name: 'duration', label: 'Time per day', widget: 'string', i18n: true },
-                                  { name: 'imageAlt', label: 'Image description', widget: 'string', i18n: true },
+                                  {
+                                    name: 'title',
+                                    label: 'Title',
+                                    widget: 'string',
+                                    i18n: true,
+                                  },
+                                  {
+                                    name: 'summary',
+                                    label: 'Summary',
+                                    widget: 'string',
+                                    i18n: true,
+                                  },
+                                  {
+                                    name: 'duration',
+                                    label: 'Time per day',
+                                    widget: 'string',
+                                    i18n: true,
+                                  },
+                                  {
+                                    name: 'imageAlt',
+                                    label: 'Image description',
+                                    widget: 'string',
+                                    i18n: true,
+                                  },
                                 ],
                             },
                             {
@@ -387,10 +670,30 @@ collections:
                               i18n: true,
                               fields:
                                 [
-                                  { name: 'title', label: 'Title', widget: 'string', i18n: true },
-                                  { name: 'summary', label: 'Summary', widget: 'string', i18n: true },
-                                  { name: 'duration', label: 'Time per day', widget: 'string', i18n: true },
-                                  { name: 'imageAlt', label: 'Image description', widget: 'string', i18n: true },
+                                  {
+                                    name: 'title',
+                                    label: 'Title',
+                                    widget: 'string',
+                                    i18n: true,
+                                  },
+                                  {
+                                    name: 'summary',
+                                    label: 'Summary',
+                                    widget: 'string',
+                                    i18n: true,
+                                  },
+                                  {
+                                    name: 'duration',
+                                    label: 'Time per day',
+                                    widget: 'string',
+                                    i18n: true,
+                                  },
+                                  {
+                                    name: 'imageAlt',
+                                    label: 'Image description',
+                                    widget: 'string',
+                                    i18n: true,
+                                  },
                                 ],
                             },
                           ],
@@ -404,11 +707,11 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { name: 'title', label: 'Title', widget: 'string', i18n: true },
-                      { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
-                      { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
-                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
-                      { name: 'readNow', label: 'Read now', widget: 'string', i18n: true },
+                      {name: 'title', label: 'Title', widget: 'string', i18n: true},
+                      {name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true},
+                      {name: 'heading', label: 'Heading', widget: 'string', i18n: true},
+                      {name: 'italic', label: 'Italic', widget: 'string', i18n: true},
+                      {name: 'readNow', label: 'Read now', widget: 'string', i18n: true},
                     ],
                 },
               ],
@@ -420,11 +723,17 @@ collections:
             i18n: true,
             fields:
               [
-                { name: 'title', label: 'title', widget: 'string', i18n: true },
-                { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
-                { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
-                { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
-                { name: 'intro', label: 'Introduction', hint: 'Separate paragraphs with a blank line', widget: 'text', i18n: true },
+                {name: 'title', label: 'title', widget: 'string', i18n: true},
+                {name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true},
+                {name: 'heading', label: 'Heading', widget: 'string', i18n: true},
+                {name: 'italic', label: 'Italic', widget: 'string', i18n: true},
+                {
+                  name: 'intro',
+                  label: 'Introduction',
+                  hint: 'Separate paragraphs with a blank line',
+                  widget: 'text',
+                  i18n: true,
+                },
                 {
                   name: 'blackbaud_id',
                   label: 'Blackbaud ID',
@@ -442,10 +751,10 @@ collections:
             i18n: true,
             fields:
               [
-                { name: 'title', label: 'Title', widget: 'string', i18n: true },
-                { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
-                { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
-                { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
+                {name: 'title', label: 'Title', widget: 'string', i18n: true},
+                {name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true},
+                {name: 'heading', label: 'Heading', widget: 'string', i18n: true},
+                {name: 'italic', label: 'Italic', widget: 'string', i18n: true},
                 {
                   name: 'intro',
                   label: 'Introduction',
@@ -461,14 +770,14 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { name: 'label', label: 'Label', widget: 'string', i18n: true },
-                      { name: 'question', label: 'Question', widget: 'string', i18n: true },
-                      { name: 'body', label: 'Body', widget: 'text', i18n: true },
-                      { name: 'email', label: 'Email', widget: 'string', i18n: true },
+                      {name: 'label', label: 'Label', widget: 'string', i18n: true},
+                      {name: 'question', label: 'Question', widget: 'string', i18n: true},
+                      {name: 'body', label: 'Body', widget: 'text', i18n: true},
+                      {name: 'email', label: 'Email', widget: 'string', i18n: true},
                     ],
                 },
-                { name: 'filter', label: 'Filter label', widget: 'string', i18n: true },
-                { name: 'seeMore', label: 'See More', widget: 'string', i18n: true },
+                {name: 'filter', label: 'Filter label', widget: 'string', i18n: true},
+                {name: 'seeMore', label: 'See More', widget: 'string', i18n: true},
                 {
                   name: 'backButton',
                   label: 'Back to all Frequently Asked Questions (FAQs)',
@@ -487,12 +796,7 @@ collections:
                   widget: 'string',
                   i18n: true,
                 },
-                {
-                  name: 'filterHint',
-                  label: 'Filter hint',
-                  widget: 'string',
-                  i18n: true,
-                },
+                {name: 'filterHint', label: 'Filter hint', widget: 'string', i18n: true},
                 {
                   name: 'categories',
                   label: 'Categories',
@@ -501,9 +805,9 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { name: 'Audio', label: 'Audio', widget: 'string', i18n: true },
-                      { name: 'Content', label: 'Content', widget: 'string', i18n: true },
-                      { name: 'App', label: 'App', widget: 'string', i18n: true },
+                      {name: 'Audio', label: 'Audio', widget: 'string', i18n: true},
+                      {name: 'Content', label: 'Content', widget: 'string', i18n: true},
+                      {name: 'App', label: 'App', widget: 'string', i18n: true},
                     ],
                 },
 
@@ -566,7 +870,7 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { label: 'Title', name: 'title', widget: 'string', i18n: true },
+                      {label: 'Title', name: 'title', widget: 'string', i18n: true},
                       {
                         label: 'Sub Title',
                         name: 'subTitle',
@@ -581,12 +885,7 @@ collections:
                         i18n: true,
                         fields:
                           [
-                            {
-                              label: 'Image',
-                              name: 'image',
-                              widget: 'image',
-                              i18n: true,
-                            },
+                            {label: 'Image', name: 'image', widget: 'image', i18n: true},
                             {
                               label: 'Caption',
                               name: 'caption',
@@ -595,13 +894,8 @@ collections:
                             },
                           ],
                       },
-                      {
-                        label: 'CTA Text',
-                        name: 'ctaText',
-                        widget: 'string',
-                        i18n: true,
-                      },
-                      { label: 'Image', name: 'image', widget: 'image', i18n: true },
+                      {label: 'CTA Text', name: 'ctaText', widget: 'string', i18n: true},
+                      {label: 'Image', name: 'image', widget: 'image', i18n: true},
                       {
                         label: 'How To Share',
                         name: 'howToShare',
@@ -617,16 +911,16 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { label: 'Title', name: 'title', widget: 'string', i18n: true },
-                      { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
-                      { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
-                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
+                      {label: 'Title', name: 'title', widget: 'string', i18n: true},
+                      {name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true},
+                      {name: 'heading', label: 'Heading', widget: 'string', i18n: true},
+                      {name: 'italic', label: 'Italic', widget: 'string', i18n: true},
                       {
                         label: 'Image descriptions',
                         name: 'imageAlts',
                         hint: 'One per gallery photo, in order',
                         widget: 'list',
-                        field: { label: 'Description', name: 'alt', widget: 'string' },
+                        field: {label: 'Description', name: 'alt', widget: 'string'},
                         i18n: true,
                       },
                       {
@@ -643,8 +937,8 @@ collections:
                         summary: '{{fields.text}}',
                         fields:
                           [
-                            { label: 'Text', name: 'text', widget: 'string', i18n: true },
-                            { label: 'Link', name: 'link', widget: 'string', i18n: true },
+                            {label: 'Text', name: 'text', widget: 'string', i18n: true},
+                            {label: 'Link', name: 'link', widget: 'string', i18n: true},
                           ],
                       },
                       {
@@ -653,14 +947,7 @@ collections:
                         widget: 'list',
                         i18n: true,
                         fields:
-                          [
-                            {
-                              label: 'Image',
-                              name: 'image',
-                              widget: 'image',
-                              i18n: true,
-                            },
-                          ],
+                          [{label: 'Image', name: 'image', widget: 'image', i18n: true}],
                       },
                     ],
                 },
@@ -672,13 +959,13 @@ collections:
       label: 'Edition Pages',
       name: 'editions',
       folder: 'src/content/editions',
-      i18n: { structure: 'single_file' },
-      identifier_field: "title",
-      format: "json",
+      i18n: {structure: 'single_file'},
+      identifier_field: 'title',
+      format: 'json',
       create: false,
       fields:
         [
-          { label: 'Edition Title', name: 'title', widget: 'string', i18n: true },
+          {label: 'Edition Title', name: 'title', widget: 'string', i18n: true},
           {
             name: 'header',
             label: 'Page Header',
@@ -687,9 +974,9 @@ collections:
             i18n: true,
             fields:
               [
-                { name: 'title', label: 'Title', widget: 'string', i18n: true },
-                { name: 'strapline', label: 'Strapline', widget: 'string', i18n: true },
-                { name: 'cta', label: 'Call to Action', widget: 'string', i18n: true },
+                {name: 'title', label: 'Title', widget: 'string', i18n: true},
+                {name: 'strapline', label: 'Strapline', widget: 'string', i18n: true},
+                {name: 'cta', label: 'Call to Action', widget: 'string', i18n: true},
                 {
                   name: 'img',
                   label: 'Lead Image',
@@ -699,15 +986,15 @@ collections:
                     [
                       {
                         name: 'src',
-                        label: "Image",
-                        widget: "image",
+                        label: 'Image',
+                        widget: 'image',
                         i18n: true,
                         required: true,
                       },
                       {
                         name: 'desc',
-                        label: "Description",
-                        widget: "string",
+                        label: 'Description',
+                        widget: 'string',
                         i18n: true,
                         required: true,
                       },
@@ -729,17 +1016,17 @@ collections:
       label: 'Minor Pages',
       name: 'pages',
       folder: 'src/content/legal',
-      i18n: { structure: 'multiple_folders' },
+      i18n: {structure: 'multiple_folders'},
       format: 'frontmatter',
       extension: 'md',
       identifier_field: 'title',
       create: true,
-      editor: { 'preview': false },
+      editor: {'preview': false},
       fields:
         [
-          { label: 'Page Title', name: 'title', widget: 'string', i18n: true },
-          { label: 'Locale', name: 'locale', widget: 'string', i18n: true },
-          { label: 'Page Body', name: 'body', widget: 'markdown', i18n: true },
+          {label: 'Page Title', name: 'title', widget: 'string', i18n: true},
+          {label: 'Locale', name: 'locale', widget: 'string', i18n: true},
+          {label: 'Page Body', name: 'body', widget: 'markdown', i18n: true},
         ],
     },
     {
@@ -764,13 +1051,8 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { name: 'channel', label: 'Channel', widget: 'string', i18n: true },
-                      {
-                        name: 'icon',
-                        label: 'Icon',
-                        widget: 'string',
-                        i18n: 'duplicate',
-                      },
+                      {name: 'channel', label: 'Channel', widget: 'string', i18n: true},
+                      {name: 'icon', label: 'Icon', widget: 'string', i18n: 'duplicate'},
                       {
                         name: 'description',
                         label: 'Description',
@@ -784,7 +1066,7 @@ collections:
                         required: false,
                         i18n: true,
                       },
-                      { label: 'Image', name: 'image', widget: 'image' },
+                      {label: 'Image', name: 'image', widget: 'image'},
                     ],
                 },
               ],
@@ -796,10 +1078,10 @@ collections:
             i18n: true,
             fields:
               [
-                { name: 'intro', label: 'Introduction', widget: 'string', i18n: true },
-                { name: 'classic', label: 'Classic', widget: 'string', i18n: true },
-                { name: 'youth', label: 'Youth', widget: 'string', i18n: true },
-                { name: 'express', label: 'Express', widget: 'string', i18n: true },
+                {name: 'intro', label: 'Introduction', widget: 'string', i18n: true},
+                {name: 'classic', label: 'Classic', widget: 'string', i18n: true},
+                {name: 'youth', label: 'Youth', widget: 'string', i18n: true},
+                {name: 'express', label: 'Express', widget: 'string', i18n: true},
               ],
           },
           {
@@ -809,15 +1091,15 @@ collections:
             i18n: true,
             fields:
               [
-                { name: 'header', label: 'Header', widget: 'string', i18n: true },
-                { name: 'intro', label: 'Introduction', widget: 'text', i18n: true },
-                { name: 'quote', label: 'Quote', widget: 'text', i18n: true },
-                { name: 'outro', label: 'Outro', widget: 'text', i18n: true },
+                {name: 'header', label: 'Header', widget: 'string', i18n: true},
+                {name: 'intro', label: 'Introduction', widget: 'text', i18n: true},
+                {name: 'quote', label: 'Quote', widget: 'text', i18n: true},
+                {name: 'outro', label: 'Outro', widget: 'text', i18n: true},
                 {
                   name: 'img',
-                  label: "Image",
-                  widget: "image",
-                  i18n: "duplicate",
+                  label: 'Image',
+                  widget: 'image',
+                  i18n: 'duplicate',
                   required: true,
                 },
                 {
@@ -827,8 +1109,8 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { name: 'label', label: 'Label', widget: 'string', i18n: true },
-                      { name: 'url', label: 'Link', widget: 'string', i18n: true },
+                      {name: 'label', label: 'Label', widget: 'string', i18n: true},
+                      {name: 'url', label: 'Link', widget: 'string', i18n: true},
                     ],
                 },
               ],
@@ -884,17 +1166,12 @@ collections:
             i18n: true,
             fields:
               [
-                { label: "Image", name: "image", widget: "image", i18n: "duplicate" },
-                { label: 'Title', name: 'title', widget: 'string', i18n: true },
-                { label: 'Today', name: 'today', widget: 'string', i18n: true },
-                { label: 'Day', name: 'day', widget: 'string', i18n: true },
-                {
-                  label: 'App teaster',
-                  name: 'cta_teaser',
-                  widget: 'string',
-                  i18n: true,
-                },
-                { label: 'Button text', name: 'cta', widget: 'string', i18n: true },
+                {label: 'Image', name: 'image', widget: 'image', i18n: 'duplicate'},
+                {label: 'Title', name: 'title', widget: 'string', i18n: true},
+                {label: 'Today', name: 'today', widget: 'string', i18n: true},
+                {label: 'Day', name: 'day', widget: 'string', i18n: true},
+                {label: 'App teaster', name: 'cta_teaser', widget: 'string', i18n: true},
+                {label: 'Button text', name: 'cta', widget: 'string', i18n: true},
               ],
           },
           {
@@ -936,52 +1213,52 @@ collections:
             i18n: true,
             fields:
               [
-                { name: "headline", label: "Headline", widget: "string", i18n: true },
-                { name: "cta", label: "Call to Action", widget: "string", i18n: true },
+                {name: 'headline', label: 'Headline', widget: 'string', i18n: true},
+                {name: 'cta', label: 'Call to Action', widget: 'string', i18n: true},
                 {
-                  name: "social",
+                  name: 'social',
                   label: 'Social Media',
-                  widget: "object",
+                  widget: 'object',
                   i18n: true,
                   collapsed: true,
                   fields:
                     [
                       {
-                        name: "facebook",
-                        label: "Facebook",
-                        widget: "string",
+                        name: 'facebook',
+                        label: 'Facebook',
+                        widget: 'string',
                         i18n: true,
                         required: false,
                         hint: 'URL part after facebook.com',
                       },
                       {
-                        name: "twitter",
-                        label: "Twitter",
-                        widget: "string",
+                        name: 'twitter',
+                        label: 'Twitter',
+                        widget: 'string',
                         i18n: true,
                         required: false,
                         hint: "URL part after twitter.com. No '@'",
                       },
                       {
-                        name: "instagram",
-                        label: "Instagram",
-                        widget: "string",
+                        name: 'instagram',
+                        label: 'Instagram',
+                        widget: 'string',
                         i18n: true,
                         required: false,
                         hint: 'URL part after instagram.com',
                       },
                       {
-                        name: "youtube",
-                        label: "YouTube",
-                        widget: "string",
+                        name: 'youtube',
+                        label: 'YouTube',
+                        widget: 'string',
                         i18n: true,
                         required: false,
                         hint: 'URL part after youtube.com',
                       },
                       {
-                        name: "contact",
-                        label: "Contact",
-                        widget: "string",
+                        name: 'contact',
+                        label: 'Contact',
+                        widget: 'string',
                         i18n: true,
                         required: false,
                         hint: 'URL withot domain (/en/faqs/ticket)',
@@ -989,48 +1266,48 @@ collections:
                     ],
                 },
                 {
-                  name: "nav",
+                  name: 'nav',
                   label: 'Navigation',
-                  widget: "list",
+                  widget: 'list',
                   i18n: true,
                   fields:
                     [
-                      { name: "label", label: "Label", widget: "string", i18n: true },
+                      {name: 'label', label: 'Label', widget: 'string', i18n: true},
                       {
-                        name: "external",
-                        label: "External Link?",
-                        widget: "boolean",
+                        name: 'external',
+                        label: 'External Link?',
+                        widget: 'boolean',
                         i18n: true,
                         required: false,
                       },
                       {
-                        name: "href",
-                        label: "Link",
-                        widget: "string",
+                        name: 'href',
+                        label: 'Link',
+                        widget: 'string',
                         i18n: true,
                         hint: "If an external site, remember to include 'https://…",
                       },
                     ],
                 },
                 {
-                  name: "copyright",
+                  name: 'copyright',
                   label: 'Copyright',
-                  widget: "object",
+                  widget: 'object',
                   i18n: true,
                   collapsed: false,
                   fields:
                     [
                       {
-                        name: "description",
-                        label: "Description",
-                        widget: "text",
+                        name: 'description',
+                        label: 'Description',
+                        widget: 'text',
                         i18n: true,
                         required: true,
                       },
                       {
-                        name: "title",
-                        label: "Title",
-                        widget: "string",
+                        name: 'title',
+                        label: 'Title',
+                        widget: 'string',
                         i18n: true,
                         required: true,
                       },
@@ -1045,20 +1322,50 @@ collections:
             i18n: true,
             fields:
               [
-                { name: "home", label: "Home", widget: "string", i18n: true },
-                { name: "reading", label: "Today’s reading", widget: "string", i18n: true },
-                { name: "plans", label: "Reading Plans", widget: "string", i18n: true },
-                { name: "about", label: "About", widget: "string", i18n: true },
-                { name: "support", label: "Support", widget: "string", i18n: true },
-                { name: "share", label: "Share", widget: "string", i18n: true },
-                { name: "donate", label: "Donate", widget: "string", i18n: true },
-                { name: "downloadApp", label: "Download the app (button)", widget: "string", i18n: true },
-                { name: "downloadNow", label: "Download now (mobile button)", widget: "string", i18n: true },
-                { name: "download", label: "Download (smallest phones)", widget: "string", i18n: true },
-                { name: "menu", label: "Menu (screen readers)", widget: "string", i18n: true },
-                { name: "close", label: "Close (menu button)", widget: "string", i18n: true },
-                { name: "privacy", label: "Privacy Policy", widget: "string", i18n: true },
-                { name: "terms", label: "Terms and Conditions", widget: "string", i18n: true },
+                {name: 'home', label: 'Home', widget: 'string', i18n: true},
+                {name: 'reading', label: 'Today’s reading', widget: 'string', i18n: true},
+                {name: 'plans', label: 'Reading Plans', widget: 'string', i18n: true},
+                {name: 'about', label: 'About', widget: 'string', i18n: true},
+                {name: 'support', label: 'Support', widget: 'string', i18n: true},
+                {name: 'share', label: 'Share', widget: 'string', i18n: true},
+                {name: 'donate', label: 'Donate', widget: 'string', i18n: true},
+                {
+                  name: 'downloadApp',
+                  label: 'Download the app (button)',
+                  widget: 'string',
+                  i18n: true,
+                },
+                {
+                  name: 'downloadNow',
+                  label: 'Download now (mobile button)',
+                  widget: 'string',
+                  i18n: true,
+                },
+                {
+                  name: 'download',
+                  label: 'Download (smallest phones)',
+                  widget: 'string',
+                  i18n: true,
+                },
+                {
+                  name: 'menu',
+                  label: 'Menu (screen readers)',
+                  widget: 'string',
+                  i18n: true,
+                },
+                {
+                  name: 'close',
+                  label: 'Close (menu button)',
+                  widget: 'string',
+                  i18n: true,
+                },
+                {name: 'privacy', label: 'Privacy Policy', widget: 'string', i18n: true},
+                {
+                  name: 'terms',
+                  label: 'Terms and Conditions',
+                  widget: 'string',
+                  i18n: true,
+                },
               ],
           },
           {
@@ -1106,7 +1413,7 @@ collections:
                               widget: 'string',
                               i18n: 'duplicate',
                             },
-                            { name: 'url', label: 'URL', widget: 'string' },
+                            {name: 'url', label: 'URL', widget: 'string'},
                           ],
                       },
                     ],
@@ -1143,13 +1450,8 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { label: 'Title', name: 'title', widget: 'string', i18n: true },
-                      {
-                        label: 'Sub Title',
-                        name: 'subTitle',
-                        widget: 'text',
-                        i18n: true,
-                      },
+                      {label: 'Title', name: 'title', widget: 'string', i18n: true},
+                      {label: 'Sub Title', name: 'subTitle', widget: 'text', i18n: true},
                     ],
                 },
 
@@ -1184,7 +1486,7 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { label: 'Text', name: 'text', widget: 'text', i18n: true },
+                      {label: 'Text', name: 'text', widget: 'text', i18n: true},
                       {
                         label: 'CTA',
                         name: 'cta',
@@ -1216,7 +1518,13 @@ collections:
                         required: false,
                         i18n: 'duplicate',
                       },
-                      { label: 'Label', name: 'label', widget: 'string', hint: 'Welcome', i18n: true },
+                      {
+                        label: 'Label',
+                        name: 'label',
+                        widget: 'string',
+                        hint: 'Welcome',
+                        i18n: true,
+                      },
                       {
                         label: 'Heading',
                         name: 'heading',
@@ -1231,7 +1539,7 @@ collections:
                         hint: 'place',
                         i18n: true,
                       },
-                      { label: 'Text', name: 'body', widget: 'text', i18n: true },
+                      {label: 'Text', name: 'body', widget: 'text', i18n: true},
                       {
                         label: 'Text (bold end)',
                         name: 'emphasis',
@@ -1255,8 +1563,8 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { label: 'Title', name: 'title', widget: 'string', i18n: true },
-                      { label: 'Description', name: 'text', widget: 'text', i18n: true },
+                      {label: 'Title', name: 'title', widget: 'string', i18n: true},
+                      {label: 'Description', name: 'text', widget: 'text', i18n: true},
                       {
                         label: 'Promo ID',
                         name: 'promoID',
@@ -1299,8 +1607,8 @@ collections:
                       },
                       {
                         name: 'img',
-                        label: "Image",
-                        widget: "image",
+                        label: 'Image',
+                        widget: 'image',
                         i18n: true,
                         required: false,
                       },
@@ -1340,8 +1648,8 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { label: 'Title', name: 'title', widget: 'string', i18n: true },
-                      { label: 'Form', name: 'form', widget: 'code', i18n: true },
+                      {label: 'Title', name: 'title', widget: 'string', i18n: true},
+                      {label: 'Form', name: 'form', widget: 'code', i18n: true},
                     ],
                 },
                 {
@@ -1351,7 +1659,7 @@ collections:
                   i18n: true,
                   fields:
                     [
-                      { label: 'Title', name: 'title', widget: 'string', i18n: true },
+                      {label: 'Title', name: 'title', widget: 'string', i18n: true},
                       {
                         label: 'Help Text',
                         name: 'helpText',

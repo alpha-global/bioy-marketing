@@ -1,10 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
 
-/**
- * Browser tests against the built site (`npm run build` first), served from dist/.
- * Visual checks are tagged @visual. Their screenshots depend on the operating system's
- * fonts, so they run in Playwright's Linux image: `npm run test:visual` (needs Docker).
- */
 const port = 4322;
 
 export default defineConfig({
@@ -26,7 +21,6 @@ export default defineConfig({
 		{ name: 'mobile', use: { ...devices['Pixel 7'] } },
 	],
 	webServer: {
-		// Like the storage bucket the site is served from (and runs in the Linux image too).
 		command: `node tests/serve.mjs dist ${port}`,
 		url: `http://localhost:${port}/en/`,
 		reuseExistingServer: !process.env.CI,

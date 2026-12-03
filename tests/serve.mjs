@@ -1,6 +1,3 @@
-// Serves dist/ the way the storage bucket does: /path/ → path/index.html, unknown paths →
-// 404.html with status 404, and text files gzipped (as `gsutil cp -z` uploads them).
-// No dependencies, so it also runs in Playwright's Linux image.
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { createServer } from 'node:http';

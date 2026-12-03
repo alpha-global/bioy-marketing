@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { apiDays, buildDayRange, calendarDay, dayOfYear, daysInYear, isLeapYear } from '../../src/data/devotions';
 
-// Ported from bnap/marketing tests/unit (calculateDateRange.spec.ts and cms.spec.ts).
-
 describe('dayOfYear', () => {
 	it('counts 1 January as day 1', () => expect(dayOfYear(new Date(2026, 0, 1))).toBe(1));
 	it('counts 31 December as 365, or 366 in a leap year', () => {
@@ -72,7 +70,6 @@ describe('leap years', () => {
 	});
 
 	it('moves every day from 1 March one later', () => {
-		// 1 March is calendar day 61 and the API's day 60.
 		expect(calendarDay(60, true)).toBe(61);
 		expect(calendarDay(365, true)).toBe(366);
 		expect(apiDays(61, 61, true)).toEqual({ range: { from: 60, to: 60 }, leapDay: false });

@@ -10,11 +10,9 @@ interface Props {
 
 const { images, imageAlts, class: className } = Astro.props;
 
-// Each photo grows in place to its spec size (Figma frame sizes) on hover or when pressed.
 const slots = [
 	{
 		class:
-			// Upper left grows instantly, as in the spec; the others animate.
 			'col-start-1 row-start-1 lg:h-[320px] lg:self-end lg:transition-none lg:hover:h-[342px] lg:hover:w-[314px] lg:aria-pressed:h-[342px] lg:aria-pressed:w-[314px]',
 	},
 	{

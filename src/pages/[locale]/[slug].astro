@@ -63,8 +63,6 @@ const rendered = legalEntry ? await render(legalEntry) : undefined;
 const Content = rendered?.Content;
 const title = kind === 'edition' ? edition?.title || id : legalEntry?.data.title || 'Page';
 
-// Legal pages answer at their file name and at their old title slug: the file name is the
-// canonical one. Privacy and cookies exist in every language (falling back to English).
 const legalFile = legalEntry?.id.split('/')[1];
 const canonical = legalFile ? `/${locale}/${legalFile}/` : undefined;
 const alternates = !legalFile || ['privacy', 'cookies', 'terms'].includes(legalFile) ? undefined : ([locale] as Locale[]);

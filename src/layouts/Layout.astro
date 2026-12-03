@@ -13,13 +13,9 @@ import '../styles/global.css';
 
 interface Props {
 	title?: string;
-	/** Search and share summary. Defaults to the site description in Settings. */
 	description?: string;
-	/** Share image. Defaults to the site's share photo. */
 	image?: ImageMetadata;
-	/** The page's own path when this URL is a copy of another one. Defaults to this URL. */
 	canonical?: string;
-	/** Languages this page exists in, at the same path. Defaults to all; false for none. */
 	alternates?: readonly Locale[] | false;
 	noindex?: boolean;
 	overlay?: boolean;
@@ -90,8 +86,6 @@ const share = await getImage({ src: image, width: 1200, format: 'jpg' });
 			<Footer locale={locale} />
 		</div>
 		<script is:inline define:vars={{ appStores }}>
-			// "Download the app" links go to the homepage's store badges. On a phone, send them
-			// straight to that phone's store instead, as the old Bible in One Year site did.
 			(() => {
 				const agent = navigator.userAgent;
 				const iPadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;

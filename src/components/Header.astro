@@ -149,7 +149,6 @@ const labels = await navigationLabels(locale);
 			return;
 		}
 
-		/** The menu covers the page: while it is open, keep focus and screen readers out of what is behind it. */
 		const setPageInert = (inert: boolean) => {
 			for (let node: HTMLElement = menu; node.parentElement && node !== document.body; node = node.parentElement) {
 				for (const sibling of node.parentElement.children) {

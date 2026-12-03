@@ -5,21 +5,16 @@ import purpose from '../assets/plans/purpose.jpg';
 import relationship from '../assets/plans/relationship.jpg';
 import type { Locale } from './locales';
 
-/** A themed (topical) reading plan, as the plans API will return it. */
 export interface ThemedPlan {
 	id: string;
 	slug: string;
-	/** Upright first part of the title, e.g. "Made for". */
 	title: string;
-	/** Italic second part of the title, e.g. "relationship". */
 	italic: string;
 	summary: string;
 	href: string;
 	image: {
-		/** A URL from the plans API, or a bundled photo, which the build resizes. */
 		src: string | ImageMetadata;
 		alt: string;
-		/** CSS object-position for the crop, e.g. "50% 7%". */
 		position?: string;
 	};
 	colors: {
@@ -28,8 +23,6 @@ export interface ThemedPlan {
 	};
 }
 
-// Placeholder plans until the plans API is ready. The copy and links are
-// stand-ins; the colours and photos come from the design handover.
 const placeholderPlans: ThemedPlan[] = [
 	{
 		id: 'made-for-relationship',
@@ -69,7 +62,6 @@ const placeholderPlans: ThemedPlan[] = [
 			alt: 'A woman lying in bed reading the Bible app on her phone',
 			position: '50% 7%',
 		},
-		// Darkened from #a059f6 so cream text passes WCAG AA (3.93 → 4.55).
 		colors: { background: '#9648f5', foreground: '#fffeee' },
 	},
 	{
@@ -88,10 +80,7 @@ const placeholderPlans: ThemedPlan[] = [
 	},
 ];
 
-/**
- * Themed plans for a locale. Returns placeholder data for now.
- * TODO(SCO-3500): fetch from the plans API at build time.
- */
+// TODO(SCO-3500): fetch from the plans API at build time.
 export async function getThemedPlans(_locale: Locale): Promise<ThemedPlan[]> {
 	return placeholderPlans;
 }

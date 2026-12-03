@@ -55,7 +55,6 @@ jobs:
     name: Visual checks
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # The same Linux image `npm run test:visual` uses, so screenshots match the baselines.
     container:
       image: mcr.microsoft.com/playwright:v1.65.2-noble
       options: --ipc=host

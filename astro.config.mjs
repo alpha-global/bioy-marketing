@@ -11,15 +11,10 @@ export default defineConfig({
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'ar', 'de', 'es', 'fr', 'hi', 'id', 'it', 'th', 'vi', 'zh'],
-    // Locale pages live in src/pages/[locale], including English.
     routing: 'manual',
   },
-  // Old site URLs whose address changed (FAQ slugs, a legal page, stray CMS block pages).
-  // The site is served from a storage bucket, so these are written as redirect pages.
   redirects: legacyRedirects,
   integrations: [seoFiles()],
-  // Google Fonts, downloaded at build time and served from the site (no render-blocking
-  // request to another domain), with size-matched fallbacks so text doesn't jump on swap.
   fonts: [
     {
       provider: fontProviders.google(),

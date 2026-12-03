@@ -4,14 +4,6 @@ import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
 import { calendarDay, editionLocales, editions, fetchDevotionRange, isLeapYear } from '../src/data/devotions';
 
-/**
- * Writes sitemap.xml and robots.txt after the build.
- *
- * The sitemap lists every page the build wrote that search engines should index (not
- * redirects, not noindex pages, not duplicates whose canonical link points elsewhere), plus
- * every devotion day the content API has. Routine builds only render the last few days, but
- * each deploy adds to the bucket, so the older days stay live and belong in the sitemap.
- */
 export function seoFiles(): AstroIntegration {
 	let site = '';
 	return {
@@ -47,7 +39,6 @@ async function htmlFiles(dir: string): Promise<string[]> {
 	return entries.filter((entry) => entry.isFile() && entry.name.endsWith('.html')).map((entry) => path.join(entry.parentPath, entry.name));
 }
 
-/** Built pages that are not redirects, not noindex, and are their own canonical page. */
 async function indexablePages(root: string, site: string): Promise<string[]> {
 	const urls: string[] = [];
 	for (const file of await htmlFiles(root)) {
@@ -64,7 +55,6 @@ async function indexablePages(root: string, site: string): Promise<string[]> {
 	return urls;
 }
 
-/** Every devotion day the content API has, for every edition and language. */
 async function devotionUrls(): Promise<string[]> {
 	const leap = isLeapYear(new Date().getFullYear());
 	const lists = await Promise.all(

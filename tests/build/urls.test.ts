@@ -3,12 +3,9 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { editionLocales } from '../../src/data/devotions';
 
-// Checks the built site in dist/. Run `npm run build` first.
-
 const dist = path.resolve('dist');
 const read = (file: string) => readFileSync(path.join(dist, file), 'utf8');
 
-/** The file a static host serves for a URL path, if the build has one. */
 function builtFile(url: string): string | undefined {
 	const clean = decodeURI(url).replace(/^\//, '').replace(/\/$/, '');
 	const candidates = clean ? [`${clean}/index.html`, `${clean}.html`, clean] : ['index.html'];
@@ -37,7 +34,6 @@ describe('old site URLs', () => {
 	});
 
 	it('still has a devotion route for every edition and language the old site had', () => {
-		// From the old sitemap: /{locale}/{edition}/{day} for these pairs.
 		const old = ['ar/classic', 'ar/express', 'ar/youth', 'de/classic', 'de/express', 'en/classic', 'en/express', 'en/youth', 'es/classic', 'fr/classic', 'hi/classic', 'id/classic', 'it/classic', 'th/classic', 'vi/classic', 'zh/classic'];
 		const now = Object.entries(editionLocales).flatMap(([edition, locales]) => locales.map((locale) => `${locale}/${edition}`));
 		expect(now).toEqual(expect.arrayContaining(old));
@@ -59,7 +55,7 @@ describe('sitemap.xml and robots.txt', () => {
 	});
 
 	it('leaves out redirects, admin and noindex pages', () => {
-		expect(locs.some((loc) => /\/faqs\/(?!ticket\/)[^/]+/.test(loc))).toBe(false); // old question pages
+		expect(locs.some((loc) => /\/faqs\/(?!ticket\/)[^/]+/.test(loc))).toBe(false);
 		expect(locs.some((loc) => loc.includes('/support/') || loc.includes('/help/'))).toBe(false);
 		expect(locs).toContain('https://bible.alpha.org/en/faqs/');
 		expect(locs.some((loc) => loc.includes('/admin'))).toBe(false);

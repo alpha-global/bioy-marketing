@@ -8,9 +8,6 @@ export function getStaticPaths() {
 	return localePaths();
 }
 
-// "Today's reading" in the navigation. The site is static, so this page works
-// out today's date in the reader's own time zone and sends them to that day's
-// Classic devotion. Without JavaScript they get a link to the build day.
 const locale = Astro.params.locale as Locale;
 const labels = await getEntry('devotion', 'index');
 const own = localized(labels?.data, locale) ?? {};

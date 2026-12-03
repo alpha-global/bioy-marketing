@@ -11,7 +11,6 @@ interface Props {
 }
 
 const { class: className, width, height, crop, rotate = 0 } = Astro.props;
-// The sheet is a 1.5 MB PNG at full size; as WebP at the same size it keeps its transparency.
 const sheet = await getImage({ src: stickers, format: 'webp', quality: 85 });
 ---
 

@@ -10,11 +10,8 @@ export interface Edition {
 	href: string;
 	image: ImageMetadata;
 	imageAlt: string;
-	/** Badge icon, drawn in the card's text colour. */
 	icon: ImageMetadata;
-	/** Card colours: Tailwind background and text classes. */
 	colours: string;
-	/** Start open. On desktop exactly one card is open at a time. */
 	expanded?: boolean;
 }
 
@@ -60,11 +57,6 @@ const { editions } = Astro.props;
 </ul>
 
 <style>
-	/*
-	 * Desktop: the three cards sit side by side. One card is open (267px) and the
-	 * others narrow (208px). Hovering or focusing a card opens it and closes the rest.
-	 * Everything inside an open card is drawn 1.19x larger, as in the design.
-	 */
 	@media (width >= 64rem) {
 		.edition {
 			--scale: 1;

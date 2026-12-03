@@ -8,7 +8,6 @@ const CACHE_DIR = path.resolve('.cache/devotions');
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const CONCURRENCY = 6;
 
-/** Editions and the languages the content API serves each one in. */
 export const editionLocales = {
 	classic: ['en', 'ar', 'de', 'es', 'fr', 'hi', 'id', 'it', 'th', 'vi', 'zh'],
 	express: ['en', 'ar', 'de'],
@@ -18,26 +17,17 @@ export const editionLocales = {
 export type Edition = keyof typeof editionLocales;
 export const editions = Object.keys(editionLocales) as Edition[];
 
-/** The content API's number for 29 February, which it keeps after the year's 365 days. */
 const API_LEAP_DAY = 366;
-/** 29 February is day 60 of a leap year. */
 const LEAP_DAY = 60;
 
 export function isLeapYear(year: number): boolean {
 	return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
 }
 
-/** How many days a year has. */
 export function daysInYear(year: number): number {
 	return isLeapYear(year) ? 366 : 365;
 }
 
-/**
- * Which API days to fetch for calendar days `from` to `to`.
- * The API numbers days as if every year had 365, plus 29 February as day 366. In a leap
- * year, calendar day 60 is the API's day 366 and every later day is one behind, as on the
- * old site (bnap/marketing src/_data/cms.js injectLeapYear).
- */
 export function apiDays(from: number, to: number, leap: boolean): { range?: { from: number; to: number }; leapDay: boolean } {
 	if (!leap) {
 		const last = Math.min(to, 365);
@@ -51,7 +41,6 @@ export function apiDays(from: number, to: number, leap: boolean): { range?: { fr
 	};
 }
 
-/** The calendar day an API day falls on in a year (the inverse of apiDays). */
 export function calendarDay(apiDay: number, leap: boolean): number {
 	if (!leap) return apiDay;
 	if (apiDay === API_LEAP_DAY) return LEAP_DAY;
@@ -100,19 +89,11 @@ interface ChapterPage {
 	meta: { next_page_url: string | null; last_page: number };
 }
 
-/** Day of the year, 1 to 366, for the given date in its local time zone. */
 export function dayOfYear(date = new Date()): number {
 	const start = new Date(date.getFullYear(), 0, 0);
 	return Math.floor((date.getTime() - start.getTime()) / 86_400_000);
 }
 
-/**
- * The days to build.
- * - Default: the five days before today and today (days 1 to 10 early in January),
- *   so routine builds stay fast.
- * - CLEAN_SLATE=true: every day.
- * - START_DAY and END_DAY: that range, inclusive. Wins over both.
- */
 export function buildDayRange(
 	env: Record<string, string | undefined> = process.env,
 	now = new Date(),
@@ -132,7 +113,6 @@ export function buildDayRange(
 let active = 0;
 const waiting: (() => void)[] = [];
 
-/** Run a network call with at most CONCURRENCY in flight across the whole build. */
 async function limited<T>(task: () => Promise<T>): Promise<T> {
 	if (active >= CONCURRENCY) await new Promise<void>((resolve) => waiting.push(resolve));
 	active++;
@@ -160,7 +140,6 @@ async function writeCache(key: string, page: ChapterPage): Promise<void> {
 	await writeFile(path.join(CACHE_DIR, `${key}.json`), JSON.stringify(page));
 }
 
-/** One page of chapters, from the disk cache when it is under a day old. */
 async function fetchPage(url: string): Promise<ChapterPage> {
 	const key = createHash('sha1').update(url).digest('hex');
 	const cached = await readCache(key);
@@ -182,7 +161,6 @@ async function fetchPage(url: string): Promise<ChapterPage> {
 	throw new Error(`Content API request failed: ${url}: ${String(lastError)}`);
 }
 
-/** Every chapter of an edition in a language between two days, following the API's pages. */
 export async function fetchDevotionRange(edition: Edition, locale: Locale, from: number, to: number): Promise<Devotion[]> {
 	const base = `${API}/chapter/from/${from}/to/${to}?locale=${locale}&story=${edition}`;
 	const first = await fetchPage(base);
@@ -198,7 +176,6 @@ export async function fetchDevotionRange(edition: Edition, locale: Locale, from:
 
 let allDevotions: Promise<Devotion[]> | undefined;
 
-/** Every devotion in the build's day range, for every edition and language. Fetched once per build. */
 export function getDevotions(): Promise<Devotion[]> {
 	allDevotions ??= (async () => {
 		const { from, to } = buildDayRange();

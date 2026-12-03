@@ -102,8 +102,6 @@ const control =
 		const sound = player.querySelector<HTMLButtonElement>('[data-video-sound]');
 		if (!video || !play || !sound) continue;
 
-		// The video is 3 MB and sits below the fold: load and play it only when it comes into
-		// view, pause it when it leaves, and never start it for people who prefer less motion.
 		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		let pausedByReader = false;
 		new IntersectionObserver(

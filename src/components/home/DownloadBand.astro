@@ -24,7 +24,6 @@ const { eyebrow, heading, italic, body, cta, imageAlt } = Astro.props;
 				<p class="font-oswald text-[15px] font-bold uppercase leading-5 tracking-[-0.01em] text-brick lg:text-eyebrow">
 					{eyebrow}
 				</p>
-				<!-- Contrast: cream and red on blue fail WCAG AA (1.65 and 2.73), so desktop keeps the phone colours. -->
 				<h2 class="flex flex-col text-maroon lg:block lg:max-w-[534px]">
 					<span class="font-oswald text-[44px] font-bold uppercase leading-[48px] tracking-[-0.06em] lg:inline lg:text-[80.65px] lg:leading-none lg:tracking-[-0.08em]">
 						{heading}{' '}
@@ -35,7 +34,6 @@ const { eyebrow, heading, italic, body, cta, imageAlt } = Astro.props;
 				</h2>
 			</div>
 			<p class="max-w-[534px] font-jakarta text-base font-medium leading-[26px] text-brick lg:text-body-large">{body}</p>
-			<!-- Every "Download the app" button on the site lands here, so this is where the stores are. -->
 			<ul class="flex flex-wrap items-center gap-3 lg:gap-4" aria-label={cta}>
 				<li>
 					<a href={appStores.ios} class="block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red" rel="noopener" target="_blank">

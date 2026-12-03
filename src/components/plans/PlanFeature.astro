@@ -7,7 +7,6 @@ import PlanHeading from './PlanHeading.astro';
 interface Action {
 	label: string;
 	href: string;
-	/** The first, highlighted action (Download now). */
 	primary?: boolean;
 }
 
@@ -26,19 +25,14 @@ interface Props {
 
 const { tone, eyebrow, heading, italic, points, actions, image, imageAlt, compactHeading, class: className } = Astro.props;
 
-// Phone and desktop frames colour these sections differently: the 30 days
-// section is navy on phones and red on desktop.
 const tones = {
 	red: {
 		section: 'bg-[#002b39] lg:bg-red',
 		eyebrow: 'text-[#fcebff] lg:text-neutral',
 		text: 'text-[#fcebff] lg:text-neutral',
-		// The desktop frame draws this button red on red, so it would vanish;
-		// it uses the neutral outline there like the others.
 		primary: 'bg-red text-neutral max-lg:border-red lg:bg-transparent',
 		secondary: 'text-[#fcebff] lg:text-neutral',
 	},
-	// Contrast: cream and red on blue fail WCAG AA (1.65 and 2.73), so desktop keeps the phone colours.
 	blue: {
 		section: 'bg-blue',
 		eyebrow: 'text-brick',

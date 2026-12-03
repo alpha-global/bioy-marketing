@@ -2,10 +2,6 @@
 import { Font } from 'astro:assets';
 ---
 
-<!--
-	Self-hosted fonts (astro.config.mjs). The first screen's fonts are preloaded (upright, Latin:
-	about 63 KB) so they arrive before first paint: swapping them in later moves the page.
--->
 <Font cssVariable="--font-jakarta-src" preload={[{ style: 'normal', subset: 'latin' }]} />
 <Font cssVariable="--font-oswald-src" preload={[{ subset: 'latin' }]} />
 <Font cssVariable="--font-instrument-src" preload={[{ subset: 'latin' }]} />

@@ -19,7 +19,6 @@ const { locale: localeProp } = Astro.props;
 const locale = localeProp ?? localeFromPath(Astro.url.pathname);
 const [privacy, terms] = legalLinks;
 const labels = await navigationLabels(locale);
-// There is no terms page yet: link to it once src/content/legal/en/terms.md exists.
 const hasTerms = (await getCollection('legal', (entry) => entry.id === 'en/terms')).length > 0;
 ---
 

@@ -1,9 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { today } from './pages';
 
-// Visual checks, tagged @visual. Screenshots depend on the system's fonts, so these run in
-// Playwright's Linux image, locally and in CI: `npm run test:visual` (and `:update` to accept changes).
-
 const pages = [
 	{ name: 'home', path: '/en/' },
 	{ name: 'home-arabic', path: '/ar/' },
@@ -28,14 +25,11 @@ test.describe('@visual', () => {
 			await page.waitForLoadState('networkidle');
 			await expect(page).toHaveScreenshot(`${name}.png`, {
 				fullPage: true,
-				// Video frames and third-party embeds change from run to run.
 				mask: [page.locator('video'), page.locator('iframe')],
 			});
 		});
 	}
 
-	// The devotion's words change every day, so this checks the audio player that frames them,
-	// with its title and times masked and the blur (which shows the text behind) turned off.
 	test('audio player', async ({ page }) => {
 		await page.goto(`/en/classic/${today}`);
 		await page.evaluate(() => document.fonts.ready);

@@ -228,7 +228,6 @@ const readingPlansLocale = z.looseObject({
 		.nullish(),
 });
 
-// Labels on the devotion pages. Every key is optional; English fills gaps.
 const devotionLocale = z.record(z.string(), z.string().nullish());
 
 const thirtyDaysLocale = z.looseObject({

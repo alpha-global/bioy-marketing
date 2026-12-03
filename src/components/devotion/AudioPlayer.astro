@@ -27,8 +27,6 @@ interface Props {
 
 const { id, src, title, chapters: allChapters, labels } = Astro.props;
 
-// Like the old site, drop chapter marks in the first half second (other than
-// the first): they are an artefact of the audio files.
 const chapters = allChapters.filter((chapter, index) => index === 0 || chapter.start > 0.5);
 
 const iconButton =
@@ -60,7 +58,6 @@ const iconButton =
 		</p>
 	</div>
 
-	<!-- The track is inset from the times, as in the design (742px track over a 787px row). -->
 	<div dir="ltr" class="w-full lg:w-[787px] lg:max-w-full">
 		<div class="px-[22px]">
 			<input
@@ -142,7 +139,6 @@ const iconButton =
 		box-shadow: 0 3px 9px 1px rgb(0 0 0 / 0.25);
 	}
 
-	/* ±15 seconds: the icon spins the way its arrow points, once per press. */
 	@keyframes seek-spin-back {
 		from { transform: rotate(0deg); }
 		to { transform: rotate(-360deg); }
@@ -248,7 +244,6 @@ const iconButton =
 			this.audio.currentTime = Math.min(Math.max(0, this.audio.currentTime + seconds), this.audio.duration || Infinity);
 		}
 
-		/** Replay the spin on every press, even a quick second one. */
 		animateSeek(button: HTMLButtonElement) {
 			button.removeAttribute('data-seeking');
 			void button.offsetWidth;
@@ -262,7 +257,6 @@ const iconButton =
 		}
 
 		previousChapter() {
-			// Within the first few seconds of a chapter, go to the one before; otherwise restart this one.
 			const passed = this.chapters.filter((chapter) => chapter.start < this.audio.currentTime - 3);
 			this.audio.currentTime = passed.at(-1)?.start ?? 0;
 		}

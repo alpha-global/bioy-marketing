@@ -12,7 +12,6 @@ import { renderDevotionText } from '../../../lib/markdown';
 
 interface Props {
 	devotion: Devotion;
-	/** Languages this edition has this day in. */
 	alternates: Locale[];
 }
 
@@ -66,7 +65,6 @@ const playerLabels = {
 
 const title = bundle.title?.trim() || `${label('day', 'Day')} ${number}`;
 const dayHref = (day: number) => `/${locale}/${edition}/${day}`;
-// As before: no link past today, since later days are not published yet.
 const previousHref = number > 1 ? dayHref(number - 1) : undefined;
 const nextHref = number < Math.min(dayOfYear(), daysInYear(new Date().getFullYear())) ? dayHref(number + 1) : undefined;
 
@@ -89,7 +87,6 @@ const dayButton =
 
 <Layout title={title} locale={locale} alternates={alternates} description={bundle.summary?.replace(/[*_#>`]/g, '').trim() || undefined}>
 	<article>
-		<!-- Title and the day's readings -->
 		<div class="mx-auto flex max-w-content flex-col gap-[18px] px-6 pt-[50px] lg:gap-24 lg:px-0 lg:pt-6">
 			<nav class="flex items-center justify-between lg:hidden" aria-label={labels.todaysReading}>
 				{
@@ -138,7 +135,6 @@ const dayButton =
 			</ul>
 		</div>
 
-		<!-- Introduction, the three readings, Pippa adds, verse of the day, references -->
 		<div class="mx-auto flex max-w-content flex-col gap-[100px] px-6 pb-[100px] pt-[100px] lg:gap-[200px] lg:px-0 lg:pb-[200px] lg:pt-24">
 			{
 				introduction && (
@@ -192,9 +188,6 @@ const dayButton =
 				)
 			}
 		</div>
-		<!-- The player floats at the bottom of the screen while you read and comes to rest above the
-		     footer. Desktop puts previous day and next day either side of it; on phones they sit
-		     above the title. -->
 		<div class="pointer-events-none sticky bottom-4 z-20 lg:bottom-[50px]">
 			<div class="contents lg:mx-auto lg:flex lg:max-w-page lg:items-center lg:justify-between lg:gap-6 lg:px-3 min-[90rem]:px-0">
 			<div class="hidden w-[178px] shrink-0 lg:block">
