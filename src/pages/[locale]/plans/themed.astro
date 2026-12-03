@@ -1,0 +1,29 @@
+---
+import { getEntry } from 'astro:content';
+import PlansIntro from '../../../components/plans/PlansIntro.astro';
+import ThemedPlanRow from '../../../components/plans/ThemedPlanRow.astro';
+import Layout from '../../../layouts/Layout.astro';
+import { localeHref, localePaths, localized, type Locale } from '../../../data/locales';
+import { getThemedPlans } from '../../../data/plans';
+
+export function getStaticPaths() {
+	return localePaths();
+}
+
+const locale = Astro.params.locale as Locale;
+const entry = await getEntry('readingPlans', 'index');
+if (!entry) throw new Error('Missing reading plans content');
+
+const copy = localized(entry.data, locale);
+const listing = copy?.themedListing ?? entry.data.en?.themedListing;
+if (!listing?.eyebrow || !listing.heading || !listing.italic || !listing.readNow) {
+	throw new Error('Missing themed plans copy');
+}
+
+const plans = await getThemedPlans(locale);
+---
+
+<Layout title={listing.title ?? `${listing.heading} ${listing.italic}`}>
+	<PlansIntro eyebrow={listing.eyebrow} heading={listing.heading} italic={listing.italic} largeItalic />
+	{plans.map((plan) => <ThemedPlanRow plan={plan} readNow={listing.readNow ?? ''} href={localeHref(locale, plan.href)} />)}
+</Layout>

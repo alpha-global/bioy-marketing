@@ -170,6 +170,64 @@ const donateLocale = z.looseObject({
 	cancelled: donateResult,
 });
 
+const planBlock = z
+	.looseObject({
+		eyebrow: text,
+		heading: text,
+		italic: text,
+		points: z.array(z.string()).nullish(),
+		readHref: text,
+		bookHref: text,
+		youVersionHref: text,
+		imageAlt: text,
+	})
+	.nullish();
+
+const planEdition = z
+	.looseObject({
+		title: text,
+		summary: text,
+		duration: text,
+		imageAlt: text,
+	})
+	.nullish();
+
+const readingPlansLocale = z.looseObject({
+	title: text,
+	intro: z.looseObject({ eyebrow: text, heading: text, italic: text }).nullish(),
+	actions: z
+		.looseObject({
+			download: text,
+			readNow: text,
+			readOnline: text,
+			buyBook: text,
+			youVersion: text,
+		})
+		.nullish(),
+	thirtyDays: planBlock,
+	themed: planBlock,
+	yearly: z
+		.looseObject({
+			eyebrow: text,
+			heading: text,
+			italic: text,
+			points: z.array(z.string()).nullish(),
+			editions: z
+				.looseObject({ classic: planEdition, express: planEdition, youth: planEdition })
+				.nullish(),
+		})
+		.nullish(),
+	themedListing: z
+		.looseObject({
+			title: text,
+			eyebrow: text,
+			heading: text,
+			italic: text,
+			readNow: text,
+		})
+		.nullish(),
+});
+
 const thirtyDaysLocale = z.looseObject({
 	heading: text,
 	italic: text,
@@ -469,6 +527,7 @@ export const collections = {
 	about: singleton('./src/content/about', aboutLocale),
 	donate: singleton('./src/content/donate', donateLocale),
 	thirtyDays: singleton('./src/content/thirty-days', thirtyDaysLocale),
+	readingPlans: singleton('./src/content/reading-plans', readingPlansLocale),
 	faqs: singleton('./src/content/faqs', faqsLocale),
 	promote: singleton('./src/content/promote', promoteLocale),
 	channels: singleton('./src/content/channels', channelsLocale),

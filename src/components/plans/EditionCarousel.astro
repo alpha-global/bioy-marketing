@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+export interface Edition {
+	slug: string;
+	title: string;
+	summary: string;
+	duration: string;
+	href: string;
+	image: ImageMetadata;
+	imageAlt: string;
+	/** Badge icon, drawn in the card's text colour. */
+	icon: ImageMetadata;
+	/** Card colours: Tailwind background and text classes. */
+	colours: string;
+	/** Start open. On desktop exactly one card is open at a time. */
+	expanded?: boolean;
+}
+
+interface Props {
+	editions: Edition[];
+}
+
+const { editions } = Astro.props;
+---
+
+<ul class="editions flex flex-col gap-[18px] lg:h-[396px] lg:flex-row lg:gap-2">
+	{
+		editions.map((edition) => (
+			<li class="edition lg:h-full" data-expanded={edition.expanded ? '' : undefined}>
+				<a
+					href={edition.href}
+					class:list={[
+						'flex h-full flex-col overflow-hidden rounded-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red lg:rounded-[6.3px]',
+						edition.colours,
+					]}
+				>
+					<Image
+						src={edition.image}
+						alt={edition.imageAlt}
+						widths={[342, 534, 684]}
+						sizes="(min-width: 64rem) 267px, 100vw"
+						class="h-[164px] w-full shrink-0 object-cover lg:h-[178px]"
+					/>
+					<div class="edition-body flex flex-col gap-[5px] p-[15px]">
+						<h3 class="edition-title font-oswald text-[28px] font-bold uppercase leading-[35px] tracking-[-0.06em] lg:whitespace-nowrap">
+							{edition.title}
+						</h3>
+						<p class="edition-summary font-jakarta text-[14px] font-medium leading-[22px]">{edition.summary}</p>
+						<p class="edition-meta self-start font-jakarta text-[13px] font-semibold leading-[19px] lg:flex lg:items-center lg:rounded-full lg:border lg:border-current">
+							<Image src={edition.icon} alt="" class="edition-icon hidden shrink-0 lg:block" />
+							<span>{edition.duration}</span>
+						</p>
+					</div>
+				</a>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	/*
+	 * Desktop: the three cards sit side by side. One card is open (267px) and the
+	 * others narrow (208px). Hovering or focusing a card opens it and closes the rest.
+	 * Everything inside an open card is drawn 1.19x larger, as in the design.
+	 */
+	@media (width >= 64rem) {
+		.edition {
+			--scale: 1;
+			width: 208px;
+			flex-shrink: 0;
+			transition: width 400ms ease-out;
+		}
+
+		.edition[data-expanded] {
+			--scale: 1.19;
+			width: 267px;
+		}
+
+		.editions:has(.edition:hover, .edition:focus-within) .edition {
+			--scale: 1;
+			width: 208px;
+		}
+
+		.editions:has(.edition:hover, .edition:focus-within) .edition:is(:hover, :focus-within) {
+			--scale: 1.19;
+			width: 267px;
+		}
+
+		.edition-body {
+			gap: calc(8.4px * var(--scale));
+			padding: calc(13.66px * var(--scale)) calc(8.4px * var(--scale));
+		}
+
+		.edition-title {
+			font-size: calc(28.9px * var(--scale));
+			line-height: normal;
+			letter-spacing: -0.08em;
+		}
+
+		.edition-summary {
+			font-size: calc(9.46px * var(--scale));
+			line-height: 1.5;
+		}
+
+		.edition-meta {
+			gap: calc(4.2px * var(--scale));
+			margin-top: calc(4.2px * var(--scale));
+			padding: calc(4.73px * var(--scale)) calc(8.93px * var(--scale));
+			border-width: 0.5px;
+			font-size: calc(9.46px * var(--scale));
+			line-height: calc(11.6px * var(--scale));
+		}
+
+		.edition-icon {
+			width: calc(16.8px * var(--scale));
+			height: calc(16.8px * var(--scale));
+		}
+
+		.edition-body,
+		.edition-title,
+		.edition-summary,
+		.edition-meta,
+		.edition-icon {
+			transition-duration: 400ms;
+			transition-property: font-size, line-height, gap, padding, margin, width, height;
+			transition-timing-function: ease-out;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.edition,
+		.edition-body,
+		.edition-title,
+		.edition-summary,
+		.edition-meta,
+		.edition-icon {
+			transition: none;
+		}
+	}
+</style>

@@ -1,0 +1,32 @@
+---
+// Two-line display heading used by every plan section: an upright Oswald line
+// over an Instrument Serif italic line. Colour comes from the parent.
+interface Props {
+	heading: string;
+	italic: string;
+	/** Smaller phone size, for headings whose first line is long. */
+	compact?: boolean;
+	class?: string;
+}
+
+const { heading, italic, compact = false, class: className } = Astro.props;
+---
+
+<h2 class:list={['flex flex-col', className]}>
+	<span
+		class:list={[
+			'font-oswald font-bold uppercase lg:text-[80px] lg:leading-none lg:tracking-[-0.08em]',
+			compact ? 'text-[47px] leading-[51px] tracking-[-0.02em]' : 'text-[51px] leading-[55px] tracking-[-0.06em]',
+		]}
+	>
+		{heading}
+	</span>
+	<span
+		class:list={[
+			'font-instrument italic lg:text-[110px] lg:leading-[0.79] lg:tracking-[-0.08em]',
+			compact ? 'text-[57px] leading-[60px]' : 'text-[61px] leading-[64px]',
+		]}
+	>
+		{italic}
+	</span>
+</h2>

@@ -1,0 +1,117 @@
+---
+import { getEntry } from 'astro:content';
+import classicPhoto from '../../../assets/plans/edition-classic.jpg';
+import expressPhoto from '../../../assets/plans/edition-express.jpg';
+import youthPhoto from '../../../assets/plans/edition-youth.jpg';
+import heartMaroon from '../../../assets/plans/icons/heart-maroon.svg';
+import heartNeutral from '../../../assets/plans/icons/heart-neutral.svg';
+import openDocument from '../../../assets/plans/icons/open-document.svg';
+import themedPhoto from '../../../assets/plans/themed.jpg';
+import thirtyDaysPhoto from '../../../assets/plans/thirty-days.jpg';
+import type { Edition } from '../../../components/plans/EditionCarousel.astro';
+import PlanFeature from '../../../components/plans/PlanFeature.astro';
+import PlansIntro from '../../../components/plans/PlansIntro.astro';
+import YearlyPlan from '../../../components/plans/YearlyPlan.astro';
+import Layout from '../../../layouts/Layout.astro';
+import { localeHref, localePaths, localized, type Locale } from '../../../data/locales';
+import { appDownloadHref } from '../../../data/navigation';
+
+export function getStaticPaths() {
+	return localePaths();
+}
+
+const locale = Astro.params.locale as Locale;
+const entry = await getEntry('readingPlans', 'index');
+if (!entry) throw new Error('Missing reading plans content');
+
+const copy = localized(entry.data, locale);
+const english = entry.data.en;
+const title = copy?.title ?? english?.title ?? 'Reading plans';
+const intro = copy?.intro ?? english?.intro;
+const actions = copy?.actions ?? english?.actions;
+const thirtyDays = copy?.thirtyDays ?? english?.thirtyDays;
+const themed = copy?.themed ?? english?.themed;
+const yearly = copy?.yearly ?? english?.yearly;
+
+if (!intro?.eyebrow || !intro.heading || !intro.italic) throw new Error('Missing reading plans intro copy');
+if (!actions?.download || !actions.readNow || !actions.readOnline || !actions.buyBook || !actions.youVersion) {
+	throw new Error('Missing reading plans action labels');
+}
+for (const [name, block] of Object.entries({ thirtyDays, themed, yearly })) {
+	if (!block?.eyebrow || !block.heading || !block.italic || !block.points?.length) {
+		throw new Error(`Missing reading plans ${name} copy`);
+	}
+}
+if (!thirtyDays || !themed || !yearly) throw new Error('Missing reading plans copy');
+
+const editionCopy = yearly.editions;
+const editionStyles = {
+	classic: { image: classicPhoto, icon: openDocument, colours: 'bg-red text-neutral' },
+	express: { image: expressPhoto, icon: heartMaroon, colours: 'bg-pinks text-maroon' },
+	youth: { image: youthPhoto, icon: heartNeutral, colours: 'bg-brick text-neutral', expanded: true },
+} as const;
+
+const editions: Edition[] = (['classic', 'express', 'youth'] as const).map((slug) => {
+	const edition = editionCopy?.[slug];
+	if (!edition?.title || !edition.summary || !edition.duration) throw new Error(`Missing ${slug} edition copy`);
+	return {
+		slug,
+		title: edition.title,
+		summary: edition.summary,
+		duration: edition.duration,
+		imageAlt: edition.imageAlt ?? '',
+		href: localeHref(locale, `/${slug}`),
+		...editionStyles[slug],
+	};
+});
+
+const href = (value: string | null | undefined) => localeHref(locale, value || '#');
+---
+
+<Layout title={title}>
+	<PlansIntro eyebrow={intro.eyebrow} heading={intro.heading} italic={intro.italic} />
+	{/* Phones show Themed, 365-day, then 30 days; desktop shows 30 days first. */}
+	<div class="flex flex-col">
+		<PlanFeature
+			class="order-3 lg:order-1"
+			tone="red"
+			eyebrow={thirtyDays.eyebrow ?? ''}
+			heading={thirtyDays.heading ?? ''}
+			italic={thirtyDays.italic ?? ''}
+			points={thirtyDays.points ?? []}
+			compactHeading
+			image={thirtyDaysPhoto}
+			imageAlt={thirtyDays.imageAlt ?? ''}
+			actions={[
+				{ label: actions.download, href: appDownloadHref, primary: true },
+				{ label: actions.readNow, href: href(thirtyDays.readHref) },
+				{ label: actions.buyBook, href: href(thirtyDays.bookHref) },
+				{ label: actions.youVersion, href: href(thirtyDays.youVersionHref) },
+			]}
+		/>
+		<PlanFeature
+			class="order-1 lg:order-2"
+			tone="blue"
+			eyebrow={themed.eyebrow ?? ''}
+			heading={themed.heading ?? ''}
+			italic={themed.italic ?? ''}
+			points={themed.points ?? []}
+			image={themedPhoto}
+			imageAlt={themed.imageAlt ?? ''}
+			actions={[
+				{ label: actions.download, href: appDownloadHref, primary: true },
+				{ label: actions.readOnline, href: href(themed.readHref) },
+				{ label: actions.youVersion, href: href(themed.youVersionHref) },
+			]}
+		/>
+		<YearlyPlan
+			class="order-2 lg:order-3"
+			eyebrow={yearly.eyebrow ?? ''}
+			heading={yearly.heading ?? ''}
+			italic={yearly.italic ?? ''}
+			points={yearly.points ?? []}
+			action={{ label: actions.download, href: appDownloadHref }}
+			editions={editions}
+		/>
+	</div>
+</Layout>

@@ -270,6 +270,150 @@ collections:
               ],
           },
           {
+            name: 'readingPlans',
+            label: 'Reading plans',
+            file: 'src/content/reading-plans/index.json',
+            i18n: true,
+            fields:
+              [
+                { name: 'title', label: 'Title', widget: 'string', i18n: true },
+                {
+                  name: 'intro',
+                  label: 'Introduction',
+                  widget: 'object',
+                  i18n: true,
+                  fields:
+                    [
+                      { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
+                      { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
+                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
+                    ],
+                },
+                {
+                  name: 'actions',
+                  label: 'Button labels',
+                  widget: 'object',
+                  i18n: true,
+                  fields:
+                    [
+                      { name: 'download', label: 'Download now', widget: 'string', i18n: true },
+                      { name: 'readNow', label: 'Read now', widget: 'string', i18n: true },
+                      { name: 'readOnline', label: 'Read online', widget: 'string', i18n: true },
+                      { name: 'buyBook', label: 'Buy as a book', widget: 'string', i18n: true },
+                      { name: 'youVersion', label: 'Read on YouVersion', widget: 'string', i18n: true },
+                    ],
+                },
+                {
+                  name: 'thirtyDays',
+                  label: '30 days in the Bible',
+                  widget: 'object',
+                  i18n: true,
+                  fields:
+                    [
+                      { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
+                      { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
+                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
+                      { name: 'points', label: 'Points', widget: 'list', field: { name: 'point', label: 'Point', widget: 'string' }, i18n: true },
+                      { name: 'readHref', label: 'Read now link', widget: 'string', i18n: true },
+                      { name: 'bookHref', label: 'Buy as a book link', widget: 'string', i18n: true },
+                      { name: 'youVersionHref', label: 'YouVersion link', widget: 'string', i18n: true },
+                      { name: 'imageAlt', label: 'Image description', widget: 'string', i18n: true },
+                    ],
+                },
+                {
+                  name: 'themed',
+                  label: 'Themed Bible plans',
+                  widget: 'object',
+                  i18n: true,
+                  fields:
+                    [
+                      { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
+                      { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
+                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
+                      { name: 'points', label: 'Points', widget: 'list', field: { name: 'point', label: 'Point', widget: 'string' }, i18n: true },
+                      { name: 'readHref', label: 'Read online link', widget: 'string', i18n: true },
+                      { name: 'youVersionHref', label: 'YouVersion link', widget: 'string', i18n: true },
+                      { name: 'imageAlt', label: 'Image description', widget: 'string', i18n: true },
+                    ],
+                },
+                {
+                  name: 'yearly',
+                  label: '365-day plan',
+                  widget: 'object',
+                  i18n: true,
+                  fields:
+                    [
+                      { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
+                      { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
+                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
+                      { name: 'points', label: 'Points', widget: 'list', field: { name: 'point', label: 'Point', widget: 'string' }, i18n: true },
+                      {
+                        name: 'editions',
+                        label: 'Editions',
+                        widget: 'object',
+                        i18n: true,
+                        fields:
+                          [
+                            {
+                              name: 'classic',
+                              label: 'Classic',
+                              widget: 'object',
+                              i18n: true,
+                              fields:
+                                [
+                                  { name: 'title', label: 'Title', widget: 'string', i18n: true },
+                                  { name: 'summary', label: 'Summary', widget: 'string', i18n: true },
+                                  { name: 'duration', label: 'Time per day', widget: 'string', i18n: true },
+                                  { name: 'imageAlt', label: 'Image description', widget: 'string', i18n: true },
+                                ],
+                            },
+                            {
+                              name: 'express',
+                              label: 'Express',
+                              widget: 'object',
+                              i18n: true,
+                              fields:
+                                [
+                                  { name: 'title', label: 'Title', widget: 'string', i18n: true },
+                                  { name: 'summary', label: 'Summary', widget: 'string', i18n: true },
+                                  { name: 'duration', label: 'Time per day', widget: 'string', i18n: true },
+                                  { name: 'imageAlt', label: 'Image description', widget: 'string', i18n: true },
+                                ],
+                            },
+                            {
+                              name: 'youth',
+                              label: 'Youth',
+                              widget: 'object',
+                              i18n: true,
+                              fields:
+                                [
+                                  { name: 'title', label: 'Title', widget: 'string', i18n: true },
+                                  { name: 'summary', label: 'Summary', widget: 'string', i18n: true },
+                                  { name: 'duration', label: 'Time per day', widget: 'string', i18n: true },
+                                  { name: 'imageAlt', label: 'Image description', widget: 'string', i18n: true },
+                                ],
+                            },
+                          ],
+                      },
+                    ],
+                },
+                {
+                  name: 'themedListing',
+                  label: 'Themed plans page',
+                  widget: 'object',
+                  i18n: true,
+                  fields:
+                    [
+                      { name: 'title', label: 'Title', widget: 'string', i18n: true },
+                      { name: 'eyebrow', label: 'Eyebrow', widget: 'string', i18n: true },
+                      { name: 'heading', label: 'Heading', widget: 'string', i18n: true },
+                      { name: 'italic', label: 'Italic', widget: 'string', i18n: true },
+                      { name: 'readNow', label: 'Read now', widget: 'string', i18n: true },
+                    ],
+                },
+              ],
+          },
+          {
             name: 'donate',
             label: 'Donate',
             file: 'src/content/donate/index.json',

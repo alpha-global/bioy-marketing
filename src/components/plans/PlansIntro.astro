@@ -1,0 +1,30 @@
+---
+interface Props {
+	eyebrow: string;
+	heading: string;
+	italic: string;
+	/** The themed listing uses the larger 110px italic; Reading plans uses 90px. */
+	largeItalic?: boolean;
+}
+
+const { eyebrow, heading, italic, largeItalic = false } = Astro.props;
+---
+
+<section class="px-6 py-[50px] lg:px-12 lg:pb-16 lg:pt-[72px] xl:px-28">
+	<div class="desktop-fit mx-auto flex w-full max-w-page flex-col gap-[18px] lg:gap-6">
+		<p class="font-oswald text-[15px] font-bold uppercase leading-5 tracking-[-0.01em] text-brick lg:text-[20px] lg:leading-[1.18]">
+			{eyebrow}
+		</p>
+		<h1 class="font-oswald text-[48px] font-bold uppercase leading-[52px] tracking-[-0.06em] text-red lg:text-[80px] lg:leading-[100px] lg:tracking-[-0.08em]">
+			<span>{heading}</span>{' '}
+			<span
+				class:list={[
+					'block font-instrument text-[58px] font-normal normal-case italic leading-[61px] tracking-normal lg:inline',
+					largeItalic ? 'lg:text-[110px] lg:leading-[0.79] lg:tracking-[-0.08em]' : 'lg:text-[90px] lg:leading-[72px]',
+				]}
+			>
+				{italic}
+			</span>
+		</h1>
+	</div>
+</section>
