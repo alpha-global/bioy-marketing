@@ -1,0 +1,16 @@
+# Trigger: full content rebuild.
+# Builds every devotion day (CLEAN_SLATE), then uploads. Set _BUCKET_NAME on the trigger.
+steps:
+  - name: 'node:24'
+    entrypoint: 'npm'
+    args: ['ci']
+    id: Prep
+
+  - name: 'node:24'
+    entrypoint: 'npm'
+    args: ['run', 'build:full']
+    id: Build
+
+  - name: gcr.io/cloud-builders/gsutil
+    args: ['-m', 'cp', '-r', '-z', 'html,css,js,svg,xml,json,txt', 'build/*', 'gs://$_BUCKET_NAME']
+    id: Copy

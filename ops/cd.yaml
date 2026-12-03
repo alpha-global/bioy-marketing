@@ -1,0 +1,20 @@
+# Trigger: deploy on merge.
+# Set _BUCKET_NAME on the trigger: the staging bucket for the staging branch,
+# the production bucket for main.
+steps:
+  - name: 'node:24'
+    entrypoint: 'npm'
+    args: ['ci']
+    id: Prep
+
+  - name: 'node:24'
+    entrypoint: 'npm'
+    args: ['run', 'production']
+    id: Build
+
+  - name: gcr.io/cloud-builders/gsutil
+    args: ['-m', 'cp', '-r', '-z', 'html,css,js,svg,xml,json,txt', 'build/*', 'gs://$_BUCKET_NAME']
+    id: Copy
+
+tags:
+  - production

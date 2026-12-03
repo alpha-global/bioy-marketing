@@ -20,7 +20,28 @@ CI (`.github/workflows/checks.yml`) runs all of these on every pull request.
 
 `npm test` runs the unit, build and browser tests. The browser tests serve `build/` with `tests/serve.mjs`, which behaves like the storage bucket the site is deployed to.
 
-Deploy with gzip on upload (`gsutil -m cp -r -z html,css,js,svg,xml,json,txt build/* gs://…`): the bucket only serves files compressed if they were uploaded that way.
+## Deployment
+
+`build/` is the static site. A Cloud Storage bucket behind the HTTPS load balancer serves it. The load balancer, the backend bucket, the `index.html` directory suffix, and the `404.html` error page stay configured in GCP.
+
+These configs describe the builds. Creating them does not upload anything. A Cloud Build trigger in GCP has to point at a file and set `_BUCKET_NAME` to the staging or production bucket. The files leave that name unset, so a build with no substitution fails before it copies.
+
+| Trigger | Config | What it builds |
+| :-- | :-- | :-- |
+| Deploy on merge | `ops/cd.yaml` | `npm run production` — devotion days around today |
+| Nightly content refresh | `ops/nightly-refresh.yaml` | `npm run production`, so the latest days land without a code change. The schedule is Cloud Scheduler, outside this repo |
+| Full content rebuild | `ops/prod-cleanslate.yaml` | `npm run build:full` — `CLEAN_SLATE`, every day of the year |
+
+Each upload is `gsutil -m cp -r -z html,css,js,svg,xml,json,txt build/* gs://$_BUCKET_NAME`. The bucket only serves those types compressed when the object was stored that way. The copy adds and overwrites objects. Days this build left out stay in the bucket until a later upload replaces them.
+
+A `START_DAY` / `END_DAY` build writes only that slice of devotion days. Upload the locale prefixes you rebuilt so the rest of the bucket stays as it is:
+
+```sh
+START_DAY=1 END_DAY=40 npm run production
+gcloud storage cp --recursive --gzip-local=html,css,js,svg,xml,json,txt ./build/en gs://BUCKET
+```
+
+Repeat the copy for each locale directory in `build/`.
 
 ## 🚀 Project Structure
 
