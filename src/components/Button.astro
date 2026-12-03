@@ -54,17 +54,17 @@ const classes = [
 {
 	href ? (
 		<a id={id} href={href} class:list={classes}>
-			<span class:list={[spread && 'min-w-0 flex-1 text-left']}>
+			<span class:list={[spread && 'min-w-0 flex-1 text-start']}>
 				<slot />
 			</span>
-			{arrow && <Icon name="arrow-right" class="shrink-0" />}
+			{arrow && <Icon name="arrow-right" class="shrink-0 rtl:-scale-x-100" />}
 		</a>
 	) : (
 		<button id={id} type={type} class:list={classes}>
-			<span class:list={[spread && 'min-w-0 flex-1 text-left']}>
+			<span class:list={[spread && 'min-w-0 flex-1 text-start']}>
 				<slot />
 			</span>
-			{arrow && <Icon name="arrow-right" class="shrink-0" />}
+			{arrow && <Icon name="arrow-right" class="shrink-0 rtl:-scale-x-100" />}
 		</button>
 	)
 }

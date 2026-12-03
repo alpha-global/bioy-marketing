@@ -51,6 +51,14 @@ export default defineConfig({
       subsets: ['latin', 'latin-ext', 'vietnamese'],
       fallbacks: ['serif'],
     },
+    {
+      provider: fontProviders.google(),
+      name: 'Noto Naskh Arabic',
+      cssVariable: '--font-arabic-src',
+      weights: ['400', '500', '600', '700'],
+      subsets: ['arabic'],
+      fallbacks: ['sans-serif'],
+    },
   ],
   vite: {
     plugins: [tailwindcss()]

@@ -1,4 +1,5 @@
 ---
+import { cleanReference } from '../../data/text';
 import type { Reading } from '../../data/devotions';
 import { renderDevotionText, renderScripture } from '../../lib/markdown';
 import SectionTag from './SectionTag.astro';
@@ -12,7 +13,7 @@ interface Props {
 }
 
 const { id, title, reading, labels } = Astro.props;
-const reference = reading.passage?.reference?.trim();
+const reference = cleanReference(reading.passage?.reference)?.trim();
 const scripture = renderScripture(reading.passage?.verse);
 const commentary = renderDevotionText(reading.comment);
 const prayer = reading.prayer?.trim();

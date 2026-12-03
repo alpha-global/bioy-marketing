@@ -46,7 +46,7 @@ const hasTerms = (await getCollection('legal', (entry) => entry.id === 'en/terms
 		}
 	</div>
 	<div class="mt-5 h-px w-full bg-neutral lg:mt-8"></div>
-	<p class="mt-5 text-left font-jakarta text-xs font-normal leading-normal lg:text-right">
+	<p class="mt-5 text-start font-jakarta text-xs font-normal leading-normal lg:text-end">
 		<a
 			class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral"
 			href={localeHref(locale, privacy.href)}>{labels[privacy.key]}</a

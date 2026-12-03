@@ -103,6 +103,41 @@ html[data-header-ready] [data-site-header] {
 	}
 }
 
+@custom-variant ar {
+	:where(html[lang='ar']) & {
+		@slot;
+	}
+}
+
+/* Arabic: joined script needs an Arabic face, no tracking, no italics/caps, and roomier lines. */
+html[lang='ar'] {
+	--font-jakarta: var(--font-arabic-src), var(--font-jakarta-src);
+	--font-oswald: var(--font-arabic-src), var(--font-oswald-src);
+	--font-instrument: var(--font-instrument-src), var(--font-arabic-src);
+	--font-garamond: var(--font-arabic-src), var(--font-garamond-src);
+}
+
+html[lang='ar'] * {
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+
+html[lang='ar'] :is(h1, h2, h3, h4, h5, h6, [class*='text-h'], [class*='text-section-title'], [class*='text-eyebrow']),
+html[lang='ar'] :is(p, blockquote)[class*='leading-'],
+html[lang='ar'] :is(h1, h2, h3, h4, h5, h6) * {
+	font-style: normal !important;
+	line-height: 1.5 !important;
+}
+
+html[lang='ar'] :is(h1, h2, h3, h4, h5, h6) * {
+	font-family: var(--font-arabic-src), var(--font-oswald-src);
+}
+
+html[lang='ar'] span[class*='font-instrument'] {
+	font-family: var(--font-arabic-src), var(--font-instrument-src);
+	font-style: normal !important;
+}
+
 body {
 	background-color: var(--color-neutral);
 	color: var(--color-dark-gray);

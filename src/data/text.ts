@@ -16,3 +16,8 @@ export function splitClosingQuote(value: string): [string, string] {
 	const match = value.match(/^(.*?)([”“»«」』"])$/s);
 	return match ? [match[1], match[2]] : [value, ''];
 }
+
+/** Strip stray RTL marks the API puts between verse numbers; they reverse ranges like 137:1-9 in Arabic. */
+export function cleanReference<T extends string | undefined | null>(reference: T): T {
+	return (typeof reference === 'string' ? reference.replace(/\u200f/g, '') : reference) as T;
+}

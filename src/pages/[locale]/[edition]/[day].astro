@@ -1,4 +1,5 @@
 ---
+import { cleanReference } from '../../../data/text';
 import { getEntry } from 'astro:content';
 import Icon from '../../../components/Icon.astro';
 import AudioPlayer from '../../../components/devotion/AudioPlayer.astro';
@@ -124,7 +125,7 @@ const dayButton =
 								<span class="flex min-w-0 flex-col gap-0.5 lg:gap-[1.5px]">
 									<span class="font-oswald text-[15px] font-bold uppercase leading-5 text-red lg:text-[20px] lg:leading-[1.18]">{section}</span>
 									<span class="font-jakarta text-base font-medium leading-[23px] text-dark-gray group-hover:underline lg:text-[18px] lg:leading-9 lg:tracking-[0.01em]">
-										{reading?.passage?.reference}
+										{cleanReference(reading?.passage?.reference)}
 									</span>
 								</span>
 								<span aria-hidden="true" class="font-jakarta text-[18px] leading-[23px] text-red lg:hidden rtl:-scale-x-100">↘</span>
@@ -172,7 +173,7 @@ const dayButton =
 					<section class="flex flex-col gap-3.5 lg:gap-7" aria-labelledby="verse-of-the-day">
 						<SectionTag id="verse-of-the-day" label={labels.verseOfTheDay} />
 						<div class="font-garamond text-[29px] font-bold leading-[37px] text-brick lg:text-[48px] lg:leading-[1.5]">
-							{verse.reference && <p>{verse.reference}</p>}
+							{verse.reference && <p>{cleanReference(verse.reference)}</p>}
 							<div class="[&_p+p]:mt-[0.5em]" set:html={renderDevotionText(verse.verse)} />
 						</div>
 					</section>
