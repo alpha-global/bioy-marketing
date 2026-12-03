@@ -228,6 +228,9 @@ const readingPlansLocale = z.looseObject({
 		.nullish(),
 });
 
+// Labels on the devotion pages. Every key is optional; English fills gaps.
+const devotionLocale = z.record(z.string(), z.string().nullish());
+
 const thirtyDaysLocale = z.looseObject({
 	heading: text,
 	italic: text,
@@ -528,6 +531,7 @@ export const collections = {
 	donate: singleton('./src/content/donate', donateLocale),
 	thirtyDays: singleton('./src/content/thirty-days', thirtyDaysLocale),
 	readingPlans: singleton('./src/content/reading-plans', readingPlansLocale),
+	devotion: singleton('./src/content/devotion', devotionLocale),
 	faqs: singleton('./src/content/faqs', faqsLocale),
 	promote: singleton('./src/content/promote', promoteLocale),
 	channels: singleton('./src/content/channels', channelsLocale),

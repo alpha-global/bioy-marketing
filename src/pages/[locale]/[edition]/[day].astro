@@ -1,0 +1,223 @@
+---
+import { getEntry } from 'astro:content';
+import Icon from '../../../components/Icon.astro';
+import AudioPlayer from '../../../components/devotion/AudioPlayer.astro';
+import Reading from '../../../components/devotion/Reading.astro';
+import SectionTag from '../../../components/devotion/SectionTag.astro';
+import { devotionText, referencesText } from '../../../components/devotion/styles';
+import Layout from '../../../layouts/Layout.astro';
+import { dayOfYear, getDevotions, LAST_DAY, type Devotion } from '../../../data/devotions';
+import { localized, type Locale } from '../../../data/locales';
+import { renderDevotionText } from '../../../lib/markdown';
+
+interface Props {
+	devotion: Devotion;
+}
+
+export async function getStaticPaths() {
+	const devotions = await getDevotions();
+	return devotions.map((devotion) => ({
+		params: { locale: devotion.locale, edition: devotion.edition, day: String(devotion.number) },
+		props: { devotion },
+	}));
+}
+
+const { devotion } = Astro.props;
+const { bundle, number, edition } = devotion;
+const locale = devotion.locale as Locale;
+
+const labelsEntry = await getEntry('devotion', 'index');
+const english = labelsEntry?.data.en ?? {};
+const own = localized(labelsEntry?.data, locale) ?? {};
+const label = (key: string, fallback: string) => own[key] || english[key] || fallback;
+const labels = {
+	todaysReading: label('todaysReading', 'Today’s reading'),
+	wisdom: label('wisdom', 'Wisdom'),
+	newTestament: label('newTestament', 'New Testament'),
+	oldTestament: label('oldTestament', 'Old Testament'),
+	introduction: label('introduction', 'Introduction'),
+	bible: label('bible', 'Bible'),
+	commentary: label('commentary', 'Commentary'),
+	prayer: label('prayer', 'Prayer'),
+	pippaAdds: label('pippaAdds', 'Pippa adds'),
+	verseOfTheDay: label('verseOfTheDay', 'Verse of the day'),
+	references: label('references', 'References'),
+	previousDay: label('previousDay', 'Previous day'),
+	nextDay: label('nextDay', 'Next day'),
+};
+const playerLabels = {
+	play: label('play', 'Play'),
+	pause: label('pause', 'Pause'),
+	playbackSpeed: label('playbackSpeed', 'Playback speed'),
+	seekBack: label('seekBack', 'Back 15 seconds'),
+	seekForward: label('seekForward', 'Forward 15 seconds'),
+	previousChapter: label('previousChapter', 'Previous part'),
+	nextChapter: label('nextChapter', 'Next part'),
+	position: label('position', 'Position'),
+	audioTitle: label('audioTitle', 'Listen to today’s reading'),
+};
+
+const title = bundle.title?.trim() || `${label('day', 'Day')} ${number}`;
+const dayHref = (day: number) => `/${locale}/${edition}/${day}`;
+// As before: no link past today, since later days are not published yet.
+const previousHref = number > 1 ? dayHref(number - 1) : undefined;
+const nextHref = number < Math.min(dayOfYear(), LAST_DAY) ? dayHref(number + 1) : undefined;
+
+const readings = [
+	{ id: 'wisdom', title: labels.wisdom, reading: bundle.wisdom },
+	{ id: 'new-testament', title: labels.newTestament, reading: bundle.newTestament },
+	{ id: 'old-testament', title: labels.oldTestament, reading: bundle.oldTestament },
+].filter((item) => item.reading);
+
+const audioSrc = bundle.audio?.url ?? undefined;
+const playerId = 'devotion-audio';
+const introduction = renderDevotionText(bundle.introduction);
+const pippa = renderDevotionText(bundle.pippa);
+const verse = bundle.verseOfTheDay;
+const references = renderDevotionText(bundle.references);
+
+const dayButton =
+	'inline-flex min-h-11 items-center justify-center gap-2.5 pointer-events-auto rounded-full border border-blue bg-neutral px-[15px] py-[11px] font-jakarta text-[14px] font-semibold uppercase leading-[19px] text-brick transition-colors hover:bg-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red lg:min-h-0 lg:px-5 lg:py-2.5 lg:leading-normal';
+---
+
+<Layout title={title} locale={locale}>
+	<article>
+		<!-- Title and the day's readings -->
+		<div class="mx-auto flex max-w-content flex-col gap-[18px] px-6 pt-[50px] lg:gap-24 lg:px-0 lg:pt-6">
+			<nav class="flex items-center justify-between lg:hidden" aria-label={labels.todaysReading}>
+				{
+					previousHref ? (
+						<a href={previousHref} class={dayButton} aria-label={labels.previousDay}>
+							<span aria-hidden="true" class="rtl:-scale-x-100">‹</span>
+						</a>
+					) : (
+						<span class="size-11" />
+					)
+				}
+				{
+					nextHref ? (
+						<a href={nextHref} class={dayButton} aria-label={labels.nextDay}>
+							<span aria-hidden="true" class="rtl:-scale-x-100">›</span>
+						</a>
+					) : (
+						<span class="size-11" />
+					)
+				}
+			</nav>
+
+			<div class="flex flex-col gap-[18px] lg:gap-4">
+				<p class="font-oswald text-[15px] font-bold uppercase leading-5 tracking-[-0.01em] text-brick lg:text-[20px] lg:leading-[1.18] lg:tracking-normal">
+					{labels.todaysReading}
+				</p>
+				<h1 class="font-jakarta text-[35px] font-semibold leading-[43px] text-red lg:text-[48px] lg:leading-[1.18]">{title}</h1>
+			</div>
+
+			<ul class="flex flex-col divide-y divide-[#d9c7bc] lg:w-[295px] lg:gap-[14.5px] lg:divide-y-0">
+				{
+					readings.map(({ id, title: section, reading }) => (
+						<li>
+							<a href={`#${id}`} class="group flex items-center justify-between gap-3 py-[9px] lg:block lg:py-0">
+								<span class="flex min-w-0 flex-col gap-0.5 lg:gap-[1.5px]">
+									<span class="font-oswald text-[15px] font-bold uppercase leading-5 text-red lg:text-[20px] lg:leading-[1.18]">{section}</span>
+									<span class="font-jakarta text-base font-medium leading-[23px] text-dark-gray group-hover:underline lg:text-[18px] lg:leading-9 lg:tracking-[0.01em]">
+										{reading?.passage?.reference}
+									</span>
+								</span>
+								<span aria-hidden="true" class="font-jakarta text-[18px] leading-[23px] text-red lg:hidden rtl:-scale-x-100">↘</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
+		<!-- Introduction, the three readings, Pippa adds, verse of the day, references -->
+		<div class="mx-auto flex max-w-content flex-col gap-[100px] px-6 pb-[100px] pt-[100px] lg:gap-[200px] lg:px-0 lg:pb-[200px] lg:pt-24">
+			{
+				introduction && (
+					<section class="flex flex-col gap-3.5 lg:gap-4" aria-labelledby="introduction">
+						<h2 id="introduction" class="font-jakarta text-[27px] font-semibold leading-[34px] text-dark-gray lg:text-[38px] lg:leading-[1.18]">
+							{labels.introduction}
+						</h2>
+						<div class="font-jakarta text-base font-medium leading-[27px] text-dark-gray lg:leading-6 [&_em]:italic [&_p+p]:mt-[1lh]" set:html={introduction} />
+					</section>
+				)
+			}
+
+			{
+				readings.map(({ id, title: section, reading }) => (
+					<Reading
+						id={id}
+						title={section}
+						reading={reading!}
+						labels={{ bible: labels.bible, commentary: labels.commentary, prayer: labels.prayer }}
+					/>
+				))
+			}
+
+			{
+				pippa && (
+					<section class="flex flex-col gap-3.5 lg:gap-7" aria-labelledby="pippa-adds">
+						<SectionTag id="pippa-adds" label={labels.pippaAdds} />
+						<div class={devotionText} set:html={pippa} />
+					</section>
+				)
+			}
+
+			{
+				verse?.verse && (
+					<section class="flex flex-col gap-3.5 lg:gap-7" aria-labelledby="verse-of-the-day">
+						<SectionTag id="verse-of-the-day" label={labels.verseOfTheDay} />
+						<div class="font-garamond text-[29px] font-bold leading-[37px] text-brick lg:text-[48px] lg:leading-[1.5]">
+							{verse.reference && <p>{verse.reference}</p>}
+							<div class="[&_p+p]:mt-[0.5em]" set:html={renderDevotionText(verse.verse)} />
+						</div>
+					</section>
+				)
+			}
+
+			{
+				references && (
+					<section aria-labelledby="references" class={referencesText}>
+						<h2 id="references" class="font-bold">{labels.references}</h2>
+						<div set:html={references} />
+					</section>
+				)
+			}
+		</div>
+		<!-- The player floats at the bottom of the screen while you read and comes to rest above the
+		     footer. Desktop puts previous day and next day either side of it; on phones they sit
+		     above the title. -->
+		<div class="pointer-events-none sticky bottom-4 z-20 lg:bottom-[50px]">
+			<div class="contents lg:mx-auto lg:flex lg:max-w-page lg:items-center lg:justify-between lg:gap-6 lg:px-3 min-[90rem]:px-0">
+			<div class="hidden w-[178px] shrink-0 lg:block">
+				{
+					previousHref && (
+						<a href={previousHref} class={dayButton}>
+							<Icon name="chevron-left" class="shrink-0 rtl:-scale-x-100" />
+							{labels.previousDay}
+						</a>
+					)
+				}
+			</div>
+			{
+				audioSrc ? (
+					<AudioPlayer id={playerId} src={audioSrc} title={title} chapters={bundle.audioChapters ?? []} labels={playerLabels} />
+				) : (
+					<div class="hidden lg:block lg:h-[46px]" />
+				)
+			}
+			<div class="hidden w-[178px] shrink-0 justify-end lg:flex">
+				{
+					nextHref && (
+						<a href={nextHref} class={dayButton}>
+							{labels.nextDay}
+							<Icon name="chevron-right" class="shrink-0 rtl:-scale-x-100" />
+						</a>
+					)
+				}
+			</div>
+			</div>
+		</div>
+	</article>
+</Layout>

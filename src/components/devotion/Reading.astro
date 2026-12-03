@@ -1,0 +1,63 @@
+---
+import type { Reading } from '../../data/devotions';
+import { renderDevotionText, renderScripture } from '../../lib/markdown';
+import SectionTag from './SectionTag.astro';
+import { devotionText, label as labelClass } from './styles';
+
+interface Props {
+	id: string;
+	title: string;
+	reading: Reading;
+	labels: { bible: string; commentary: string; prayer: string };
+}
+
+const { id, title, reading, labels } = Astro.props;
+const reference = reading.passage?.reference?.trim();
+const scripture = renderScripture(reading.passage?.verse);
+const commentary = renderDevotionText(reading.comment);
+const prayer = reading.prayer?.trim();
+---
+
+<section class="flex flex-col gap-[100px]" aria-labelledby={id}>
+	<div class="flex flex-col gap-3.5 lg:gap-7">
+		<SectionTag id={id} label={title} />
+		{
+			reference && (
+				<p class="font-garamond text-[42px] font-bold leading-[48px] text-[#212121] lg:text-[48px] lg:leading-[1.5]">{reference}</p>
+			)
+		}
+	</div>
+
+	{
+		scripture && (
+			<div class="flex flex-col gap-3.5 lg:gap-7">
+				<h3 class={labelClass}>{labels.bible}</h3>
+				<div class="flex flex-col gap-3.5 lg:gap-4">
+					{reference && <p class="font-garamond text-[30px] font-bold leading-[37px] text-[#212121] lg:text-[24px] lg:leading-[1.5]">{reference}</p>}
+					<div class="scripture font-garamond text-[21px] font-medium leading-8 text-black lg:text-[28px] lg:leading-[1.5]" set:html={scripture} />
+				</div>
+			</div>
+		)
+	}
+
+	{
+		commentary && (
+			<div class="flex flex-col gap-3.5 lg:gap-7">
+				<h3 class={labelClass}>{labels.commentary}</h3>
+				<div class={devotionText} set:html={commentary} />
+			</div>
+		)
+	}
+
+	{
+		prayer && (
+			<div class="flex flex-col gap-3.5 lg:gap-7">
+				<h3 class={labelClass}>{labels.prayer}</h3>
+				<div
+					class="font-garamond text-[29px] font-bold leading-[37px] text-brick lg:text-[48px] lg:leading-[1.5] [&_p+p]:mt-[0.5em]"
+					set:html={renderDevotionText(prayer)}
+				/>
+			</div>
+		)
+	}
+</section>

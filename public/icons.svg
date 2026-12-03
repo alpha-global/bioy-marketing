@@ -18,6 +18,10 @@
   <symbol id="chevron-right" viewBox="0 0 24 24" fill="none">
     <path d="M9 18L15 12L9 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
   </symbol>
+  <symbol id="pause" viewBox="0 0 24 24" fill="none">
+    <path d="M10 4H6V20H10V4Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+    <path d="M18 4H14V20H18V4Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+  </symbol>
   <symbol id="play" viewBox="0 0 24 24" fill="none">
     <path d="M5 3L19 12L5 21V3Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
   </symbol>

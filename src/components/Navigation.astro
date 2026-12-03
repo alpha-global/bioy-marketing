@@ -19,10 +19,14 @@ function normalize(path: string) {
 	return path;
 }
 
+// Devotion pages (/en/classic/337) count as "Today's reading".
+const devotionPath = new RegExp(`^/${locale}/(classic|express|youth)/\\d+$`);
+
 function isCurrent(href: string) {
 	const current = normalize(pathname);
 	const target = normalize(href);
 	if (target === `/${locale}`) return current === target;
+	if (target === `/${locale}/reading` && devotionPath.test(current)) return true;
 	return current === target || current.startsWith(`${target}/`);
 }
 
