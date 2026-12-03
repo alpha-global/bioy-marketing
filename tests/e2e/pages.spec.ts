@@ -53,7 +53,7 @@ test.describe('devotions', () => {
 	for (const [edition, locales] of Object.entries(editionLocales)) {
 		for (const locale of locales) {
 			test(`${edition} today for ${locale}`, async ({ page }) => {
-				const built = existsSync(`dist/${locale}/${edition}/${today}/index.html`);
+				const built = existsSync(`build/${locale}/${edition}/${today}/index.html`);
 				test.skip(!built, `The content API has no ${edition} day ${today} in ${locale}`);
 
 				const response = await page.goto(`/${locale}/${edition}/${today}`);

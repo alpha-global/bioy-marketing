@@ -1,5 +1,6 @@
 # build output
 dist/
+build/
 
 # local holding area for assets not yet in use
 tmp/

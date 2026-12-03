@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "build:full": "CLEAN_SLATE=true astro build",
+    "production": "astro build",
     "preview": "astro preview",
     "astro": "astro",
     "cms": "npx decap-server",

@@ -8,6 +8,7 @@ import legacyRedirects from './src/data/legacy-redirects.json' with { type: 'jso
 // https://astro.build/config
 export default defineConfig({
   site: 'https://bible.alpha.org',
+  outDir: 'build',
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'ar', 'de', 'es', 'fr', 'hi', 'id', 'it', 'th', 'vi', 'zh'],

@@ -18,9 +18,9 @@ CI (`.github/workflows/checks.yml`) runs all of these on every pull request.
 | `npm run test:e2e` | After a build: pages load without errors, internal links work, today's devotions, keyboard use, and WCAG 2.2 AA with axe (`tests/e2e`) |
 | `npm run test:visual` | After a build: screenshots of the key pages, in Playwright's Linux image (needs Docker). `npm run test:visual:update` accepts changes |
 
-`npm test` runs the unit, build and browser tests. The browser tests serve `dist/` with `tests/serve.mjs`, which behaves like the storage bucket the site is deployed to.
+`npm test` runs the unit, build and browser tests. The browser tests serve `build/` with `tests/serve.mjs`, which behaves like the storage bucket the site is deployed to.
 
-Deploy with gzip on upload (`gsutil -m cp -r -z html,css,js,svg,xml,json,txt dist/* gs://…`): the bucket only serves files compressed if they were uploaded that way.
+Deploy with gzip on upload (`gsutil -m cp -r -z html,css,js,svg,xml,json,txt build/* gs://…`): the bucket only serves files compressed if they were uploaded that way.
 
 ## 🚀 Project Structure
 
@@ -52,7 +52,7 @@ All commands are run from the root of the project, from a terminal:
 | :------------------------ | :----------------------------------------------- |
 | `npm install`             | Installs dependencies                            |
 | `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run build`           | Build your production site to `./build/`         |
 | `npm run preview`         | Preview your build locally, before deploying     |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |

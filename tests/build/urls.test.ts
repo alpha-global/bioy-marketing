@@ -3,13 +3,13 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { editionLocales } from '../../src/data/devotions';
 
-const dist = path.resolve('dist');
-const read = (file: string) => readFileSync(path.join(dist, file), 'utf8');
+const build = path.resolve('build');
+const read = (file: string) => readFileSync(path.join(build, file), 'utf8');
 
 function builtFile(url: string): string | undefined {
 	const clean = decodeURI(url).replace(/^\//, '').replace(/\/$/, '');
 	const candidates = clean ? [`${clean}/index.html`, `${clean}.html`, clean] : ['index.html'];
-	return candidates.find((candidate) => existsSync(path.join(dist, candidate)));
+	return candidates.find((candidate) => existsSync(path.join(build, candidate)));
 }
 
 const legacyUrls = readFileSync(path.resolve('tests/fixtures/legacy-urls.txt'), 'utf8')
@@ -19,7 +19,7 @@ const legacyUrls = readFileSync(path.resolve('tests/fixtures/legacy-urls.txt'), 
 describe('old site URLs', () => {
 	it.each(legacyUrls)('%s still answers', (url) => {
 		const file = builtFile(url);
-		expect(file, `${url} has no page or redirect in dist/`).toBeDefined();
+		expect(file, `${url} has no page or redirect in build/`).toBeDefined();
 
 		const target = read(file!).match(/<meta http-equiv="refresh" content="\d+;url=([^"]+)"/)?.[1];
 		if (target) {
