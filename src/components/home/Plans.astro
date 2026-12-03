@@ -47,10 +47,19 @@ const photos: ImageMetadata[] = [plan365, planThemed];
 			</div>
 			<div class="flex flex-col items-start gap-[18px] lg:gap-[58px]">
 				<p class="max-w-[534px] font-jakarta text-base font-medium leading-[26px] lg:text-body-large">{body}</p>
-				<Button href="#plans" variant="outline-blue" arrow uppercase>{cta}</Button>
+				<Button href={localeHref(locale, '/plans')} variant="outline-blue" arrow uppercase>{cta}</Button>
 			</div>
 		</div>
-		<div class="flex w-full flex-col gap-[18px] lg:flex-1 lg:flex-row lg:justify-end lg:gap-[15px]">
+		<!--
+			Desktop: clicking the group (but not its buttons) switches which card is larger; the other
+			shrinks to 90%, as in the spec's two compact variants. Both start the same size, and the
+			first click enlarges the second card. 300ms ease-out both ways.
+		-->
+		<div
+			class="group/plans flex w-full flex-col gap-[18px] lg:flex-1 lg:cursor-pointer lg:flex-row lg:justify-end lg:gap-[15px]"
+			data-plan-group
+			data-large="none"
+		>
 			{
 				cards.slice(0, photos.length).map((card, index) => (
 					<PlanCard
@@ -61,10 +70,23 @@ const photos: ImageMetadata[] = [plan365, planThemed];
 						body={card.body}
 						actionLabel={card.actionLabel}
 						actionHref={localeHref(locale, card.actionHref)}
-						class="lg:w-[322px]"
+						class:list={[
+							'lg:w-[322px] lg:transition-[scale] lg:duration-300 lg:ease-out motion-reduce:transition-none',
+							index === 0 ? 'lg:group-data-[large=1]/plans:[scale:0.9]' : 'lg:group-data-[large=0]/plans:[scale:0.9]',
+						]}
 					/>
 				))
 			}
 		</div>
 	</div>
 </section>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-plan-group]').forEach((group) => {
+		group.addEventListener('click', (event) => {
+			if (!window.matchMedia('(width >= 64rem)').matches) return;
+			if ((event.target as Element).closest('a, button')) return;
+			group.dataset.large = group.dataset.large === '1' ? '0' : '1';
+		});
+	});
+</script>

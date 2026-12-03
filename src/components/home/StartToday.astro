@@ -6,6 +6,7 @@ import city from '../../assets/home/gallery-city.jpg';
 import Button from '../Button.astro';
 import Gallery from '../Gallery.astro';
 import Sticker from './Sticker.astro';
+import { localeFromPath, localeHref } from '../../data/locales';
 
 interface Props {
 	eyebrow: string;
@@ -17,6 +18,7 @@ interface Props {
 }
 
 const { eyebrow, heading, italic, body, cta, imageAlts } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
 ---
 
 <section class="relative px-6 py-[50px] lg:px-12 xl:px-28 lg:py-[100px]">
@@ -39,7 +41,7 @@ const { eyebrow, heading, italic, body, cta, imageAlts } = Astro.props;
 				<div class="flex flex-col gap-[26px] font-jakarta text-base font-medium leading-[26px] text-brick lg:gap-[33px] lg:text-body-large">
 					{body.map((paragraph) => <p>{paragraph}</p>)}
 				</div>
-				<Button href="#plans" arrow uppercase>{cta}</Button>
+				<Button href={localeHref(locale, '/plans')} arrow uppercase>{cta}</Button>
 			</div>
 		</div>
 

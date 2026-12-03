@@ -10,22 +10,24 @@ interface Props {
 
 const { images, imageAlts, class: className } = Astro.props;
 
+// Each photo grows in place to its spec size (Figma frame sizes) on hover or when pressed.
 const slots = [
 	{
 		class:
-			'col-start-1 row-start-1 lg:h-[320px] lg:self-end lg:hover:h-[342px] lg:hover:w-[315px] lg:aria-pressed:h-[342px] lg:aria-pressed:w-[315px]',
+			// Upper left grows instantly, as in the spec; the others animate.
+			'col-start-1 row-start-1 lg:h-[320px] lg:self-end lg:transition-none lg:hover:h-[342px] lg:hover:w-[314px] lg:aria-pressed:h-[342px] lg:aria-pressed:w-[314px]',
 	},
 	{
 		class:
-			'col-start-2 row-span-2 row-start-1 lg:row-span-1 lg:h-[390px] lg:self-end lg:hover:h-[417px] lg:hover:w-[315px] lg:aria-pressed:h-[417px] lg:aria-pressed:w-[315px]',
+			'col-start-2 row-span-2 row-start-1 lg:row-span-1 lg:h-[390px] lg:self-end lg:hover:h-[432px] lg:hover:w-[326px] lg:aria-pressed:h-[432px] lg:aria-pressed:w-[326px]',
 	},
 	{
 		class:
-			'col-start-1 row-span-2 row-start-2 lg:row-span-1 lg:h-[406px] lg:self-start lg:hover:h-[434px] lg:hover:w-[315px] lg:aria-pressed:h-[434px] lg:aria-pressed:w-[315px]',
+			'col-start-1 row-span-2 row-start-2 lg:row-span-1 lg:h-[406px] lg:self-start lg:hover:h-[468px] lg:hover:w-[339px] lg:aria-pressed:h-[468px] lg:aria-pressed:w-[339px]',
 	},
 	{
 		class:
-			'col-start-2 row-start-3 lg:row-start-2 lg:h-[320px] lg:self-start lg:hover:h-[342px] lg:hover:w-[315px] lg:aria-pressed:h-[342px] lg:aria-pressed:w-[315px]',
+			'col-start-2 row-start-3 lg:row-start-2 lg:h-[320px] lg:self-start lg:hover:h-[367px] lg:hover:w-[337px] lg:aria-pressed:h-[367px] lg:aria-pressed:w-[337px]',
 	},
 ];
 

@@ -35,12 +35,13 @@ const italic = 'font-instrument text-[31px] italic normal-case tracking-normal l
 				class="absolute inset-0 h-full w-full object-cover lg:inset-auto lg:top-[-66.79%] lg:left-[-9.93%] lg:h-[285.47%] lg:w-[220.04%] lg:max-w-none"
 			/>
 			<div class="absolute inset-0 bg-black/[0.41]" aria-hidden="true"></div>
+			<!-- Hover: the badge grows from nothing to 191x196, turned 30deg (spec "99% positive impact"). -->
 			<Sticker
-				class="-end-5 -top-4 z-10 hidden opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none lg:block"
-				width={123}
-				height={133}
-				rotate={-20}
-				crop={{ width: '574.8%', height: '403%', left: '-237.4%', top: '-302.6%' }}
+				class="-end-[9px] top-[63px] z-10 hidden transition-[translate,scale] duration-300 ease-out [scale:0] [translate:-132px_7px] group-hover:[scale:1] group-hover:[translate:0_0] motion-reduce:transition-none lg:block"
+				width={191}
+				height={196}
+				rotate={-30}
+				crop={{ width: '574.6%', height: '423%', left: '-237.5%', top: '-318.9%' }}
 			/>
 			<div class="relative flex flex-col gap-1.5 lg:gap-0">
 				<p class="font-instrument text-[98px] italic leading-[96px] lg:flex lg:h-[317px] lg:items-center lg:text-[216px] lg:leading-[1.18]">
@@ -56,15 +57,23 @@ const italic = 'font-instrument text-[31px] italic normal-case tracking-normal l
 			</div>
 		</article>
 
-		<article class="flex flex-col gap-3 rounded-xl bg-blue p-5 text-brick lg:h-[404px] lg:justify-between lg:rounded-3xl lg:p-7">
-			<p class="font-oswald text-[26px] font-bold uppercase leading-8 lg:text-[55px] lg:leading-none lg:tracking-[-0.06em]">
+		<article class="group relative flex flex-col gap-3 overflow-hidden rounded-xl bg-blue p-5 text-brick lg:h-[404px] lg:justify-between lg:rounded-3xl lg:p-7">
+			<p class="relative font-oswald text-[26px] font-bold uppercase leading-8 lg:text-[55px] lg:leading-none lg:tracking-[-0.06em]">
 				“{props.quote}”
 			</p>
-			<p class="font-jakarta text-sm font-medium leading-[21px] lg:text-body">{props.attribution}</p>
+			<p class="relative font-jakarta text-sm font-medium leading-[21px] lg:text-body">{props.attribution}</p>
+			<!-- Hover: the heart moves about 70px left and 63px down and turns (spec "Darlene Zschech quote"). -->
+			<Sticker
+				class="left-[272px] top-[187px] hidden transition-[translate,rotate] duration-300 ease-out group-hover:[translate:-25px_14px] group-hover:[rotate:-30deg] motion-reduce:transition-none lg:block"
+				width={105}
+				height={116}
+				rotate={20.4}
+				crop={{ width: '929.99%', height: '637.87%', left: '-567.5%', top: '-399.5%' }}
+			/>
 		</article>
 
 		<article class="group relative flex flex-col overflow-hidden rounded-xl bg-red p-5 text-neutral lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:h-[594px] lg:items-center lg:gap-4 lg:rounded-3xl lg:p-7">
-			<div class="flex flex-col lg:w-full lg:flex-1 lg:origin-top-left lg:transition-transform lg:duration-300 lg:group-hover:scale-[1.03] motion-reduce:transition-none">
+			<div class="flex flex-col lg:w-full lg:flex-1 lg:origin-top-left lg:transition-[scale,translate] lg:duration-300 lg:ease-out lg:group-hover:[scale:1.065] lg:group-hover:[translate:-3px_0] motion-reduce:transition-none">
 				<p class="font-instrument text-[86px] italic leading-[87px] lg:pt-8 lg:text-[133px] lg:leading-[0.46]">
 					{props.usersFigure}
 				</p>
@@ -78,8 +87,9 @@ const italic = 'font-instrument text-[31px] italic normal-case tracking-normal l
 					{props.usersSince}
 				</p>
 			</div>
+			<!-- Hover: the hand rises about 28px and turns from -20 to 15deg (spec "14.4m users"). -->
 			<Sticker
-				class="relative! hidden shrink-0 transition-[rotate] duration-300 group-hover:[rotate:0deg] motion-reduce:transition-none lg:mb-6 lg:block"
+				class="bottom-[43px] left-[calc(50%-52.5px)] hidden transition-[translate,rotate] duration-300 ease-out group-hover:[translate:0_-28px] group-hover:[rotate:-15deg] motion-reduce:transition-none lg:block"
 				width={105}
 				height={116}
 				rotate={20.4}
@@ -97,7 +107,7 @@ const italic = 'font-instrument text-[31px] italic normal-case tracking-normal l
 				{props.countries}
 			</p>
 			<Sticker
-				class="end-2.5 bottom-[13px] hidden [clip-path:inset(0_0_10px_0)] transition-[rotate] duration-500 group-hover:[rotate:-25deg] motion-reduce:transition-none lg:block"
+				class="end-2.5 bottom-[13px] hidden [clip-path:inset(0_0_10px_0)] transition-[rotate] duration-300 ease-out group-hover:[rotate:-30deg] motion-reduce:transition-none lg:block"
 				width={123}
 				height={121}
 				crop={{ width: '642.43%', height: '493.29%', left: '-542.53%', top: '-165.23%' }}

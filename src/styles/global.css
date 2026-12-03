@@ -85,6 +85,18 @@ html[data-header-ready] [data-site-header] {
 		background-color 300ms ease-out;
 }
 
+/* People who prefer reduced motion get every state change at once, without movement. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	html[data-header-ready] [data-header-group],
 	html[data-header-ready] [data-site-header] {
