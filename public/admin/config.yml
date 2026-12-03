@@ -1,6 +1,6 @@
 backend:
   name: 'git-gateway'
-  branch: 'sco-3505-checks-tests-seo-accessibility-and-performance'
+  branch: 'astro'
 
 i18n:
   structure: 'single_file'
