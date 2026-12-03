@@ -3,6 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import RenameBanner from '../components/RenameBanner.astro';
 import { localeFromPath, type Locale } from '../data/locales';
+import { appStores } from '../data/navigation';
 import '../styles/global.css';
 
 interface Props {
@@ -37,5 +38,16 @@ const locale = localeProp ?? localeFromPath(Astro.url.pathname);
 			<slot />
 			<Footer locale={locale} />
 		</div>
+		<script is:inline define:vars={{ appStores }}>
+			// "Download the app" links go to the homepage's store badges. On a phone, send them
+			// straight to that phone's store instead, as the old Bible in One Year site did.
+			(() => {
+				const agent = navigator.userAgent;
+				const iPadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+				const store = /android/i.test(agent) ? appStores.android : /iPad|iPhone|iPod/.test(agent) || iPadOS ? appStores.ios : null;
+				if (!store) return;
+				for (const link of document.querySelectorAll('a[href$="#download"]')) link.href = store;
+			})();
+		</script>
 	</body>
 </html>

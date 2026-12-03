@@ -1,5 +1,5 @@
 import { getEntry } from 'astro:content';
-import { localized, type Locale } from './locales';
+import { localeHref, localized, type Locale } from './locales';
 
 export const primaryNav = [
 	{ href: '/', key: 'home' },
@@ -54,4 +54,17 @@ export const bibleSocietyCitation = {
 	href: 'https://www.americanbible.org/wp-content/uploads/2025/07/SOTB-2025-07-Final.pdf',
 } as const;
 
-export const appDownloadHref = '#download';
+/** The app's store pages. Same listing as the old Bible in One Year site (bnap/marketing globals.stores). */
+export const appStores = {
+	ios: 'https://apps.apple.com/app/id504133402',
+	android: 'https://play.google.com/store/apps/details?id=com.multipie.bibleinoneyear',
+} as const;
+
+/**
+ * Where "Download the app" points before any script runs: the homepage's download band,
+ * which shows both store badges. On phones, a script in Layout.astro swaps it for the
+ * phone's own store.
+ */
+export function appDownloadHref(locale: Locale): string {
+	return `${localeHref(locale, '/')}#download`;
+}

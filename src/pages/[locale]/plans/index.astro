@@ -83,7 +83,7 @@ const href = (value: string | null | undefined) => localeHref(locale, value || '
 			image={thirtyDaysPhoto}
 			imageAlt={thirtyDays.imageAlt ?? ''}
 			actions={[
-				{ label: actions.download, href: appDownloadHref, primary: true },
+				{ label: actions.download, href: appDownloadHref(locale), primary: true },
 				{ label: actions.readNow, href: href(thirtyDays.readHref) },
 				{ label: actions.buyBook, href: href(thirtyDays.bookHref) },
 				{ label: actions.youVersion, href: href(thirtyDays.youVersionHref) },
@@ -99,7 +99,7 @@ const href = (value: string | null | undefined) => localeHref(locale, value || '
 			image={themedPhoto}
 			imageAlt={themed.imageAlt ?? ''}
 			actions={[
-				{ label: actions.download, href: appDownloadHref, primary: true },
+				{ label: actions.download, href: appDownloadHref(locale), primary: true },
 				{ label: actions.readOnline, href: href(themed.readHref) },
 				{ label: actions.youVersion, href: href(themed.youVersionHref) },
 			]}
@@ -110,7 +110,7 @@ const href = (value: string | null | undefined) => localeHref(locale, value || '
 			heading={yearly.heading ?? ''}
 			italic={yearly.italic ?? ''}
 			points={yearly.points ?? []}
-			action={{ label: actions.download, href: appDownloadHref }}
+			action={{ label: actions.download, href: appDownloadHref(locale) }}
 			editions={editions}
 		/>
 	</div>

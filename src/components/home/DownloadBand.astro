@@ -1,8 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import photo from '../../assets/home/download-app.jpg';
-import Button from '../Button.astro';
-import { appDownloadHref } from '../../data/navigation';
+import AppStoreBadge from '../../assets/stores/app-store.svg';
+import GooglePlayBadge from '../../assets/stores/google-play.svg';
+import { appStores } from '../../data/navigation';
 
 interface Props {
 	eyebrow: string;
@@ -33,15 +34,19 @@ const { eyebrow, heading, italic, body, cta, imageAlt } = Astro.props;
 				</h2>
 			</div>
 			<p class="max-w-[534px] font-jakarta text-base font-medium leading-[26px] text-brick lg:text-body-large">{body}</p>
-			<Button
-				href={appDownloadHref}
-				variant="outline-maroon"
-				arrow
-				uppercase
-				class="lg:border-neutral lg:text-neutral"
-			>
-				{cta}
-			</Button>
+			<!-- Every "Download the app" button on the site lands here, so this is where the stores are. -->
+			<ul class="flex flex-wrap items-center gap-3 lg:gap-4" aria-label={cta}>
+				<li>
+					<a href={appStores.ios} class="block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red" rel="noopener" target="_blank">
+						<AppStoreBadge class="h-11 w-auto lg:h-[55px]" role="img" aria-label="App Store" />
+					</a>
+				</li>
+				<li>
+					<a href={appStores.android} class="block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red" rel="noopener" target="_blank">
+						<GooglePlayBadge class="h-11 w-auto lg:h-[55px]" role="img" aria-label="Google Play" />
+					</a>
+				</li>
+			</ul>
 		</div>
 		<Image
 			src={photo}

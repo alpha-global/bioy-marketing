@@ -24,7 +24,7 @@ const labels = await navigationLabels(locale);
 	<div class="grid grid-cols-2 gap-x-3.5 gap-y-5 lg:grid-cols-3 lg:gap-12">
 		<div class="col-span-2 flex items-center justify-between lg:col-span-1 lg:h-[308px] lg:flex-col lg:items-start">
 			<Logo id={`footer-logo-${locale}`} class="text-neutral" />
-			<Button href={appDownloadHref} variant="outline-neutral" uppercase>{labels.downloadApp}</Button>
+			<Button href={appDownloadHref(locale)} variant="outline-neutral" uppercase>{labels.downloadApp}</Button>
 		</div>
 		{
 			footerColumns.map((column) => (

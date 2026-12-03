@@ -41,7 +41,7 @@ const labels = await navigationLabels(locale);
 		>
 			<Navigation variant="desktop" tone={overlay ? 'overlay' : 'default'} locale={locale} />
 			<LanguageSwitcher tone={overlay ? 'overlay' : 'default'} locale={locale} />
-			<Button href={appDownloadHref} arrow uppercase>{labels.downloadApp}</Button>
+			<Button href={appDownloadHref(locale)} arrow uppercase>{labels.downloadApp}</Button>
 		</div>
 
 		<div
@@ -49,7 +49,7 @@ const labels = await navigationLabels(locale);
 			data-header-group="compact"
 		>
 			<LanguageSwitcher compact locale={locale} />
-			<Button href={appDownloadHref} variant="solid-red" class="whitespace-nowrap header-snug:px-3.5 header-tight:px-2.5">
+			<Button href={appDownloadHref(locale)} variant="solid-red" class="whitespace-nowrap header-snug:px-3.5 header-tight:px-2.5">
 				<span class="header-tight:hidden">{labels.downloadNow}</span>
 				<span class="hidden header-tight:inline">{labels.download}</span>
 			</Button>
