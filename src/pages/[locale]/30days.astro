@@ -1,5 +1,11 @@
 ---
 import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import hero from '../../assets/thirty-days/30days-hero.jpg';
+import overviewImage from '../../assets/thirty-days/30daysoverview.jpg';
+import promo1 from '../../assets/thirty-days/30promo1.jpg';
+import promo2 from '../../assets/thirty-days/30promo2.jpg';
+import promo3 from '../../assets/thirty-days/30promo3.jpg';
 import Button from '../../components/Button.astro';
 import Layout from '../../layouts/Layout.astro';
 import { localePaths, localized, type Locale } from '../../data/locales';
@@ -23,9 +29,7 @@ const youTube = copy?.youTube ?? 'YouTube';
 const shareHeading = copy?.shareHeading ?? '';
 const shareBody = copy?.shareBody ?? '';
 const download = copy?.download ?? '';
-const hero = '/assets/img/30days-hero.jpg';
-const overviewImage = '/assets/img/30daysoverview.jpg';
-const promos = ['/assets/img/30promo1.jpg', '/assets/img/30promo2.jpg', '/assets/img/30promo3.jpg'];
+const promos = [promo1, promo2, promo3];
 const title = `${heading} ${italic}`.trim();
 ---
 
@@ -47,13 +51,27 @@ const title = `${heading} ${italic}`.trim();
 					<Button href={copy?.youTubeHref ?? undefined} variant="outline-black" arrow uppercase>{youTube}</Button>
 				</div>
 			</div>
-			<img class="w-full rounded-3xl object-cover lg:max-w-[520px]" src={hero} alt={copy?.heroAlt ?? ''} />
+			<Image
+				class="w-full rounded-3xl object-cover lg:max-w-[520px]"
+				src={hero}
+				alt={copy?.heroAlt ?? ''}
+				widths={[400, 800, 1040]}
+				sizes="(min-width: 64rem) 520px, 100vw"
+				loading="eager"
+				fetchpriority="high"
+			/>
 		</div>
 	</section>
 
 	<section class="px-6 py-[50px] lg:px-12 lg:py-20 xl:px-28">
 		<div class="desktop-fit mx-auto flex w-full max-w-page flex-col gap-8 lg:flex-row lg:items-center lg:gap-16">
-			<img class="w-full rounded-3xl object-cover lg:w-1/2" src={overviewImage} alt={copy?.overviewAlt ?? ''} />
+			<Image
+				class="w-full rounded-3xl object-cover lg:w-1/2"
+				src={overviewImage}
+				alt={copy?.overviewAlt ?? ''}
+				widths={[400, 800, 1200]}
+				sizes="(min-width: 64rem) 50vw, 100vw"
+			/>
 			<div class="flex flex-col gap-6 lg:w-1/2">
 				{
 					overview.map((paragraph) => (
@@ -84,7 +102,13 @@ const title = `${heading} ${italic}`.trim();
 			<div class="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:gap-4">
 				{
 					promos.map((src) => (
-						<img class="aspect-square w-full rounded-3xl object-cover" src={src} alt={copy?.shareAlt ?? ''} />
+						<Image
+							class="aspect-square w-full rounded-3xl object-cover"
+							src={src}
+							alt={copy?.shareAlt ?? ''}
+							widths={[400, 800]}
+							sizes="(min-width: 40rem) 33vw, 100vw"
+						/>
 					))
 				}
 			</div>

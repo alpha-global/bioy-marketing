@@ -11,10 +11,11 @@
 	--color-pinks: #fba5e4;
 	--color-dark-gray: #333333;
 
-	--font-garamond: "EB Garamond", serif;
-	--font-oswald: "Oswald", sans-serif;
-	--font-jakarta: "Plus Jakarta Sans", sans-serif;
-	--font-instrument: "Instrument Serif", serif;
+	/* Self-hosted through Astro's fonts (astro.config.mjs, <Fonts /> in the page head). */
+	--font-garamond: var(--font-garamond-src);
+	--font-oswald: var(--font-oswald-src);
+	--font-jakarta: var(--font-jakarta-src);
+	--font-instrument: var(--font-instrument-src);
 
 	--spacing-page: 1440px;
 	--spacing-content: 840px;

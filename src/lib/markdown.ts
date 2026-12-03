@@ -25,9 +25,10 @@ export function renderDevotionText(value: string | null | undefined): string {
 // - a line starting with | is a line of poetry (one | per level of indent), ending in a hard break.
 // The design sets passages as running prose, so verse numbers stay inline at text size and poetry
 // lines flow on as ordinary text.
+// Passage headings sit under the "Bible" label's h3, so they are all h4.
 const scriptureMarked = new Marked({
 	walkTokens(token: Token) {
-		if (token.type === 'heading') token.depth = Math.min(token.depth + 2, 6);
+		if (token.type === 'heading') token.depth = 4;
 	},
 	renderer: {
 		codespan({ text }) {

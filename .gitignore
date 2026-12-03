@@ -28,3 +28,8 @@ pnpm-debug.log*
 
 # content API cache (devotions)
 .cache/
+
+# Test output
+test-results/
+playwright-report/
+tests/e2e/__screenshots__/**

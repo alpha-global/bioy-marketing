@@ -23,9 +23,8 @@ function hrefFor(next: Locale) {
 			tone === 'overlay' ? 'border-neutral text-neutral' : 'border-black text-black',
 			compact && 'min-h-11 header-snug:px-3.5 header-tight:px-2.5',
 		]}
-		aria-label="Language"
 	>
-		{locale}
+		<span class="sr-only">Language: </span>{locale}
 	</summary>
 	<ul
 		class:list={[

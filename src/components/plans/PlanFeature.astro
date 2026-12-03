@@ -38,12 +38,13 @@ const tones = {
 		primary: 'bg-red text-neutral max-lg:border-red lg:bg-transparent',
 		secondary: 'text-[#fcebff] lg:text-neutral',
 	},
+	// Contrast: cream and red on blue fail WCAG AA (1.65 and 2.73), so desktop keeps the phone colours.
 	blue: {
 		section: 'bg-blue',
-		eyebrow: 'text-brick lg:text-neutral',
+		eyebrow: 'text-brick',
 		text: 'text-brick',
-		primary: 'text-maroon lg:text-red',
-		secondary: 'text-brick lg:text-neutral',
+		primary: 'text-maroon',
+		secondary: 'text-brick',
 	},
 } as const;
 

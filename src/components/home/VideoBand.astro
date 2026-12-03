@@ -63,11 +63,11 @@ const control =
 					src="/videos/home.mp4"
 					poster={poster.src}
 					aria-label={alt}
-					autoplay
 					muted
 					loop
 					playsinline
-					preload="metadata"
+					preload="none"
+					data-autoplay
 				/>
 				<div class="pointer-events-none absolute inset-0 flex scale-95 items-center justify-center gap-4 opacity-0 transition-[opacity,scale] duration-500 ease-out group-data-[controls]:pointer-events-auto group-data-[controls]:scale-100 group-data-[controls]:opacity-100 group-data-[controls]:duration-300 motion-reduce:transition-opacity [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:scale-100 [@media(hover:none)]:opacity-100">
 					<button type="button" class:list={[control, 'hover:translate-x-1.5 motion-reduce:hover:translate-x-0']} data-video-play aria-label="Pause video">
@@ -102,10 +102,22 @@ const control =
 		const sound = player.querySelector<HTMLButtonElement>('[data-video-sound]');
 		if (!video || !play || !sound) continue;
 
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			video.removeAttribute('autoplay');
-			video.pause();
-		}
+		// The video is 3 MB and sits below the fold: load and play it only when it comes into
+		// view, pause it when it leaves, and never start it for people who prefer less motion.
+		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let pausedByReader = false;
+		new IntersectionObserver(
+			([entry]) => {
+				if (!entry) return;
+				if (entry.isIntersecting && !reduceMotion && !pausedByReader) {
+					video.preload = 'auto';
+					void video.play().catch(() => undefined);
+				} else if (!entry.isIntersecting && !video.paused) {
+					video.pause();
+				}
+			},
+			{ rootMargin: '200px 0px' },
+		).observe(video);
 
 		const show = (button: HTMLElement, icon: string, visible: boolean) =>
 			button.querySelector(`[data-icon-${icon}]`)?.classList.toggle('hidden', !visible);
@@ -140,7 +152,11 @@ const control =
 			if (!player.matches(':hover')) hideControls(700);
 		});
 
-		play.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
+		play.addEventListener('click', () => {
+			pausedByReader = !video.paused;
+			if (video.paused) void video.play();
+			else video.pause();
+		});
 		sound.addEventListener('click', () => {
 			video.muted = !video.muted;
 		});

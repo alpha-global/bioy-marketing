@@ -52,9 +52,8 @@ const iconButton =
 			type="button"
 			data-speed
 			class="min-w-6 shrink-0 font-jakarta text-[14px] font-bold text-black hover:text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-red"
-			aria-label={labels.playbackSpeed}
 		>
-			1x
+			<span class="sr-only">{labels.playbackSpeed}: </span><span data-speed-value>1x</span>
 		</button>
 		<p data-chapter-title class="truncate text-center font-jakarta text-base font-bold leading-6 text-brick lg:text-[20px] lg:leading-[1.18]" aria-live="polite">
 			{title}
@@ -272,7 +271,7 @@ const iconButton =
 			const index = SPEEDS.indexOf(this.audio.playbackRate);
 			const next = SPEEDS[(index + 1) % SPEEDS.length] ?? 1;
 			this.audio.playbackRate = next;
-			button.textContent = `${next}x`;
+			button.querySelector('[data-speed-value]')!.textContent = `${next}x`;
 		}
 
 		currentChapter(): Chapter | undefined {

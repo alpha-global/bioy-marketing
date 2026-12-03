@@ -4,13 +4,13 @@ locale: es
 ---
 We use cookies on our website. By using our website you agree to this Policy and you consent to our use of cookies in accordance with the terms of this Policy.
 
-### About Cookies
+## About Cookies
 
 A cookie is a small file which asks permission to be placed on your computer’s hard drive. Once you agree, the file is added and the cookie helps analyse web traffic or lets you know when you visit a particular site. Cookies allow web applications to respond to you as an individual. The web application can tailor its operations to your needs, likes and dislikes by gathering and remembering information about your preferences.
 
 There are two main kinds of cookies: “session” cookies and “persistent” cookies. Session cookies only last for the duration of users using the website and are deleted from your computer when you close your browser, whereas persistent cookies outlast user sessions and remain stored on your computer until deleted, or until they reach their expiry date.
 
-### Cookies on this Website
+## Cookies on this Website
 
 We use both Session Cookie and Persistent Cookies on this website.
 
@@ -24,7 +24,7 @@ You can read our full online privacy policy [here](https://bibleinoneyear.org/
 
 You can choose to accept or decline cookies. Most web browsers automatically accept cookies, but you can usually modify your browser setting to decline cookies if you prefer. This may prevent you from taking full advantage of the website.
 
-### Third Party Cookies
+## Third Party Cookies
 
 We  also use third party cookies to provide statical analysis of site usage.  We create reports that we use to tune the system and provide a better interface for the end user.
 

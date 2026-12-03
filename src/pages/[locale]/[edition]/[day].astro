@@ -6,23 +6,30 @@ import Reading from '../../../components/devotion/Reading.astro';
 import SectionTag from '../../../components/devotion/SectionTag.astro';
 import { devotionText, referencesText } from '../../../components/devotion/styles';
 import Layout from '../../../layouts/Layout.astro';
-import { dayOfYear, getDevotions, LAST_DAY, type Devotion } from '../../../data/devotions';
+import { dayOfYear, daysInYear, getDevotions, type Devotion } from '../../../data/devotions';
 import { localized, type Locale } from '../../../data/locales';
 import { renderDevotionText } from '../../../lib/markdown';
 
 interface Props {
 	devotion: Devotion;
+	/** Languages this edition has this day in. */
+	alternates: Locale[];
 }
 
 export async function getStaticPaths() {
 	const devotions = await getDevotions();
+	const languages = new Map<string, Locale[]>();
+	for (const { edition, number, locale } of devotions) {
+		const key = `${edition}/${number}`;
+		languages.set(key, [...(languages.get(key) ?? []), locale as Locale]);
+	}
 	return devotions.map((devotion) => ({
 		params: { locale: devotion.locale, edition: devotion.edition, day: String(devotion.number) },
-		props: { devotion },
+		props: { devotion, alternates: languages.get(`${devotion.edition}/${devotion.number}`) ?? [] },
 	}));
 }
 
-const { devotion } = Astro.props;
+const { devotion, alternates } = Astro.props;
 const { bundle, number, edition } = devotion;
 const locale = devotion.locale as Locale;
 
@@ -61,7 +68,7 @@ const title = bundle.title?.trim() || `${label('day', 'Day')} ${number}`;
 const dayHref = (day: number) => `/${locale}/${edition}/${day}`;
 // As before: no link past today, since later days are not published yet.
 const previousHref = number > 1 ? dayHref(number - 1) : undefined;
-const nextHref = number < Math.min(dayOfYear(), LAST_DAY) ? dayHref(number + 1) : undefined;
+const nextHref = number < Math.min(dayOfYear(), daysInYear(new Date().getFullYear())) ? dayHref(number + 1) : undefined;
 
 const readings = [
 	{ id: 'wisdom', title: labels.wisdom, reading: bundle.wisdom },
@@ -80,7 +87,7 @@ const dayButton =
 	'inline-flex min-h-11 items-center justify-center gap-2.5 pointer-events-auto rounded-full border border-blue bg-neutral px-[15px] py-[11px] font-jakarta text-[14px] font-semibold uppercase leading-[19px] text-brick transition-colors hover:bg-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red lg:min-h-0 lg:px-5 lg:py-2.5 lg:leading-normal';
 ---
 
-<Layout title={title} locale={locale}>
+<Layout title={title} locale={locale} alternates={alternates} description={bundle.summary?.replace(/[*_#>`]/g, '').trim() || undefined}>
 	<article>
 		<!-- Title and the day's readings -->
 		<div class="mx-auto flex max-w-content flex-col gap-[18px] px-6 pt-[50px] lg:gap-24 lg:px-0 lg:pt-6">

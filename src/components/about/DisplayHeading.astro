@@ -4,14 +4,17 @@ interface Props {
 	italic: string;
 	headingEnd?: string;
 	size: 'title' | 'display';
+	/** The page's main heading is an h1; section headings are h2. */
+	level?: 1 | 2;
 	class?: string;
 }
 
-const { heading, italic, headingEnd, size, class: className } = Astro.props;
+const { heading, italic, headingEnd, size, level = 2, class: className } = Astro.props;
+const Tag = level === 1 ? 'h1' : 'h2';
 const title = size === 'title';
 ---
 
-<h2
+<Tag
 	class:list={[
 		'font-oswald font-bold uppercase',
 		title
@@ -32,4 +35,4 @@ const title = size === 'title';
 		{italic}
 	</span>
 	{headingEnd && <span class="block">{headingEnd}</span>}
-</h2>
+</Tag>

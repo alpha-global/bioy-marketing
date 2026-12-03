@@ -3,7 +3,7 @@ title: Privacy policy
 locale: th
 ---
 
-### **Introduction**
+## **Introduction**
 
 Welcome to Alpha International’s (AI) privacy notice.
 
@@ -27,9 +27,9 @@ some of the terms used in this privacy notice.
 9. [YOUR LEGAL RIGHTS](https://www.alpha.org/privacy-policy/#9)
 10. [GLOSSARY](https://www.alpha.org/privacy-policy/#10)
 
-### 1. Important information and who we are
+## 1. Important information and who we are
 
-### Purpose of this privacy notice
+## Purpose of this privacy notice
 
 AI works in partnership with four other independent charities that have a shared heritage
 and have come out of Holy Trinity Brompton church.  We refer to the charities collectively
@@ -107,7 +107,7 @@ or share data about you. We do not control these third-party websites and are no
 responsible for their privacy statements. When you leave our website, we encourage you to
 read the privacy notice of every website you visit.
 
-### 2. The data we collect about you
+## 2. The data we collect about you
 
 Personal data, or personal information, means any information about an individual from
 which that person can be identified. It does not include data where the identity has been
@@ -153,7 +153,7 @@ data. We will always make it clear to you when we collect this information and w
 some of our events and services we may also collect information about criminal convictions
 and offences.
 
-### If you fail to provide personal data
+## If you fail to provide personal data
 
 Where we need to collect your personal data to perform the contract we have with you and
 you fail to provide that data when requested, we may not be able to perform the contract
@@ -161,11 +161,11 @@ we have or are trying to enter into with you. In this case, we may have to cance
 tickets to an event or service you have with us but we will notify you if this is the case
 at the time.
 
-### 3. How is your personal data collected?
+## 3. How is your personal data collected?
 
 We use different methods to collect data from and about you which include:
 
-### Direct interactions
+## Direct interactions
 
 We collect your data through the following direction transactions.  This includes personal
 data you provide when you:
@@ -180,7 +180,7 @@ data you provide when you:
 - enter a competition, promotion or survey; or
 - give us some feedback.
 
-### Automated technologies or interactions
+## Automated technologies or interactions
 
 As you interact with our website, we may automatically collect Technical Data about your
 equipment, browsing actions and patterns. We collect this personal data by using cookies,
@@ -193,7 +193,7 @@ parts of this website may become inaccessible or not function properly. For more
 information about the cookies we use, please see our cookies
 page [here](https://alpha.org/alpha-international-cookie-policy).
 
-### 4. How we use your personal data
+## 4. How we use your personal data
 
 We will only use your personal data when the law allows us to. Most commonly, we will use
 your personal data in the following circumstances:
@@ -231,7 +231,7 @@ the specific purpose for which we are using your data. Please
 email *[GDPR@alpha.org](mailto:GDPR@alpha.org)*if you need details about the specific
 legal ground we are relying on to process your personal data.
 
-### Fundraising
+## Fundraising
 
 Where we believe we have a legitimate interest to do so, particularly if you have donated
 to AI, we may conduct profiling and wealth screening to compile information using publicly
@@ -259,7 +259,7 @@ We may use third party agencies as a cost-effective way to undertake wealth scre
 our behalf and share your information with them to the extent required. You will always
 have the right to object to the processing of your information in this way.
 
-### Marketing
+## Marketing
 
 We strive to provide you with choices regarding certain personal data uses, particularly
 around marketing and advertising. You will receive marketing communications from us if you
@@ -271,7 +271,7 @@ emailing *[GDPR@alpha.org](mailto:GDPR@alpha.org)* at any time. Where you opt 
 receiving these marketing messages, this will not apply to personal data provided to us as
 a result of a product purchase, event registration or other financial transactions.
 
-### Change of purpose
+## Change of purpose
 
 We will only use your personal data for the purposes for which we collected it, unless we
 reasonably consider that we need to use it for another reason and that reason is
@@ -285,7 +285,7 @@ will explain the legal basis which allows us to do so.
 Please note that we may process your personal data without your knowledge or consent, in
 compliance with the above rules, where this is required or permitted by law.
 
-### 5. Disclosures of your personal data
+## 5. Disclosures of your personal data
 
 We will share some of your personal data with the parties set out below for the purposes
 mentioned in paragraph 4 above.
@@ -304,7 +304,7 @@ in accordance with the law. We do not allow our third-party service providers to
 personal data for their own purposes and only permit them to process your personal data
 for specified purposes and in accordance with our instructions.
 
-### 6. International transfers
+## 6. International transfers
 
 Some of our external third parties, National Alpha Offices and Fundraising Partners are
 based outside the European Economic Area (**EEA**) so their processing of your personal
@@ -328,7 +328,7 @@ implemented:
 - Please email [GDPR@alpha.org](mailto:GDPR@alpha.org) if you want further information on
   the specific mechanism used by us when transferring your personal data out of the EEA.
 
-### 7. Data security
+## 7. Data security
 
 - We have put in place appropriate security measures to prevent your personal data from
   being accidentally lost, used or accessed in an unauthorised way, altered or disclosed.
@@ -340,9 +340,9 @@ implemented:
   notify you and any applicable regulator of a breach where we are legally required to do
   so.
 
-### 8. Data retention
+## 8. Data retention
 
-### How long will you use my personal data for?
+## How long will you use my personal data for?
 
 - We will only retain your personal data for as long as necessary to fulfil the purposes
   we collected it for, including for the purposes of satisfying any legal, accounting, or
@@ -356,7 +356,7 @@ implemented:
   in our retention policy which you can request from us by
   emailing *[GDPR@alpha.org](mailto:GDPR@alpha.org).*
 
-### 9. Your legal rights
+## 9. Your legal rights
 
 - Under certain circumstances, you have rights under data protection laws in relation to
   your personal data. Please click on the links below to find out more about these rights:
@@ -370,14 +370,14 @@ implemented:
 - If you wish to exercise any of the rights set out above, please
   email [GDPR@alpha.org](mailto:GDPR@alpha.org).
 
-### No fee usually required
+## No fee usually required
 
 - You will not have to pay a fee to access your personal data (or to exercise any of the
   other rights). However, we may charge a reasonable fee if your request is clearly
   unfounded, repetitive or excessive. Alternatively, we may refuse to comply with your
   request in these circumstances.
 
-### What we may need from you
+## What we may need from you
 
 - We may need to request specific information from you to help us confirm your identity
   and ensure your right to access your personal data (or to exercise any of your other
@@ -385,15 +385,15 @@ implemented:
   person who has no right to receive it. We may also contact you to ask you for further
   information in relation to your request to speed up our response.
 
-### Time limit to respond
+## Time limit to respond
 
 - We try to respond to all legitimate requests within one month. Occasionally it may take
   us longer than a month if your request is particularly complex or you have made a number
   of requests. In this case, we will notify you and keep you updated.
 
-### 10. Glossary
+## 10. Glossary
 
-### LAWFUL BASIS
+## LAWFUL BASIS
 
 - **Legitimate Interest** means the interest of our charities in conducting and managing
   our charitable activities to enable us to give you the best church community, events,
@@ -412,14 +412,14 @@ implemented:
   where it is necessary for compliance with a legal or regulatory obligation that we are
   subject to.
 
-### THIRD PARTIES
+## THIRD PARTIES
 
 **_Internal Third Parties:_**
 
 - Other charities in the HTBG acting as joint controllers or processors who provide IT and
   system administration services and undertake leadership reporting.
 
-### Fundraising Partners:
+## Fundraising Partners:
 
 - If you are a major donor to AI or have been identified as a potential major donor and
   reside outside of the UK, we may partner with our related charity in the country where
@@ -430,13 +430,13 @@ implemented:
   charity may be better suited to cultivate a relationship with you. We do not share any
   of your personal data other than for this purpose.
 
-### National Alpha Offices:
+## National Alpha Offices:
 
 - The third party National Alpha Office operating in the country or territory where you
   live, which may be outside the EU. You can find your NAO by using
   this [link](https://www.alpha.org/about/national-offices/).
 
-### External Third Parties:
+## External Third Parties:
 
 - - Service providers acting as processors based in the UK and Canada who provide IT and
     system administration services.
@@ -478,7 +478,7 @@ implemented:
   - Vimeo’s [Privacy Policy](https://vimeo.com/privacy).
   - Zoom’s [Privacy Policy](https://zoom.us/privacy) and [Privacy Shield Notice.](https://www.privacyshield.gov/participant?id=a2zt0000000TNkCAAW&status=Active)
 
-### YOUR LEGAL RIGHTS
+## YOUR LEGAL RIGHTS
 
 You have the right to:
 
@@ -527,7 +527,7 @@ you withdraw your consent. If you withdraw your consent, we may not be able to p
 certain products or services to you. We will advise you if this is the case at the time
 you withdraw your consent.
 
-### Disclaimer
+## Disclaimer
 
 The content on this website is provided for your personal and private non-commercial use
 only.  You may not copy, reproduce, distribute, transmit, broadcast, display, sell,

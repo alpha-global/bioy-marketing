@@ -4,13 +4,13 @@ locale: fr
 ---
 Nous utilisons des cookies sur notre site Web. En utilisant notre site Web, vous acceptez cette politique et vous consentez à notre utilisation des cookies conformément aux termes de cette politique.
 
-### À propos des cookies
+## À propos des cookies
 
 Un cookie est un petit fichier qui demande la permission d'être placé sur le disque dur de votre ordinateur. Une fois que vous êtes d'accord, le fichier est ajouté et le cookie permet d'analyser le trafic Web ou vous permet de savoir quand vous visitez un site particulier. Les cookies permettent aux applications Web de vous répondre en tant qu'individu. L'application Web peut adapter ses opérations à vos besoins, vos goûts et vos aversions en rassemblant et en mémorisant des informations sur vos préférences.
 
 Il existe deux principaux types de cookies : les cookies « de session » et les cookies « persistants ». Les cookies de session ne durent que le temps que les utilisateurs utilisent le site Web et sont supprimés de votre ordinateur lorsque vous fermez votre navigateur, tandis que les cookies persistants durent plus longtemps que les sessions utilisateur et restent stockés sur votre ordinateur jusqu'à leur suppression ou jusqu'à ce qu'ils atteignent leur date d'expiration.
 
-### Cookies sur ce site Web
+## Cookies sur ce site Web
 
 Nous utilisons à la fois des cookies de session et des cookies persistants sur ce site Web.
 
@@ -24,7 +24,7 @@ Vous pouvez lire notre politique de confidentialité en ligne complète [ici](
 
 Vous pouvez choisir d'accepter ou de refuser les cookies. La plupart des navigateurs Web acceptent automatiquement les cookies, mais vous pouvez généralement modifier les paramètres de votre navigateur pour refuser les cookies si vous préférez. Cela peut vous empêcher de profiter pleinement du site Web.
 
-### Cookies tiers
+## Cookies tiers
 
 Nous utilisons également des cookies tiers pour fournir une analyse statique de l'utilisation du site. Nous créons des rapports que nous utilisons pour régler le système et fournir une meilleure interface pour l'utilisateur final.
 

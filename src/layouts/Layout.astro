@@ -1,41 +1,92 @@
 ---
+import { getEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Fonts from '../components/Fonts.astro';
 import RenameBanner from '../components/RenameBanner.astro';
-import { localeFromPath, type Locale } from '../data/locales';
+import shareImage from '../assets/share/start-where-you-are.jpg';
+import { localeFromPath, localized, locales, swapLocale, type Locale } from '../data/locales';
 import { appStores } from '../data/navigation';
 import '../styles/global.css';
 
 interface Props {
 	title?: string;
+	/** Search and share summary. Defaults to the site description in Settings. */
+	description?: string;
+	/** Share image. Defaults to the site's share photo. */
+	image?: ImageMetadata;
+	/** The page's own path when this URL is a copy of another one. Defaults to this URL. */
+	canonical?: string;
+	/** Languages this page exists in, at the same path. Defaults to all; false for none. */
+	alternates?: readonly Locale[] | false;
+	noindex?: boolean;
 	overlay?: boolean;
 	locale?: Locale;
 }
 
-const { title = 'BDFA', overlay = false, locale: localeProp } = Astro.props;
+const SITE_NAME = 'Bible Daily From Alpha';
+
+const {
+	title,
+	description: descriptionProp,
+	image = shareImage,
+	canonical: canonicalProp,
+	alternates = locales,
+	noindex = false,
+	overlay = false,
+	locale: localeProp,
+} = Astro.props;
 const locale = localeProp ?? localeFromPath(Astro.url.pathname);
+
+const settings = await getEntry('settings', 'index');
+const description =
+	descriptionProp?.trim() || localized(settings?.data, locale)?.social?.desc?.trim() || settings?.data.en?.social?.desc?.trim() || undefined;
+
+const pageTitle = title && title !== SITE_NAME ? `${title} | ${SITE_NAME}` : SITE_NAME;
+const canonicalPath = canonicalProp ?? Astro.url.pathname;
+const absolute = (pathname: string) => new URL(pathname, Astro.site).href;
+const canonical = absolute(canonicalPath);
+const languageLinks = alternates
+	? [...alternates.map((code) => ({ hreflang: code, href: absolute(swapLocale(canonicalPath, code)) })),
+		...(alternates.includes('en') ? [{ hreflang: 'x-default', href: absolute(swapLocale(canonicalPath, 'en')) }] : [])]
+	: [];
+const share = await getImage({ src: image, width: 1200, format: 'jpg' });
 ---
 
 <!doctype html>
 <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&family=Instrument+Serif:ital@1&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-			rel="stylesheet"
-		/>
+		<Fonts />
 		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
+		<title>{pageTitle}</title>
+		{description && <meta name="description" content={description} />}
+		<meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow'} />
+		<link rel="canonical" href={canonical} />
+		{languageLinks.map((link) => <link rel="alternate" hreflang={link.hreflang} href={link.href} />)}
+		<meta property="og:site_name" content={SITE_NAME} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={pageTitle} />
+		{description && <meta property="og:description" content={description} />}
+		<meta property="og:url" content={canonical} />
+		<meta property="og:locale" content={locale} />
+		<meta property="og:image" content={absolute(share.src)} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={pageTitle} />
+		{description && <meta name="twitter:description" content={description} />}
+		<meta name="twitter:image" content={absolute(share.src)} />
 	</head>
 	<body>
 		<RenameBanner locale={locale} />
 		<div class="relative">
 			<Header overlay={overlay} locale={locale} />
-			<slot />
+			<main id="main">
+				<slot />
+			</main>
 			<Footer locale={locale} />
 		</div>
 		<script is:inline define:vars={{ appStores }}>

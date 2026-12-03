@@ -6,7 +6,8 @@ export const primaryNav = [
 	{ href: '/reading', key: 'reading' },
 	{ href: '/plans', key: 'plans' },
 	{ href: '/about', key: 'about' },
-	{ href: '/support', key: 'support' },
+	// The FAQs page is labelled Support in the menus.
+	{ href: '/faqs', key: 'support' },
 	{ href: '/share', key: 'share' },
 	{ href: '/donate', key: 'donate' },
 ] as const;

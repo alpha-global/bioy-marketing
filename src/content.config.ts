@@ -518,7 +518,7 @@ function byLocale<T extends z.ZodType>(schema: T) {
 	});
 }
 
-function singleton(base: string, schema: z.ZodType) {
+function singleton<T extends z.ZodType>(base: string, schema: T) {
 	return defineCollection({
 		loader: glob({ pattern: 'index.json', base }),
 		schema: byLocale(schema),

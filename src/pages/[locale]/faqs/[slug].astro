@@ -12,5 +12,5 @@ export async function getStaticPaths() {
 }
 
 const { locale, slug } = Astro.params;
-return Astro.redirect(`/${locale}/support/#${slug}`);
+return Astro.redirect(`/${locale}/faqs/#${encodeURIComponent(slug)}`);
 ---

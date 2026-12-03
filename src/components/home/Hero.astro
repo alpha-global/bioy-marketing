@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import heroPhoto from '../../assets/home/gallery-hands.jpg';
 import Button from '../Button.astro';
 import Sticker from './Sticker.astro';
@@ -16,14 +16,16 @@ const { title, italic, cta, imageAlt } = Astro.props;
 
 <div class="relative">
 	<section class="relative isolate flex h-[500px] items-center justify-center overflow-hidden px-6 lg:h-[844px]">
-		<Image
+		<Picture
 			src={heroPhoto}
+			formats={['avif', 'webp']}
 			alt={imageAlt}
 			widths={[780, 1440, 2000, 2732]}
 			sizes="(min-width: 1024px) 2732px, 100vw"
 			loading="eager"
 			fetchpriority="high"
 			class="absolute inset-0 h-full w-full object-cover lg:inset-auto lg:top-[-1638px] lg:left-[calc(50%-2092px)] lg:h-auto lg:w-[3543px] lg:max-w-none"
+			pictureAttributes={{ class: 'contents' }}
 		/>
 		<div class="absolute inset-0 bg-black/[0.38]" aria-hidden="true"></div>
 		<div class="relative z-10 flex w-full max-w-[944px] flex-col items-center gap-[18px] text-center text-neutral lg:gap-[41px] header-wide:pt-[144px]">

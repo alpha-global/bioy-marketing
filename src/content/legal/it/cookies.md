@@ -4,13 +4,13 @@ locale: it
 ---
 Utilizziamo i cookie sul nostro sito web. Usando il nostro sito, accetti questa Politica e acconsenti all'utilizzo dei cookie in conformità ai termini della stessa.
 
-### Informazioni sui Cookie
+## Informazioni sui Cookie
 
 Un cookie è un piccolo file che richiede il permesso di essere salvato sul disco rigido del tuo computer. Una volta accettato, il file viene aggiunto e il cookie aiuta ad analizzare il traffico web o a sapere quando visiti un determinato sito. I cookie permettono alle applicazioni web di rispondere alle tue esigenze individuali. L'applicazione può personalizzare le sue operazioni in base alle tue preferenze, raccogliendo e ricordando informazioni sulle tue scelte.
 
 Esistono due tipi principali di cookie: i "cookie di sessione" e i "cookie persistenti". I cookie di sessione durano solo per la durata della visita al sito e vengono eliminati dal computer quando chiudi il browser, mentre i cookie persistenti rimangono memorizzati sul tuo computer fino a che non vengono eliminati o fino alla loro scadenza.
 
-### Cookie su questo sito web
+## Cookie su questo sito web
 
 Su questo sito utilizziamo sia cookie di sessione che cookie persistenti.
 
@@ -24,7 +24,7 @@ Puoi leggere la nostra politica completa sulla privacy online [qui](https://bi
 
 Puoi scegliere se accettare o rifiutare i cookie. La maggior parte dei browser accetta automaticamente i cookie, ma puoi modificare le impostazioni del browser per rifiutarli se lo preferisci. Tuttavia, questo potrebbe impedirti di sfruttare appieno il sito.
 
-### Cookie di terze parti
+## Cookie di terze parti
 
 Utilizziamo anche cookie di terze parti per analizzare statisticamente l'uso del sito. Creiamo report che ci aiutano a ottimizzare il sistema e a offrire un'interfaccia migliore all'utente finale.
 

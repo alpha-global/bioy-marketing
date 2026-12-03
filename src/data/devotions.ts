@@ -18,8 +18,45 @@ export const editionLocales = {
 export type Edition = keyof typeof editionLocales;
 export const editions = Object.keys(editionLocales) as Edition[];
 
-/** The most days any edition has (a leap year). */
-export const LAST_DAY = 366;
+/** The content API's number for 29 February, which it keeps after the year's 365 days. */
+const API_LEAP_DAY = 366;
+/** 29 February is day 60 of a leap year. */
+const LEAP_DAY = 60;
+
+export function isLeapYear(year: number): boolean {
+	return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+}
+
+/** How many days a year has. */
+export function daysInYear(year: number): number {
+	return isLeapYear(year) ? 366 : 365;
+}
+
+/**
+ * Which API days to fetch for calendar days `from` to `to`.
+ * The API numbers days as if every year had 365, plus 29 February as day 366. In a leap
+ * year, calendar day 60 is the API's day 366 and every later day is one behind, as on the
+ * old site (bnap/marketing src/_data/cms.js injectLeapYear).
+ */
+export function apiDays(from: number, to: number, leap: boolean): { range?: { from: number; to: number }; leapDay: boolean } {
+	if (!leap) {
+		const last = Math.min(to, 365);
+		return { range: from <= last ? { from, to: last } : undefined, leapDay: false };
+	}
+	const apiFrom = from > LEAP_DAY ? from - 1 : from;
+	const apiTo = to >= LEAP_DAY ? to - 1 : to;
+	return {
+		range: apiFrom <= apiTo ? { from: apiFrom, to: apiTo } : undefined,
+		leapDay: from <= LEAP_DAY && to >= LEAP_DAY,
+	};
+}
+
+/** The calendar day an API day falls on in a year (the inverse of apiDays). */
+export function calendarDay(apiDay: number, leap: boolean): number {
+	if (!leap) return apiDay;
+	if (apiDay === API_LEAP_DAY) return LEAP_DAY;
+	return apiDay >= LEAP_DAY ? apiDay + 1 : apiDay;
+}
 
 export interface Passage {
 	reference?: string | null;
@@ -76,15 +113,19 @@ export function dayOfYear(date = new Date()): number {
  * - CLEAN_SLATE=true: every day.
  * - START_DAY and END_DAY: that range, inclusive. Wins over both.
  */
-export function buildDayRange(env: Record<string, string | undefined> = process.env): { from: number; to: number } {
+export function buildDayRange(
+	env: Record<string, string | undefined> = process.env,
+	now = new Date(),
+): { from: number; to: number } {
+	const lastDay = daysInYear(now.getFullYear());
 	const start = Number(env.START_DAY);
 	const end = Number(env.END_DAY);
 	if (Number.isInteger(start) && Number.isInteger(end) && start >= 1 && end >= start) {
-		return { from: start, to: Math.min(end, LAST_DAY) };
+		return { from: start, to: Math.min(end, lastDay) };
 	}
-	if (env.CLEAN_SLATE === 'true' || env.CLEAN_SLATE === '1') return { from: 1, to: LAST_DAY };
+	if (env.CLEAN_SLATE === 'true' || env.CLEAN_SLATE === '1') return { from: 1, to: lastDay };
 
-	const today = dayOfYear();
+	const today = dayOfYear(now);
 	return today < 11 ? { from: 1, to: 10 } : { from: today - 5, to: today };
 }
 
@@ -161,10 +202,17 @@ let allDevotions: Promise<Devotion[]> | undefined;
 export function getDevotions(): Promise<Devotion[]> {
 	allDevotions ??= (async () => {
 		const { from, to } = buildDayRange();
+		const leap = isLeapYear(new Date().getFullYear());
+		const { range, leapDay } = apiDays(from, to, leap);
 		const requests = editions.flatMap((edition) =>
-			editionLocales[edition].map((locale) => fetchDevotionRange(edition, locale, from, to)),
+			editionLocales[edition].flatMap((locale) => [
+				range ? fetchDevotionRange(edition, locale, range.from, range.to) : Promise.resolve([]),
+				leapDay ? fetchDevotionRange(edition, locale, API_LEAP_DAY, API_LEAP_DAY) : Promise.resolve([]),
+			]),
 		);
-		const devotions = (await Promise.all(requests)).flat();
+		const devotions = (await Promise.all(requests))
+			.flat()
+			.map((devotion) => ({ ...devotion, number: calendarDay(devotion.number, leap) }));
 		console.info(`[devotions] days ${from}–${to}: ${devotions.length} devotions`);
 		return devotions;
 	})();

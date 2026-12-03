@@ -45,7 +45,8 @@ const title = `${heading} ${italic}`.trim() || 'Share';
 					<p class="font-oswald text-[15px] font-bold uppercase leading-5 tracking-[-0.01em] text-brick lg:text-[30px] lg:leading-none lg:tracking-[-0.08em]">
 						{eyebrow}
 					</p>
-					<h1 class="flex flex-col text-maroon lg:text-neutral">
+					<!-- Contrast: cream and red on blue fail WCAG AA (1.65 and 2.73), so desktop keeps the phone colours. -->
+					<h1 class="flex flex-col text-maroon">
 						<span class="font-oswald text-[56px] font-bold uppercase leading-[60px] tracking-[-0.06em] lg:text-[80px] lg:leading-none lg:tracking-[-0.08em]">
 							{heading}
 						</span>
@@ -55,7 +56,7 @@ const title = `${heading} ${italic}`.trim() || 'Share';
 					</h1>
 				</div>
 				<div class="flex flex-col items-start gap-[18px] lg:gap-[58px]">
-					<p class="font-jakarta text-base font-medium leading-[26px] text-brick lg:text-body-large lg:text-neutral">
+					<p class="font-jakarta text-base font-medium leading-[26px] text-brick lg:text-body-large">
 						{body}
 					</p>
 					{
@@ -70,7 +71,7 @@ const title = `${heading} ${italic}`.trim() || 'Share';
 												</Button>
 											</div>
 											<div class="hidden lg:block">
-												<Button href={item.link ?? undefined} variant="outline-neutral" arrow uppercase>
+												<Button href={item.link ?? undefined} variant="outline-maroon" arrow uppercase>
 													{item.text}
 												</Button>
 											</div>

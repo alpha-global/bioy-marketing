@@ -1,32 +1,10 @@
 ---
-import { getEntry } from 'astro:content';
-import Eyebrow from '../../../components/about/Eyebrow.astro';
-import Layout from '../../../layouts/Layout.astro';
-import { localePaths, localized, type Locale } from '../../../data/locales';
+import { localePaths } from '../../../data/locales';
 
 export function getStaticPaths() {
 	return localePaths();
 }
 
-const locale = Astro.params.locale as Locale;
-const [settings, faqs] = await Promise.all([getEntry('settings', 'index'), getEntry('faqs', 'index')]);
-if (!settings || !faqs) throw new Error('Missing support content');
-
-const ticket = localized(settings.data, locale)?.ticket ?? settings.data.en?.ticket;
-const eyebrow = localized(faqs.data, locale)?.eyebrow ?? faqs.data.en?.eyebrow ?? '';
-const title = ticket?.title || 'Support';
-const form = ticket?.form;
-const formHtml = typeof form === 'string' ? form : form?.code;
+const { locale } = Astro.params;
+return Astro.redirect(`/${locale}/faqs/ticket/`);
 ---
-
-<Layout title={title}>
-	<section class="px-6 py-[50px] lg:px-12 lg:py-20 xl:px-28">
-		<div class="desktop-fit mx-auto flex w-full max-w-page flex-col gap-[18px] lg:gap-6">
-			<div class="text-brick"><Eyebrow>{eyebrow}</Eyebrow></div>
-			<h1 class="max-w-[900px] font-oswald text-[34px] font-bold uppercase leading-[40px] tracking-[-0.04em] text-red lg:text-[56px] lg:leading-[60px] lg:tracking-[-0.06em]">
-				{title}
-			</h1>
-			{formHtml && <div class="mt-4 max-w-[840px] [&_iframe]:!h-[900px] [&_iframe]:!w-full" set:html={formHtml} />}
-		</div>
-	</section>
-</Layout>

@@ -1,3 +1,8 @@
+import type { ImageMetadata } from 'astro';
+import endurance from '../assets/plans/endurance.jpg';
+import peace from '../assets/plans/peace.jpg';
+import purpose from '../assets/plans/purpose.jpg';
+import relationship from '../assets/plans/relationship.jpg';
 import type { Locale } from './locales';
 
 /** A themed (topical) reading plan, as the plans API will return it. */
@@ -11,7 +16,8 @@ export interface ThemedPlan {
 	summary: string;
 	href: string;
 	image: {
-		src: string;
+		/** A URL from the plans API, or a bundled photo, which the build resizes. */
+		src: string | ImageMetadata;
 		alt: string;
 		/** CSS object-position for the crop, e.g. "50% 7%". */
 		position?: string;
@@ -33,7 +39,7 @@ const placeholderPlans: ThemedPlan[] = [
 		summary: 'What the Bible says about friendship, family and the people God puts in our lives.',
 		href: '#',
 		image: {
-			src: '/assets/img/plans/relationship.jpg',
+			src: relationship,
 			alt: 'A woman in a red jumper laughing as she reaches into the fridge',
 		},
 		colors: { background: '#325d3e', foreground: '#91f5ad' },
@@ -46,7 +52,7 @@ const placeholderPlans: ThemedPlan[] = [
 		summary: 'Readings on calling, work and finding meaning in everyday life.',
 		href: '#',
 		image: {
-			src: '/assets/img/plans/purpose.jpg',
+			src: purpose,
 			alt: 'A woman in a checked jacket smiling, holding her phone outdoors',
 		},
 		colors: { background: '#fba5e4', foreground: '#9d0000' },
@@ -59,11 +65,12 @@ const placeholderPlans: ThemedPlan[] = [
 		summary: 'Scripture for worried days, and the peace God offers in them.',
 		href: '#',
 		image: {
-			src: '/assets/img/plans/peace.jpg',
+			src: peace,
 			alt: 'A woman lying in bed reading the Bible app on her phone',
 			position: '50% 7%',
 		},
-		colors: { background: '#a059f6', foreground: '#fffeee' },
+		// Darkened from #a059f6 so cream text passes WCAG AA (3.93 → 4.55).
+		colors: { background: '#9648f5', foreground: '#fffeee' },
 	},
 	{
 		id: 'hope-and-endurance',
@@ -73,7 +80,7 @@ const placeholderPlans: ThemedPlan[] = [
 		summary: 'Stories of people who held on to God through hard seasons.',
 		href: '#',
 		image: {
-			src: '/assets/img/plans/endurance.jpg',
+			src: endurance,
 			alt: 'An older man in a cap smiling at his phone, earphones in',
 			position: '50% 7%',
 		},

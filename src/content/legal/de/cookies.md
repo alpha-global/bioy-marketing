@@ -4,13 +4,13 @@ locale: de
 ---
 Wir verwenden Cookies auf unserer Website. Durch die Nutzung unserer Website erklären Sie sich mit dieser Richtlinie einverstanden und stimmen zu, dass wir Cookies in Übereinstimmung mit den Bedingungen dieser Richtlinie verwenden.
 
-### Über Cookies
+## Über Cookies
 
 Ein Cookie ist eine kleine Datei, die um Erlaubnis bittet, auf der Festplatte Ihres Computers gespeichert zu werden. Sobald Sie zustimmen, wird die Datei hinzugefügt und das Cookie hilft bei der Analyse des Webverkehrs oder informiert Sie, wenn Sie eine bestimmte Website besuchen. Cookies ermöglichen es Webanwendungen, auf Sie als Individuum einzugehen. Die Webanwendung kann ihren Betrieb auf Ihre Bedürfnisse, Vorlieben und Abneigungen abstimmen, indem sie Informationen über Ihre Vorlieben sammelt und speichert.
 
 Es gibt zwei Hauptarten von Cookies: "Sitzungscookies" und "dauerhafte Cookies". Sitzungs-Cookies bleiben nur für die Dauer der Nutzung der Website bestehen und werden von Ihrem Computer gelöscht, wenn Sie Ihren Browser schließen, während dauerhafte Cookies die Benutzersitzungen überdauern und auf Ihrem Computer gespeichert bleiben, bis sie gelöscht werden oder ihr Verfallsdatum erreichen.
 
-### Cookies auf dieser Website
+## Cookies auf dieser Website
 
 Wir verwenden auf dieser Website sowohl Sitzungscookies als auch dauerhafte Cookies.
 
@@ -26,7 +26,7 @@ Sie können wählen, ob Sie Cookies akzeptieren oder ablehnen. Die meisten Webbr
 
 
 
-### Cookies von Drittanbietern
+## Cookies von Drittanbietern
 
 Wir verwenden auch Cookies von Drittanbietern, um eine statistische Analyse der Nutzung der Website zu ermöglichen. Wir erstellen Berichte, die wir verwenden, um das System zu optimieren und eine bessere Benutzeroberfläche für den Endbenutzer zu schaffen.
 
