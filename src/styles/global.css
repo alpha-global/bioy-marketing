@@ -119,6 +119,13 @@ html[lang='ar'] {
 
 html[lang='ar'] * {
 	letter-spacing: 0 !important;
+}
+
+/* The language pill shows a Latin code (AR), so keep it on the Latin font and uppercase. */
+html[lang='ar'] summary {
+	font-family: var(--font-jakarta-src), sans-serif;
+}
+html[lang='ar'] :not(summary) {
 	text-transform: none !important;
 }
 

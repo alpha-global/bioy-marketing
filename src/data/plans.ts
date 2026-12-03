@@ -23,6 +23,38 @@ export interface ThemedPlan {
 	};
 }
 
+type PlanText = Pick<ThemedPlan, 'title' | 'italic' | 'summary'> & { alt: string };
+
+// Translated copy for the placeholder plans, keyed by plan id. Locales not listed fall back to English.
+const translations: Partial<Record<Locale, Record<string, PlanText>>> = {
+	ar: {
+		'made-for-relationship': {
+			title: 'خُلقنا لـ',
+			italic: 'العلاقات',
+			summary: 'ما يقوله الكتاب المقدس عن الصداقة والعائلة والأشخاص الذين يضعهم الله في حياتنا.',
+			alt: 'امرأة ترتدي سترة حمراء تضحك وهي تمدّ يدها إلى الثلاجة',
+		},
+		'life-and-purpose': {
+			title: 'الحياة و',
+			italic: 'الهدف',
+			summary: 'قراءات عن الدعوة والعمل وإيجاد المعنى في الحياة اليومية.',
+			alt: 'امرأة ترتدي سترة منقّطة تبتسم وهي تمسك هاتفها في الهواء الطلق',
+		},
+		'anxiety-and-peace': {
+			title: 'القلق و',
+			italic: 'السلام',
+			summary: 'آيات لأيام القلق، والسلام الذي يمنحه الله لنا فيها.',
+			alt: 'امرأة مستلقية في السرير تقرأ تطبيق الكتاب المقدس على هاتفها',
+		},
+		'hope-and-endurance': {
+			title: 'الرجاء و',
+			italic: 'الصبر',
+			summary: 'قصص أشخاص تمسّكوا بالله في مواسم صعبة.',
+			alt: 'رجل مسنّ يرتدي قبعة يبتسم وهو ينظر إلى هاتفه وسمّاعتاه في أذنيه',
+		},
+	},
+};
+
 const placeholderPlans: ThemedPlan[] = [
 	{
 		id: 'made-for-relationship',
@@ -81,6 +113,13 @@ const placeholderPlans: ThemedPlan[] = [
 ];
 
 // TODO(SCO-3500): fetch from the plans API at build time.
-export async function getThemedPlans(_locale: Locale): Promise<ThemedPlan[]> {
-	return placeholderPlans;
+export async function getThemedPlans(locale: Locale): Promise<ThemedPlan[]> {
+	const localized = translations[locale];
+	if (!localized) return placeholderPlans;
+	return placeholderPlans.map((plan) => {
+		const text = localized[plan.id];
+		if (!text) return plan;
+		const { alt, ...copy } = text;
+		return { ...plan, ...copy, image: { ...plan.image, alt } };
+	});
 }
