@@ -212,19 +212,14 @@
         "detailedAnswer": "Die App ermöglicht es, Audio auf zwei verschiedene Arten herunterzuladen: manuell und automatisch.\n\nManuell - Audio kann heruntergeladen werden, indem man an einem Tag nach links wischt und auf das Download-Symbol tippt. Dies bietet ein hohes Maß an Kontrolle darüber, was auf deinem Gerät gespeichert ist. Es wird empfohlen, die Audiodateien manuell zu löschen, sobald du sie nicht mehr benötigst.\n\nAutomatisch - einstellbar im Bereich Einstellungen, kann die App automatisch eine bestimmte Anzahl von Tagen herunterladen, bis zu einem festgelegten Limit. Die App löscht die Audiodatei von deinem Gerät, wenn du sie bis zum Ende anhörst. Die App hört auf, automatisch neue Audiodateien herunterzuladen, wenn das Limit erreicht ist. Das passiert, wenn du viele automatisch heruntergeladene Audiodateien hast, die du dir nur teilweise angehört hast. Um dies zu beheben, leere deine Audio-Downloads: Navigiere zu Menü > Einstellungen > Audio verwalten und wähle das Audio, das du löschen möchtest."
       }
     ],
-    "seeMore": "Mehr anzeigen",
     "submitButton": "Eine Supportanfrage stellen",
     "intro": "Ob du einen Jahresplan suchst oder wissen möchtest, was die Bibel zu bestimmten Themen sagt – du kannst die Bibel in deinem eigenen Tempo entdecken.",
-    "notFoundMessage": "Leider haben wir kein Ergebnis gefunden für ",
     "title": "FAQs",
-    "filter": "Filter",
-    "backButton": "Zurück zu allen häufig gestellten Fragen (FAQs)",
     "categories": {
       "Audio": "Audio",
       "Content": "Inhalt",
       "App": "App"
     },
-    "filterHint": "Wonach suchst du?",
     "eyebrow": "Support",
     "heading": "Häufig gestellte",
     "italic": "Fragen",
@@ -535,19 +530,14 @@
         "shortAnswer": "To accommodate Leap Year (29th February 2024), we introduced an extra day of special Leap Year content on our website. This adjustment effectively shifted our content schedule - making Leap Year content Day 60, pushing the original Day 60 to Day 61, and so forth. If you've been following our plan from 1st January 2024, you'll find everything in its expected place on the website. \n\nHowever, the app's schedule remained unchanged."
       }
     ],
-    "seeMore": "See More",
     "submitButton": "Submit a support request",
     "intro": "Whether you’re looking for a year-long plan or want to know what the Bible says about specific topics, you can explore the Bible at your own pace.",
-    "notFoundMessage": "Sorry, we don’t have any results for",
     "title": "FAQs",
-    "filter": "Filter",
-    "backButton": "Back to all Frequently Asked Questions (FAQs)",
     "categories": {
       "Audio": "Audio",
       "Content": "Content",
       "App": "App"
     },
-    "filterHint": "What are you looking for?",
     "eyebrow": "Support",
     "heading": "Frequently asked",
     "italic": "questions",
@@ -849,19 +839,14 @@
         "detailedAnswer": "Puoi ripristinare l'app e riprendere da dove eri rimasto. Tocca su Menu > Impostazioni > Ripristina App. Segui le istruzioni e poi seleziona il numero del giorno che hai completato l'ultima volta. Il giorno successivo verrà mostrato come Oggi nella vista elenco e tutti i giorni precedenti saranno contrassegnati come completati."
       }
     ],
-    "seeMore": "Mostra altro",
     "submitButton": "Invia una richiesta di supporto",
     "intro": "Che tu stia cercando un piano di un anno o voglia sapere cosa dice la Bibbia su temi specifici, puoi esplorare la Bibbia con i tuoi tempi.",
-    "notFoundMessage": "Ci dispiace, non abbiamo risultati per",
     "title": "FAQs",
-    "filter": "Filter",
-    "backButton": "Torna a tutte le Domande Frequenti (FAQ)",
     "categories": {
       "Audio": "Audio",
       "Content": "Contenuti",
       "App": "App"
     },
-    "filterHint": "Cosa stai cercando?",
     "eyebrow": "Assistenza",
     "heading": "Domande",
     "italic": "frequenti",
@@ -1103,19 +1088,14 @@
         "detailedAnswer": "Que vous ayez repéré une erreur ou que vous souhaitiez proposer une amélioration, vous pouvez le faire ici : [formulaire des suggestions](https://forms.gle/fGBGMsaRHsAh9rs7A). Un grand merci à vous !"
       }
     ],
-    "seeMore": "Voir plus",
     "submitButton": "Soumettre une demande d'assistance",
     "intro": "Que vous cherchiez un plan sur un an ou que vous vouliez savoir ce que la Bible dit sur des sujets précis, vous pouvez explorer la Bible à votre rythme.",
-    "notFoundMessage": "Désolé, nous n'avons aucun résultat",
     "title": "FAQ",
-    "filter": "Filtrer",
-    "backButton": "Retourner à la foire aux questions (FAQ)",
     "categories": {
       "Audio": "Audio",
       "Content": "Contenu",
       "App": "Application"
     },
-    "filterHint": "Que recherchez-vous?",
     "eyebrow": "Assistance",
     "heading": "Questions",
     "italic": "fréquentes",
@@ -1147,19 +1127,14 @@
         "detailedAnswer": ""
       }
     ],
-    "seeMore": "Ver Más",
     "submitButton": "Enviar una solicitud",
     "intro": "Tanto si buscas un plan de un año como si quieres saber qué dice la Biblia sobre temas concretos, puedes explorar la Biblia a tu ritmo.",
-    "notFoundMessage": "Lo sentimos, no tenemos ningún resultado para",
     "title": "Ayuda",
-    "filter": "Filtró",
-    "backButton": "Volver a todas las Preguntas frecuentes (FAQs)",
     "categories": {
       "Audio": "Audio",
       "Content": "Contenido",
       "App": "Aplicación"
     },
-    "filterHint": "¿Qué estás buscando?",
     "eyebrow": "Ayuda",
     "heading": "Preguntas",
     "italic": "frecuentes",
@@ -1179,19 +1154,14 @@
         "detailedAnswer": "Long answer"
       }
     ],
-    "seeMore": "查看更多",
     "submitButton": "提交附加证据",
     "intro": "无论你是在寻找一年读经计划，还是想了解圣经对特定主题的教导，都可以按自己的节奏探索圣经。",
-    "notFoundMessage": "对不起，暂时无法提供答案",
     "title": "帮助",
-    "filter": "过滤器",
-    "backButton": "Back to all Frequently Asked Questions (FAQs) - ZH",
     "categories": {
       "Audio": "声音",
       "Content": "内容",
       "App": "APP"
     },
-    "filterHint": "你在寻找什么？",
     "eyebrow": "支持",
     "heading": "常见",
     "italic": "问题",
@@ -1493,19 +1463,14 @@
         "detailedAnswer": "You can reset the app and resume your place within the app. Tap on Menu > Settings > Reset App. Follow the prompts and then select the day number you last completed. The following day will show as Today in your list view and all previous days will be marked complete."
       }
     ],
-    "seeMore": "See More",
     "submitButton": "Submit a support request",
     "intro": "سواء كنت تبحث عن خطة قراءة لمدة عام أو تريد أن تعرف ما يقوله الكتاب المقدس عن مواضيع محددة، يمكنك استكشاف الكتاب المقدس بالسرعة التي تناسبك.",
-    "notFoundMessage": "Sorry, we don’t have any results for",
     "title": "FAQs",
-    "filter": "Filter",
-    "backButton": "Back to all Frequently Asked Questions (FAQs)",
     "categories": {
       "Audio": "Audio",
       "Content": "Content",
       "App": "App"
     },
-    "filterHint": "What are you looking for?",
     "eyebrow": "الدعم",
     "heading": "الأسئلة",
     "italic": "الشائعة",
@@ -1807,19 +1772,14 @@
         "detailedAnswer": "You can reset the app and resume your place within the app. Tap on Menu > Settings > Reset App. Follow the prompts and then select the day number you last completed. The following day will show as Today in your list view and all previous days will be marked complete."
       }
     ],
-    "seeMore": "See More",
     "submitButton": "Submit a support request",
     "intro": "Dù bạn đang tìm một kế hoạch đọc cả năm hay muốn biết Kinh Thánh nói gì về những chủ đề cụ thể, bạn đều có thể khám phá Kinh Thánh theo nhịp độ của riêng mình.",
-    "notFoundMessage": "Sorry, we don’t have any results for",
     "title": "FAQs",
-    "filter": "Filter",
-    "backButton": "Back to all Frequently Asked Questions (FAQs)",
     "categories": {
       "Audio": "Audio",
       "Content": "Content",
       "App": "App"
     },
-    "filterHint": "What are you looking for?",
     "eyebrow": "Hỗ trợ",
     "heading": "Câu hỏi",
     "italic": "thường gặp",
@@ -1947,14 +1907,9 @@
         "title": "ฉันจะจัดการเสียงได้อย่างไร?"
       }
     ],
-    "seeMore": "ดูเพิ่มเติม",
     "submitButton": "ส่งคำขอรับการช่วยเหลือ",
     "intro": "ไม่ว่าคุณจะมองหาแผนการอ่านตลอดทั้งปี หรืออยากรู้ว่าพระคัมภีร์พูดถึงหัวข้อต่าง ๆ ว่าอย่างไร คุณก็สำรวจพระคัมภีร์ได้ตามจังหวะของคุณเอง",
-    "notFoundMessage": "ขออภัย เราไม่มีผลลัพธ์ใดๆ สำหรับ",
     "title": "FAQs คำถามที่พบบ่อย",
-    "filter": "ตัวกรอง",
-    "backButton": "Back to all Frequently Asked Questions (FAQs)",
-    "filterHint": "คุณกำลังมองหาอะไร?",
     "eyebrow": "ช่วยเหลือ",
     "heading": "คำถามที่",
     "italic": "พบบ่อย",
@@ -2190,19 +2145,14 @@
         "detailedAnswer": "When installing the app you are able to choose any day to start from (for example: Day 256 or Day 1). This means that not everyone will be reading the same devotion as you are today. To synchronise your app with your friend’s app, and both read the same devotion on the same day feel free to reinstall the app and onboard into the same devotion, or feel free to scroll to where they are and mark the intervening devotions as unread. (Note: the red ’today’ marker will continue to move each day. The only way to reset this is be reinstalling the app and reonboarding together.)"
       }
     ],
-    "seeMore": "See More",
     "submitButton": "Submit a support request",
     "intro": "Baik Anda mencari rencana baca setahun maupun ingin tahu apa kata Alkitab tentang topik tertentu, Anda bisa menjelajahi Alkitab sesuai kecepatan Anda sendiri.",
-    "notFoundMessage": "Sorry, we don’t have any results for",
     "title": "FAQs",
-    "filter": "Filter",
-    "backButton": "Back to all Frequently Asked Questions (FAQs)",
     "categories": {
       "Audio": "Audio",
       "Content": "Content",
       "App": "App"
     },
-    "filterHint": "What are you looking for?",
     "eyebrow": "Bantuan",
     "heading": "Pertanyaan yang",
     "italic": "sering diajukan",

@@ -66,6 +66,8 @@ const editions: Edition[] = (['classic', 'express', 'youth'] as const).map((slug
 });
 
 const href = (value: string | null | undefined) => localeHref(locale, value || '#');
+// A link added in the CMS shows up; until then the button stays hidden instead of pointing at '#'.
+const hasLink = (value: string | null | undefined) => Boolean(value?.trim()) && value?.trim() !== '#';
 ---
 
 <Layout title={title}>
@@ -84,7 +86,7 @@ const href = (value: string | null | undefined) => localeHref(locale, value || '
 			actions={[
 				{ label: actions.download, href: appDownloadHref(locale), primary: true },
 				{ label: actions.readNow, href: href(thirtyDays.readHref) },
-				{ label: actions.buyBook, href: href(thirtyDays.bookHref) },
+				...(hasLink(thirtyDays.bookHref) ? [{ label: actions.buyBook, href: href(thirtyDays.bookHref) }] : []),
 				{ label: actions.youVersion, href: href(thirtyDays.youVersionHref) },
 			]}
 		/>

@@ -14,7 +14,6 @@ const codeWidget = z
 	.nullish();
 
 const homeLocale = z.looseObject({
-	intro: text,
 	hero: z
 		.looseObject({
 			title: text,
@@ -88,30 +87,6 @@ const homeLocale = z.looseObject({
 			imageAlt: text,
 		})
 		.nullish(),
-	header: z
-		.looseObject({
-			title: text,
-			strapline: text,
-			cta: text,
-			img: image.nullish(),
-		})
-		.nullish(),
-	about: z
-		.looseObject({
-			img: text,
-			header: text,
-			intro: text,
-			quote: text,
-			outro: text,
-			cta: z.looseObject({ label: text, url: text }).nullish(),
-		})
-		.nullish(),
-	editions: z
-		.looseObject({
-			intro: text,
-			classic: text,
-		})
-		.nullish(),
 });
 
 const aboutBand = z
@@ -163,7 +138,6 @@ const donateLocale = z.looseObject({
 	heading: text,
 	italic: text,
 	intro: text,
-	blackbaud_id: text,
 	success: donateResult,
 	cancelled: donateResult,
 });
@@ -268,12 +242,7 @@ const faqsLocale = z.looseObject({
 			email: text,
 		})
 		.nullish(),
-	filter: text,
-	seeMore: text,
-	backButton: text,
-	notFoundMessage: text,
 	submitButton: text,
-	filterHint: text,
 	categories: z
 		.looseObject({
 			Audio: text,
@@ -285,27 +254,14 @@ const faqsLocale = z.looseObject({
 });
 
 const promoteLocale = z.looseObject({
-	promote: z
-		.looseObject({
-			title: text,
-			subTitle: text,
-			qrImage: text,
-			image: text,
-			howToShare: text,
-			ctaText: text,
-			qrCode: z.looseObject({ caption: text, image: text }).nullish(),
-		})
-		.nullish(),
 	share: z
 		.looseObject({
-			title: text,
 			eyebrow: text,
 			heading: text,
 			italic: text,
 			subTitle: text,
 			cta: z.looseObject({ text: text, link: text }).nullish(),
 			ctas: z.array(z.looseObject({ text: text, link: text })).nullish(),
-			images: z.array(z.looseObject({ image: text })).nullish(),
 			imageAlts: z.array(z.string()).nullish(),
 		})
 		.nullish(),
@@ -316,95 +272,8 @@ const editionLocale = z.looseObject({
 	body: text,
 	header: z
 		.looseObject({
-			title: text,
 			strapline: text,
-			cta: text,
 			img: image.nullish(),
-		})
-		.nullish(),
-});
-
-const channelsLocale = z.looseObject({
-	distribution: z
-		.array(
-			z.looseObject({
-				channel: text,
-				icon: text,
-				description: text,
-				image: text,
-				cta: codeWidget,
-			}),
-		)
-		.nullish(),
-});
-
-const editionLabelsLocale = z.looseObject({
-	intro: text,
-	classic: text,
-});
-
-const gumbelsLocale = z.looseObject({
-	img: text,
-	header: text,
-	intro: text,
-	quote: text,
-	outro: text,
-	cta: z.looseObject({ label: text, url: text }).nullish(),
-});
-
-const ctaLocale = z.looseObject({
-	title: text,
-	android: text,
-	ios: text,
-	sub_title: text,
-	more: text,
-});
-
-const todayLocale = z.looseObject({
-	image: text,
-	title: text,
-	today: text,
-	day: text,
-	cta_teaser: text,
-	cta: text,
-});
-
-const testimonialsLocale = z.looseObject({
-	collection: z
-		.array(
-			z.looseObject({
-				quote: text,
-				source: text,
-			}),
-		)
-		.nullish(),
-});
-
-const footerLocale = z.looseObject({
-	headline: text,
-	cta: text,
-	social: z
-		.looseObject({
-			facebook: text,
-			twitter: text,
-			instagram: text,
-			youtube: text,
-			contact: text,
-		})
-		.nullish(),
-	nav: z
-		.array(
-			z.looseObject({
-				label: text,
-				href: text,
-				external: z.boolean().nullish(),
-			}),
-		)
-		.nullish(),
-	copyright: z
-		.looseObject({
-			description: text,
-			title: text,
 		})
 		.nullish(),
 });
@@ -426,30 +295,8 @@ const navigationLocale = z.looseObject({
 	terms: text,
 });
 
-const podcastsLocale = z.looseObject({
-	podcasts: z
-		.array(
-			z.looseObject({
-				edition: text,
-				feeds: z
-					.array(
-						z.looseObject({
-							name: text,
-							icon: text,
-							url: text,
-						}),
-					)
-					.nullish(),
-			}),
-		)
-		.nullish(),
-});
-
 const settingsLocale = z.looseObject({
-	title: text,
-	switcher: z.looseObject({ title: text, subTitle: text }).nullish(),
-	social: z.looseObject({ desc: text, img: text }).nullish(),
-	cookies: z.looseObject({ text: text, cta: text, closeButton: text }).nullish(),
+	social: z.looseObject({ desc: text }).nullish(),
 	renameBanner: z
 		.looseObject({
 			enabled: z.boolean().nullish(),
@@ -461,34 +308,7 @@ const settingsLocale = z.looseObject({
 			closeLabel: text,
 		})
 		.nullish(),
-	signUpForm: z
-		.looseObject({
-			title: text,
-			helpText: text,
-			fieldLabel1: text,
-			fieldLabel2: text,
-			privacyText: text,
-			privacyLink: text,
-			ButtonText: text,
-		})
-		.nullish(),
 	'404Page': z.looseObject({ description: text, goHomeButton: text }).nullish(),
-	promo: z
-		.looseObject({
-			img: text,
-			endDate: text,
-			promoID: text,
-			youTubeURL: text,
-			youTubeVideoLink: text,
-			text: text,
-			startDate: text,
-			acceptText: text,
-			dismissText: text,
-			title: text,
-			type: z.union([z.string(), z.array(z.string())]).nullish(),
-			ctaUrl: text,
-		})
-		.nullish(),
 	ticket: z
 		.looseObject({
 			title: text,
@@ -529,15 +349,7 @@ export const collections = {
 	devotion: singleton('./src/content/devotion', devotionLocale),
 	faqs: singleton('./src/content/faqs', faqsLocale),
 	promote: singleton('./src/content/promote', promoteLocale),
-	channels: singleton('./src/content/channels', channelsLocale),
-	editionLabels: singleton('./src/content/edition-labels', editionLabelsLocale),
-	gumbels: singleton('./src/content/gumbels', gumbelsLocale),
-	cta: singleton('./src/content/cta', ctaLocale),
-	today: singleton('./src/content/today', todayLocale),
-	testimonials: singleton('./src/content/testimonials', testimonialsLocale),
-	footer: singleton('./src/content/footer', footerLocale),
 	navigation: singleton('./src/content/navigation', navigationLocale),
-	podcasts: singleton('./src/content/podcasts', podcastsLocale),
 	settings: singleton('./src/content/settings', settingsLocale),
 	editions: defineCollection({
 		loader: glob({ pattern: '*.json', base: './src/content/editions' }),

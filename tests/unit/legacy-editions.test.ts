@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { locales } from '../../src/data/locales';
 import { legacyEditionLocales, legacyEditionRedirects } from '../../src/data/legacy-editions';
 
 describe('legacyEditionRedirects', () => {
@@ -17,16 +18,23 @@ describe('legacyEditionRedirects', () => {
 		expect(redirects['/de/express/366']).toBe('/de/classic/366');
 	});
 
-	it('leaves out languages an edition never published', () => {
-		expect(redirects['/de/youth']).toBeUndefined();
-		expect(redirects['/it/express']).toBeUndefined();
+	it('sends the landing page to Classic in every language, since the plans page links to it everywhere', () => {
+		for (const locale of locales) {
+			expect(redirects[`/${locale}/express`]).toBe(`/${locale}/classic/`);
+			expect(redirects[`/${locale}/youth`]).toBe(`/${locale}/classic/`);
+		}
+	});
+
+	it('only redirects days for languages an edition published', () => {
+		expect(redirects['/de/youth/1']).toBeUndefined();
+		expect(redirects['/it/express/1']).toBeUndefined();
 		expect(redirects['/es/express/1']).toBeUndefined();
 	});
 
-	it('has one landing page plus 366 days for each edition and language', () => {
-		const pairs = Object.values(legacyEditionLocales).reduce((sum, locales) => sum + locales.length, 0);
+	it('has a landing page in every language plus 366 days for each language an edition published', () => {
+		const pairs = Object.values(legacyEditionLocales).reduce((sum, published) => sum + published.length, 0);
 		expect(pairs).toBe(6);
-		expect(Object.keys(redirects)).toHaveLength(pairs * (366 + 1));
+		expect(Object.keys(redirects)).toHaveLength(Object.keys(legacyEditionLocales).length * locales.length + pairs * 366);
 	});
 
 	it('never points at an Express or Youth URL', () => {

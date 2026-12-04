@@ -22,7 +22,6 @@
     "previousChapter": "Previous part",
     "nextChapter": "Next part",
     "position": "Position",
-    "hidePlayer": "Hide player",
     "audioTitle": "Listen to today’s reading"
   },
   "ar": {
@@ -48,7 +47,6 @@
     "previousChapter": "الجزء السابق",
     "nextChapter": "الجزء التالي",
     "position": "الموضع",
-    "hidePlayer": "إخفاء المشغّل",
     "audioTitle": "استمع إلى قراءة اليوم"
   },
   "de": {
@@ -74,7 +72,6 @@
     "previousChapter": "Vorheriger Abschnitt",
     "nextChapter": "Nächster Abschnitt",
     "position": "Position",
-    "hidePlayer": "Player ausblenden",
     "audioTitle": "Die heutige Lesung anhören"
   },
   "es": {
@@ -100,7 +97,6 @@
     "previousChapter": "Parte anterior",
     "nextChapter": "Parte siguiente",
     "position": "Posición",
-    "hidePlayer": "Ocultar reproductor",
     "audioTitle": "Escuchar la lectura del día"
   },
   "fr": {
@@ -126,7 +122,6 @@
     "previousChapter": "Partie précédente",
     "nextChapter": "Partie suivante",
     "position": "Position",
-    "hidePlayer": "Masquer le lecteur",
     "audioTitle": "Écouter la lecture du jour"
   },
   "hi": {
@@ -152,7 +147,6 @@
     "previousChapter": "पिछला भाग",
     "nextChapter": "अगला भाग",
     "position": "स्थिति",
-    "hidePlayer": "प्लेयर छिपाएँ",
     "audioTitle": "आज का पठन सुनें"
   },
   "id": {
@@ -178,7 +172,6 @@
     "previousChapter": "Bagian sebelumnya",
     "nextChapter": "Bagian berikutnya",
     "position": "Posisi",
-    "hidePlayer": "Sembunyikan pemutar",
     "audioTitle": "Dengarkan bacaan hari ini"
   },
   "it": {
@@ -204,7 +197,6 @@
     "previousChapter": "Parte precedente",
     "nextChapter": "Parte successiva",
     "position": "Posizione",
-    "hidePlayer": "Nascondi il lettore",
     "audioTitle": "Ascolta la lettura del giorno"
   },
   "th": {
@@ -230,7 +222,6 @@
     "previousChapter": "ส่วนก่อนหน้า",
     "nextChapter": "ส่วนถัดไป",
     "position": "ตำแหน่ง",
-    "hidePlayer": "ซ่อนเครื่องเล่น",
     "audioTitle": "ฟังการอ่านวันนี้"
   },
   "vi": {
@@ -256,7 +247,6 @@
     "previousChapter": "Phần trước",
     "nextChapter": "Phần tiếp theo",
     "position": "Vị trí",
-    "hidePlayer": "Ẩn trình phát",
     "audioTitle": "Nghe bài đọc hôm nay"
   },
   "zh": {
@@ -282,7 +272,6 @@
     "previousChapter": "上一部分",
     "nextChapter": "下一部分",
     "position": "位置",
-    "hidePlayer": "隐藏播放器",
     "audioTitle": "收听今天的读物"
   }
 }
