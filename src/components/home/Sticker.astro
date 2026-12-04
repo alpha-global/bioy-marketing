@@ -1,0 +1,30 @@
+---
+import { getImage } from 'astro:assets';
+import stickers from '../../assets/home/stickers.png';
+
+interface Props {
+	class?: string;
+	width: number;
+	height: number;
+	crop: { width: string; height: string; left: string; top: string };
+	rotate?: number;
+}
+
+const { class: className, width, height, crop, rotate = 0 } = Astro.props;
+const sheet = await getImage({ src: stickers, format: 'webp', quality: 85 });
+---
+
+<div
+	class:list={['pointer-events-none absolute overflow-hidden [rotate:var(--sticker-rotate)]', className]}
+	style={`width:${width}px;height:${height}px;--sticker-rotate:${rotate}deg`}
+	aria-hidden="true"
+>
+	<img
+		src={sheet.src}
+		loading="lazy"
+		decoding="async"
+		alt=""
+		class="absolute max-w-none"
+		style={`width:${crop.width};height:${crop.height};left:${crop.left};top:${crop.top}`}
+	/>
+</div>

@@ -1,0 +1,849 @@
+{
+  "de": {
+    "hero": {
+      "title": "Neugierig auf",
+      "italic": "die Bibel?",
+      "cta": "App herunterladen",
+      "imageAlt": "Hände halten ein Telefon, auf dem Bible Daily from Alpha geöffnet ist"
+    },
+    "start": {
+      "eyebrow": "Dafür gibt es eine App",
+      "heading": "Klein anfangen",
+      "italic": "heute starten",
+      "body": [
+        "Das Lesen von Gottes Wort wirkt sich positiv auf Stress, Angst, Einsamkeit und Hoffnung aus*. Bible Daily from Alpha macht die Bibel zugänglich, relevant und lebendig und hilft dir, ihre Weisheit im Alltag anzuwenden.",
+        "Entdecke kostenlose Lesepläne und lies oder höre, wo auch immer du auf deinem Weg bist."
+      ],
+      "cta": "Unsere Pläne entdecken",
+      "imageAlts": [
+        "Eine Frau im Freien hält ein Telefon und trägt Kopfhörer",
+        "Ein Mann mit Kappe neben den Worten, dass sich in einem Jahr viel ändern kann",
+        "Hände halten ein Telefon, auf dem Bible Daily from Alpha geöffnet ist",
+        "Eine Frau mit Kopfhörern wartet neben einem vorbeifahrenden Bus"
+      ]
+    },
+    "impact": {
+      "stat": "99%",
+      "statBefore": "der regelmäßigen Nutzerinnen und Nutzer sagten, dass Bible Daily From Alpha einen",
+      "statEmphasis": "positiven Einfluss",
+      "statMiddle": "auf ihr",
+      "statClose": "Leben",
+      "quote": "Mein Herz hüpft jeden Morgen, wenn ich Bible Daily lese",
+      "attribution": "Darlene Zschech, Lobpreisleiterin",
+      "usersFigure": "14.4m",
+      "usersWord": "Nutzer",
+      "usersSince": "seit 2010",
+      "countries": "Nutzer in jedem Land der Welt",
+      "languagesFigure": "12",
+      "languagesLabel": "Sprachen ... und es werden mehr!",
+      "photoAlt": "Eine lächelnde Frau mit Kopfhörern hält ein Telefon"
+    },
+    "video": {
+      "url": "",
+      "alt": "Ein Mann geht an einer türkisfarbenen Haustür vorbei"
+    },
+    "plans": {
+      "eyebrow": "Lesepläne",
+      "heading": "Finde einen Plan, der passt",
+      "italic": "zu deinem Leben",
+      "body": "Ob du einen Plan für ein ganzes Jahr suchst oder wissen willst, was die Bibel zu bestimmten Themen sagt: Du kannst die Bibel in deinem eigenen Tempo entdecken.",
+      "cta": "Unsere Pläne entdecken",
+      "cards": [
+        {
+          "title": "365-Tage",
+          "italic": "Pläne",
+          "body": "Geschrieben von Nicky and Pippa Gumbel, führen die Pläne Classic 365, Express 365 und Youth 365 durch die ganze Bibel, jeden Tag mit einem Teil aus dem Alten und dem Neuen Testament sowie einem Psalm oder Sprichwort. Der Kommentar der Gumbels arbeitet die Themen jedes Tages heraus, damit du Gottes Wort tiefer verstehst und praktisch auf dein Leben anwendest.",
+          "actionLabel": "Das heutige Classic 365 ausprobieren",
+          "actionHref": "/reading",
+          "imageAlt": "Ein Mann nimmt an einem Schreibtisch vor Bücherregalen auf"
+        },
+        {
+          "title": "Themen",
+          "italic": "Pläne",
+          "body": "Wenn du dich auf Themen wie Angst, Beziehungen und Sinn konzentrieren möchtest, helfen dir unsere Themenpläne – aus dem Plan Express 365 – die Weisheit der Bibel auf deinen Alltag anzuwenden.",
+          "actionLabel": "Unsere Themenpläne ausprobieren",
+          "actionHref": "/plans",
+          "imageAlt": "Eine Frau mit Kopfhörern wartet neben einem vorbeifahrenden Bus"
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Leg los",
+      "heading": "Lade die kostenlose App herunter",
+      "italic": "heute",
+      "body": "Für das beste Erlebnis mit unseren 365-Tage-Plänen und Themenplänen lade die kostenlose App Bible Daily From Alpha herunter.",
+      "cta": "Jetzt herunterladen",
+      "imageAlt": "Ein Mann mit Kopfhörern lächelt auf sein Telefon"
+    }
+  },
+  "hi": {
+    "hero": {
+      "title": "क्या आप उत्सुक हैं",
+      "italic": "बाइबल के बारे में?",
+      "cta": "ऐप डाउनलोड करें",
+      "imageAlt": "हाथ एक फ़ोन पकड़े हैं जिस पर Bible Daily from Alpha खुला है"
+    },
+    "start": {
+      "eyebrow": "इसके लिए एक ऐप है",
+      "heading": "छोटी शुरुआत करें",
+      "italic": "आज से शुरू करें",
+      "body": [
+        "परमेश्वर के वचन को पढ़ने का तनाव, चिंता, अकेलेपन और आशा पर सकारात्मक प्रभाव पड़ता है*. Bible Daily from Alpha बाइबल को सुलभ, प्रासंगिक और रोचक बनाता है, और उसकी बुद्धि को रोज़मर्रा की ज़िंदगी में उतारने में मदद करता है।",
+        "मुफ़्त पढ़ने की योजनाएँ देखें, और अपनी यात्रा में जहाँ भी हों, पढ़ें या सुनें।"
+      ],
+      "cta": "हमारी योजनाएँ देखें",
+      "imageAlts": [
+        "एक महिला बाहर फ़ोन पकड़े है और ईयरफ़ोन लगाए है",
+        "टोपी पहने एक आदमी उन शब्दों के पास है कि एक साल में बहुत कुछ बदल सकता है",
+        "हाथ एक फ़ोन पकड़े हैं जिस पर Bible Daily from Alpha खुला है",
+        "हेडफ़ोन लगाए एक महिला गुज़रती बस के पास खड़ी है"
+      ]
+    },
+    "impact": {
+      "stat": "99%",
+      "statBefore": "नियमित उपयोगकर्ताओं ने कहा कि Bible Daily From Alpha का",
+      "statEmphasis": "सकारात्मक प्रभाव",
+      "statMiddle": "उनके",
+      "statClose": "जीवन पर पड़ा",
+      "quote": "जब मैं Bible Daily पढ़ता हूँ, हर सुबह मेरा दिल उछल पड़ता है",
+      "attribution": "Darlene Zschech, आराधना अगुवा",
+      "usersFigure": "14.4m",
+      "usersWord": "उपयोगकर्ता",
+      "usersSince": "2010 से",
+      "countries": "दुनिया के हर देश में उपयोगकर्ता",
+      "languagesFigure": "12",
+      "languagesLabel": "भाषाएँ... और बढ़ती जा रही हैं!",
+      "photoAlt": "हेडफ़ोन लगाए मुस्कुराती हुई महिला फ़ोन पकड़े हुए है"
+    },
+    "video": {
+      "url": "",
+      "alt": "एक आदमी फ़िरोज़ी रंग के मुख्य द्वार के पास से गुज़र रहा है"
+    },
+    "plans": {
+      "eyebrow": "पढ़ने की योजनाएँ",
+      "heading": "एक ऐसी योजना खोजें जो",
+      "italic": "आपकी ज़िंदगी के अनुकूल हो",
+      "body": "चाहे आप साल भर की योजना ढूँढ रहे हों या जानना चाहते हों कि बाइबल खास विषयों के बारे में क्या कहती है, आप अपनी गति से बाइबल को जान सकते हैं।",
+      "cta": "हमारी योजनाएँ देखें",
+      "cards": [
+        {
+          "title": "365-दिन",
+          "italic": "योजनाएँ",
+          "body": "Nicky and Pippa Gumbel द्वारा लिखी गई Classic 365, Express 365 और Youth 365 योजनाएँ पूरी बाइबल को कवर करती हैं। हर दिन इनमें पुराने और नए नियम का एक अंश तथा एक भजन या नीतिवचन शामिल होता है। Gumbel परिवार की व्याख्या हर दिन के विषयों को उभारती है, ताकि आप परमेश्वर के वचन को गहराई से समझें और उसे व्यावहारिक रूप से अपने जीवन में लागू करें।",
+          "actionLabel": "आज का Classic 365 आज़माएँ",
+          "actionHref": "/reading",
+          "imageAlt": "एक आदमी किताबों की अलमारियों के सामने मेज़ पर रिकॉर्डिंग कर रहा है"
+        },
+        {
+          "title": "विषय-आधारित",
+          "italic": "योजनाएँ",
+          "body": "यदि आप चिंता, रिश्तों और उद्देश्य जैसे विषयों पर ध्यान देना चाहते हैं, तो Express 365 योजना से ली गई हमारी विषय-आधारित योजनाएँ बाइबल की बुद्धि को रोज़मर्रा की ज़िंदगी में लागू करने में मदद करेंगी।",
+          "actionLabel": "हमारी विषय-आधारित योजनाएँ आज़माएँ",
+          "actionHref": "/plans",
+          "imageAlt": "हेडफ़ोन लगाए एक महिला गुज़रती बस के पास खड़ी है"
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "शुरू करें",
+      "heading": "मुफ़्त ऐप डाउनलोड करें",
+      "italic": "आज",
+      "body": "हमारी 365-दिन की योजनाओं और विषय-आधारित योजनाओं का सबसे अच्छा अनुभव पाने के लिए मुफ़्त Bible Daily From Alpha ऐप डाउनलोड करें।",
+      "cta": "अभी डाउनलोड करें",
+      "imageAlt": "ईयरफ़ोन लगाए एक आदमी अपने फ़ोन को देखकर मुस्कुरा रहा है"
+    }
+  },
+  "en": {
+    "hero": {
+      "title": "Curious about",
+      "italic": "the Bible?",
+      "cta": "Download the app",
+      "imageAlt": "Hands holding a phone open on Bible Daily from Alpha"
+    },
+    "start": {
+      "eyebrow": "There's an app for that",
+      "heading": "Start small",
+      "italic": "start today",
+      "body": [
+        "Reading the Word of God has a positive impact on stress, anxiety, loneliness, and hope*. Bible Daily from Alpha makes the Bible accessible, relevant and engaging, helping you apply its wisdom to everyday life.",
+        "Explore free reading plans and read or listen wherever you are on your journey."
+      ],
+      "cta": "Discover our plans",
+      "imageAlts": [
+        "A woman outdoors holding a phone, with earphones in",
+        "A man in a cap beside the words a lot can change in a year",
+        "Hands holding a phone open on Bible Daily from Alpha",
+        "A woman in headphones waiting beside a passing bus"
+      ]
+    },
+    "impact": {
+      "stat": "99%",
+      "statBefore": "of regular users said that Bible Daily From Alpha has had a",
+      "statEmphasis": "positive impact",
+      "statMiddle": "on their",
+      "statClose": "life",
+      "quote": "My heart leaps every morning when I read Bible Daily",
+      "attribution": "Darlene Zschech, Worship Leader",
+      "usersFigure": "14.4m",
+      "usersWord": "users",
+      "usersSince": "since 2010",
+      "countries": "Users in every country in the world",
+      "languagesFigure": "12",
+      "languagesLabel": "languages... and counting!",
+      "photoAlt": "A smiling woman with headphones holding a phone"
+    },
+    "video": {
+      "url": "",
+      "alt": "A man walking past a teal front door"
+    },
+    "plans": {
+      "eyebrow": "Reading plans",
+      "heading": "Find a plan that suits",
+      "italic": "your life",
+      "body": "Whether you’re looking for a year-long plan or want to know what the Bible says about specific topics, you can explore the Bible at your own pace.",
+      "cta": "Discover our plans",
+      "cards": [
+        {
+          "title": "365-day",
+          "italic": "plans",
+          "body": "Written by Nicky and Pippa Gumbel, the Classic 365, Express 365 and Youth 365 plans cover the whole Bible, including a part of the Old and New Testaments plus a Psalm or Proverb every day. The Gumbels’ commentary draws out themes each day to give a deeper understanding of God’s Word, helping you apply it practically to your life.",
+          "actionLabel": "Try today’s Classic 365",
+          "actionHref": "/reading",
+          "imageAlt": "A man recording at a desk in front of bookshelves"
+        },
+        {
+          "title": "Themed",
+          "italic": "plans",
+          "body": "If you’d like to focus on topics such as anxiety, relationships and purpose, our themed plans – taken from the Express 365 plan – will help you apply the wisdom of the Bible to your everyday life.",
+          "actionLabel": "Try our Themed Plans",
+          "actionHref": "/plans",
+          "imageAlt": "A woman in headphones waiting beside a passing bus"
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Get going",
+      "heading": "Download the free app",
+      "italic": "today",
+      "body": "For the best experience of our 365-Plans and Themed Plans, download the free Bible Daily From Alpha app.",
+      "cta": "Download now",
+      "imageAlt": "A man with earphones smiling at his phone"
+    }
+  },
+  "it": {
+    "hero": {
+      "title": "Hai curiosità per",
+      "italic": "la Bibbia?",
+      "cta": "Scarica l'app",
+      "imageAlt": "Delle mani tengono un telefono aperto su Bible Daily from Alpha"
+    },
+    "start": {
+      "eyebrow": "C'è un'app per questo",
+      "heading": "Inizia in piccolo",
+      "italic": "inizia oggi",
+      "body": [
+        "Leggere la Parola di Dio ha un effetto positivo su stress, ansia, solitudine e speranza*. Bible Daily from Alpha rende la Bibbia accessibile, rilevante e coinvolgente, e ti aiuta ad applicare la sua sapienza alla vita di ogni giorno.",
+        "Esplora piani di lettura gratuiti e leggi o ascolta, ovunque tu sia nel tuo cammino."
+      ],
+      "cta": "Scopri i nostri piani",
+      "imageAlts": [
+        "Una donna all'aperto tiene un telefono e indossa gli auricolari",
+        "Un uomo con un cappello accanto alle parole che molto può cambiare in un anno",
+        "Delle mani tengono un telefono aperto su Bible Daily from Alpha",
+        "Una donna con le cuffie aspetta accanto a un autobus di passaggio"
+      ]
+    },
+    "impact": {
+      "stat": "99%",
+      "statBefore": "degli utenti abituali ha detto che Bible Daily From Alpha ha avuto un",
+      "statEmphasis": "effetto positivo",
+      "statMiddle": "sulla loro",
+      "statClose": "vita",
+      "quote": "Il mio cuore sobbalza ogni mattina quando leggo Bible Daily",
+      "attribution": "Darlene Zschech, leader di lode",
+      "usersFigure": "14.4m",
+      "usersWord": "utenti",
+      "usersSince": "dal 2010",
+      "countries": "Utenti in ogni Paese del mondo",
+      "languagesFigure": "12",
+      "languagesLabel": "lingue... e continuiamo a crescere!",
+      "photoAlt": "Una donna sorridente con le cuffie tiene un telefono"
+    },
+    "video": {
+      "url": "",
+      "alt": "Un uomo cammina davanti a una porta d'ingresso verde acqua"
+    },
+    "plans": {
+      "eyebrow": "Piani di lettura",
+      "heading": "Trova un piano adatto",
+      "italic": "alla tua vita",
+      "body": "Che tu cerchi un piano di un anno intero o voglia sapere che cosa dice la Bibbia su temi precisi, puoi esplorare la Bibbia al tuo ritmo.",
+      "cta": "Scopri i nostri piani",
+      "cards": [
+        {
+          "title": "365 giorni",
+          "italic": "piani",
+          "body": "Scritti da Nicky and Pippa Gumbel, i piani Classic 365, Express 365 e Youth 365 percorrono tutta la Bibbia e includono ogni giorno una parte dell'Antico e del Nuovo Testamento, più un salmo o un proverbio. Il commento dei Gumbel fa emergere i temi di ogni giorno per comprendere più a fondo la Parola di Dio e applicarla in modo pratico alla tua vita.",
+          "actionLabel": "Prova il Classic 365 di oggi",
+          "actionHref": "/reading",
+          "imageAlt": "Un uomo registra a una scrivania davanti a librerie"
+        },
+        {
+          "title": "Tematici",
+          "italic": "piani",
+          "body": "Se vuoi concentrarti su temi come l'ansia, le relazioni e lo scopo, i nostri piani tematici, tratti dal piano Express 365, ti aiuteranno ad applicare la sapienza della Bibbia alla vita di ogni giorno.",
+          "actionLabel": "Prova i nostri piani tematici",
+          "actionHref": "/plans",
+          "imageAlt": "Una donna con le cuffie aspetta accanto a un autobus di passaggio"
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Inizia",
+      "heading": "Scarica l'app gratuita",
+      "italic": "oggi",
+      "body": "Per vivere al meglio i nostri piani da 365 giorni e i piani tematici, scarica l'app gratuita Bible Daily From Alpha.",
+      "cta": "Scarica ora",
+      "imageAlt": "Un uomo con gli auricolari sorride guardando il telefono"
+    }
+  },
+  "fr": {
+    "hero": {
+      "title": "Curieux de",
+      "italic": "la Bible ?",
+      "cta": "Télécharger l'application",
+      "imageAlt": "Des mains tiennent un téléphone ouvert sur Bible Daily from Alpha"
+    },
+    "start": {
+      "eyebrow": "Il y a une application pour ça",
+      "heading": "Commence petit",
+      "italic": "commence aujourd'hui",
+      "body": [
+        "Lire la Parole de Dieu a un effet positif sur le stress, l'anxiété, la solitude et l'espérance*. Bible Daily from Alpha rend la Bible accessible, pertinente et vivante, et vous aide à appliquer sa sagesse au quotidien.",
+        "Découvrez des plans de lecture gratuits, et lisez ou écoutez où que vous en soyez dans votre parcours."
+      ],
+      "cta": "Découvrir nos plans",
+      "imageAlts": [
+        "Une femme à l'extérieur tient un téléphone et porte des écouteurs",
+        "Un homme coiffé d'une casquette à côté des mots disant que beaucoup peut changer en un an",
+        "Des mains tiennent un téléphone ouvert sur Bible Daily from Alpha",
+        "Une femme avec un casque attend à côté d'un bus qui passe"
+      ]
+    },
+    "impact": {
+      "stat": "99%",
+      "statBefore": "des utilisateurs réguliers ont dit que Bible Daily From Alpha a eu un",
+      "statEmphasis": "effet positif",
+      "statMiddle": "sur leur",
+      "statClose": "vie",
+      "quote": "Mon cœur bondit chaque matin lorsque je lis Bible Daily",
+      "attribution": "Darlene Zschech, conductrice de louange",
+      "usersFigure": "14.4m",
+      "usersWord": "utilisateurs",
+      "usersSince": "depuis 2010",
+      "countries": "Des utilisateurs dans chaque pays du monde",
+      "languagesFigure": "12",
+      "languagesLabel": "langues... et ce n'est pas fini !",
+      "photoAlt": "Une femme souriante avec un casque tient un téléphone"
+    },
+    "video": {
+      "url": "",
+      "alt": "Un homme marche devant une porte d'entrée bleu sarcelle"
+    },
+    "plans": {
+      "eyebrow": "Plans de lecture",
+      "heading": "Trouvez un plan qui convient",
+      "italic": "à votre vie",
+      "body": "Que vous cherchiez un plan sur une année ou que vous vouliez savoir ce que la Bible dit sur des sujets précis, vous pouvez explorer la Bible à votre rythme.",
+      "cta": "Découvrir nos plans",
+      "cards": [
+        {
+          "title": "365 jours",
+          "italic": "plans",
+          "body": "Écrits par Nicky and Pippa Gumbel, les plans Classic 365, Express 365 et Youth 365 parcourent toute la Bible et proposent chaque jour un passage de l'Ancien et du Nouveau Testament, plus un psaume ou un proverbe. Le commentaire des Gumbel fait ressortir les thèmes de chaque jour pour mieux comprendre la Parole de Dieu et l'appliquer concrètement à votre vie.",
+          "actionLabel": "Essayer le Classic 365 du jour",
+          "actionHref": "/reading",
+          "imageAlt": "Un homme enregistre à un bureau devant des bibliothèques"
+        },
+        {
+          "title": "Thématiques",
+          "italic": "plans",
+          "body": "Si vous souhaitez vous concentrer sur des sujets comme l'anxiété, les relations et le sens de la vie, nos plans thématiques, tirés du plan Express 365, vous aideront à appliquer la sagesse de la Bible à votre quotidien.",
+          "actionLabel": "Essayer nos plans thématiques",
+          "actionHref": "/plans",
+          "imageAlt": "Une femme avec un casque attend à côté d'un bus qui passe"
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "C'est parti",
+      "heading": "Téléchargez l'application gratuite",
+      "italic": "aujourd'hui",
+      "body": "Pour profiter au mieux de nos plans sur 365 jours et de nos plans thématiques, téléchargez l'application gratuite Bible Daily From Alpha.",
+      "cta": "Télécharger",
+      "imageAlt": "Un homme avec des écouteurs sourit en regardant son téléphone"
+    }
+  },
+  "es": {
+    "hero": {
+      "title": "¿Sientes curiosidad por",
+      "italic": "la Biblia?",
+      "cta": "Descarga la aplicación",
+      "imageAlt": "Unas manos sostienen un teléfono abierto en Bible Daily from Alpha"
+    },
+    "start": {
+      "eyebrow": "Hay una aplicación para eso",
+      "heading": "Empieza poco a poco",
+      "italic": "empieza hoy",
+      "body": [
+        "Leer la Palabra de Dios tiene un efecto positivo en el estrés, la ansiedad, la soledad y la esperanza*. Bible Daily from Alpha hace la Biblia accesible, relevante y cercana, y te ayuda a aplicar su sabiduría a la vida diaria.",
+        "Explora planes de lectura gratuitos y lee o escucha estés donde estés en tu camino."
+      ],
+      "cta": "Descubre nuestros planes",
+      "imageAlts": [
+        "Una mujer al aire libre sostiene un teléfono y lleva auriculares",
+        "Un hombre con gorra junto a las palabras de que mucho puede cambiar en un año",
+        "Unas manos sostienen un teléfono abierto en Bible Daily from Alpha",
+        "Una mujer con auriculares espera junto a un autobús que pasa"
+      ]
+    },
+    "impact": {
+      "stat": "99%",
+      "statBefore": "de las personas que lo usan con regularidad dijeron que Bible Daily From Alpha ha tenido un",
+      "statEmphasis": "efecto positivo",
+      "statMiddle": "en su",
+      "statClose": "vida",
+      "quote": "Mi corazón salta cada mañana cuando leo Bible Daily",
+      "attribution": "Darlene Zschech, líder de alabanza",
+      "usersFigure": "14.4m",
+      "usersWord": "usuarios",
+      "usersSince": "desde 2010",
+      "countries": "Usuarios en todos los países del mundo",
+      "languagesFigure": "12",
+      "languagesLabel": "idiomas... ¡y seguimos sumando!",
+      "photoAlt": "Una mujer sonriente con auriculares sostiene un teléfono"
+    },
+    "video": {
+      "url": "",
+      "alt": "Un hombre camina frente a una puerta de entrada verde azulado"
+    },
+    "plans": {
+      "eyebrow": "Planes de lectura",
+      "heading": "Encuentra un plan que se adapte",
+      "italic": "a tu vida",
+      "body": "Tanto si buscas un plan de un año como si quieres saber qué dice la Biblia sobre temas concretos, puedes explorar la Biblia a tu propio ritmo.",
+      "cta": "Descubre nuestros planes",
+      "cards": [
+        {
+          "title": "365 días",
+          "italic": "planes",
+          "body": "Escritos por Nicky and Pippa Gumbel, los planes Classic 365, Express 365 y Youth 365 recorren toda la Biblia e incluyen cada día una parte del Antiguo y del Nuevo Testamento, además de un salmo o un proverbio. El comentario de los Gumbel destaca los temas de cada día para comprender mejor la Palabra de Dios y aplicarla de forma práctica a tu vida.",
+          "actionLabel": "Prueba el Classic 365 de hoy",
+          "actionHref": "/reading",
+          "imageAlt": "Un hombre graba sentado a un escritorio frente a estanterías"
+        },
+        {
+          "title": "Temáticos",
+          "italic": "planes",
+          "body": "Si quieres centrarte en temas como la ansiedad, las relaciones y el propósito, nuestros planes temáticos, tomados del plan Express 365, te ayudarán a aplicar la sabiduría de la Biblia a tu vida diaria.",
+          "actionLabel": "Prueba nuestros planes temáticos",
+          "actionHref": "/plans",
+          "imageAlt": "Una mujer con auriculares espera junto a un autobús que pasa"
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Empieza",
+      "heading": "Descarga la aplicación gratuita",
+      "italic": "hoy",
+      "body": "Para disfrutar al máximo de nuestros planes de 365 días y de los planes temáticos, descarga la aplicación gratuita Bible Daily From Alpha.",
+      "cta": "Descargar ahora",
+      "imageAlt": "Un hombre con auriculares sonríe mirando su teléfono"
+    }
+  },
+  "zh": {
+    "hero": {
+      "title": "想了解",
+      "italic": "圣经吗？",
+      "cta": "下载应用",
+      "imageAlt": "一双手拿着打开 Bible Daily from Alpha 的手机"
+    },
+    "start": {
+      "eyebrow": "这件事有应用可以帮忙",
+      "heading": "从小处开始",
+      "italic": "就从今天",
+      "body": [
+        "阅读神的话语对压力、焦虑、孤独和盼望都有积极的影响*。Bible Daily from Alpha 让圣经变得易读、贴近生活、引人入胜，并帮助你把其中的智慧用在日常生活里。",
+        "探索免费的阅读计划，无论你走到旅程的哪一步，都可以阅读或收听。"
+      ],
+      "cta": "了解我们的计划",
+      "imageAlts": [
+        "一位女性在户外拿着手机，戴着耳机",
+        "一位戴帽的男士站在“一年可以改变很多”这几个字旁边",
+        "一双手拿着打开 Bible Daily from Alpha 的手机",
+        "一位戴着耳机的女性在驶过的公交车旁等候"
+      ]
+    },
+    "impact": {
+      "stat": "99%",
+      "statBefore": "的固定用户表示 Bible Daily From Alpha 已对他们的",
+      "statEmphasis": "生命",
+      "statMiddle": "产生",
+      "statClose": "积极影响",
+      "quote": "每天早晨读 Bible Daily 时，我的心就欢欣跳跃",
+      "attribution": "Darlene Zschech，敬拜带领",
+      "usersFigure": "14.4m",
+      "usersWord": "位用户",
+      "usersSince": "自 2010 年起",
+      "countries": "世界每个国家都有用户",
+      "languagesFigure": "12",
+      "languagesLabel": "种语言……而且还在增加！",
+      "photoAlt": "一位戴着耳机、面带微笑的女性拿着手机"
+    },
+    "video": {
+      "url": "",
+      "alt": "一位男士走过一扇蓝绿色的前门"
+    },
+    "plans": {
+      "eyebrow": "阅读计划",
+      "heading": "找一个适合",
+      "italic": "你生命的计划",
+      "body": "无论你想要一份全年的计划，还是想知道圣经对某些具体话题说了什么，你都可以按自己的节奏来认识圣经。",
+      "cta": "了解我们的计划",
+      "cards": [
+        {
+          "title": "365 天",
+          "italic": "计划",
+          "body": "由 Nicky and Pippa Gumbel 撰写。Classic 365、Express 365 和 Youth 365 计划带你读完整本圣经，每天包括旧约和新约的一段，以及一篇诗篇或箴言。Gumbel 一家的释经引出每天的主题，帮助你更深入地明白神的话语，并切实地应用在生活中。",
+          "actionLabel": "试试今天的 Classic 365",
+          "actionHref": "/reading",
+          "imageAlt": "一位男士在书架前的书桌旁录音"
+        },
+        {
+          "title": "主题",
+          "italic": "计划",
+          "body": "如果你想专注于焦虑、关系和人生目的等话题，我们的主题计划取自 Express 365 计划，会帮助你把圣经的智慧用在日常生活里。",
+          "actionLabel": "试试我们的主题计划",
+          "actionHref": "/plans",
+          "imageAlt": "一位戴着耳机的女性在驶过的公交车旁等候"
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "现在就开始",
+      "heading": "下载免费应用",
+      "italic": "就在今天",
+      "body": "想获得 365 天计划和主题计划的最佳体验，请下载免费的 Bible Daily From Alpha 应用。",
+      "cta": "立即下载",
+      "imageAlt": "一位戴着耳机的男士看着手机微笑"
+    }
+  },
+  "ar": {
+    "hero": {
+      "title": "هل يثير فضولك",
+      "italic": "الكتاب المقدس؟",
+      "cta": "نزّل التطبيق",
+      "imageAlt": "يدان تمسكان هاتفًا مفتوحًا على Bible Daily from Alpha"
+    },
+    "start": {
+      "eyebrow": "هناك تطبيق لهذا",
+      "heading": "ابدأ بخطوة صغيرة",
+      "italic": "ابدأ اليوم",
+      "body": [
+        "لقراءة كلمة الله أثر إيجابي في التوتر والقلق والوحدة والرجاء*. يجعل Bible Daily from Alpha الكتاب المقدس في المتناول وقريبًا من الحياة ومشوقًا، ويساعدك على تطبيق حكمته في حياتك اليومية.",
+        "استكشف خطط قراءة مجانية، واقرأ أو استمع أينما كنت في رحلتك."
+      ],
+      "cta": "اكتشف خططنا",
+      "imageAlts": [
+        "امرأة في الخارج تمسك هاتفًا وتضع سمّاعتين",
+        "رجل يرتدي قبعة بجانب عبارة أن كثيرًا يمكن أن يتغير في سنة",
+        "يدان تمسكان هاتفًا مفتوحًا على Bible Daily from Alpha",
+        "امرأة تضع سمّاعتين تنتظر بجانب حافلة عابرة"
+      ]
+    },
+    "impact": {
+      "stat": "99%",
+      "statBefore": "من المستخدمين المنتظمين قالوا إن Bible Daily From Alpha أحدث",
+      "statEmphasis": "أثرًا إيجابيًا",
+      "statMiddle": "في",
+      "statClose": "حياتهم",
+      "quote": "يقفز قلبي كل صباح عندما أقرأ Bible Daily",
+      "attribution": "Darlene Zschech، قائدة تسبيح",
+      "usersFigure": "14.4m",
+      "usersWord": "مستخدمًا",
+      "usersSince": "منذ 2010",
+      "countries": "مستخدمون في كل بلد في العالم",
+      "languagesFigure": "12",
+      "languagesLabel": "لغات... والعدد في ازدياد!",
+      "photoAlt": "امرأة مبتسمة تضع سمّاعتين وتمسك هاتفًا"
+    },
+    "video": {
+      "url": "",
+      "alt": "رجل يمشي أمام باب أمامي فيروزي"
+    },
+    "plans": {
+      "eyebrow": "خطط القراءة",
+      "heading": "اعثر على خطة تناسب",
+      "italic": "حياتك",
+      "body": "سواء كنت تبحث عن خطة لعام كامل أو تريد أن تعرف ماذا يقول الكتاب المقدس عن موضوعات محددة، يمكنك استكشاف الكتاب المقدس بالسرعة التي تناسبك.",
+      "cta": "اكتشف خططنا",
+      "cards": [
+        {
+          "title": "365 يومًا",
+          "italic": "خطط",
+          "body": "كتبها Nicky and Pippa Gumbel. تغطي خطط Classic 365 وExpress 365 وYouth 365 الكتاب المقدس كله، وتشمل كل يوم جزءًا من العهد القديم والعهد الجديد بالإضافة إلى مزمور أو مثل. يُبرز تعليق عائلة Gumbel موضوعات كل يوم لتفهم كلمة الله بعمق أكبر وتطبقها عمليًا في حياتك.",
+          "actionLabel": "جرّب Classic 365 لهذا اليوم",
+          "actionHref": "/reading",
+          "imageAlt": "رجل يسجّل أمام مكتب وأرفف كتب"
+        },
+        {
+          "title": "حسب الموضوع",
+          "italic": "خطط",
+          "body": "إذا أردت التركيز على موضوعات مثل القلق والعلاقات والهدف، فإن خططنا حسب الموضوع، المأخوذة من خطة Express 365، ستساعدك على تطبيق حكمة الكتاب المقدس في حياتك اليومية.",
+          "actionLabel": "جرّب خططنا حسب الموضوع",
+          "actionHref": "/plans",
+          "imageAlt": "امرأة تضع سمّاعتين تنتظر بجانب حافلة عابرة"
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "انطلق",
+      "heading": "نزّل التطبيق المجاني",
+      "italic": "اليوم",
+      "body": "للحصول على أفضل تجربة لخطط 365 يومًا وخطط الموضوعات، نزّل تطبيق Bible Daily From Alpha المجاني.",
+      "cta": "نزّل الآن",
+      "imageAlt": "رجل يضع سمّاعتين ويبتسم وهو ينظر إلى هاتفه"
+    }
+  },
+  "vi": {
+    "hero": {
+      "title": "Bạn tò mò về",
+      "italic": "Kinh Thánh?",
+      "cta": "Tải ứng dụng",
+      "imageAlt": "Đôi tay đang cầm điện thoại mở Bible Daily from Alpha"
+    },
+    "start": {
+      "eyebrow": "Đã có ứng dụng cho việc này",
+      "heading": "Bắt đầu từ những bước nhỏ",
+      "italic": "bắt đầu hôm nay",
+      "body": [
+        "Đọc Lời Chúa có tác động tích cực đến căng thẳng, lo âu, cô đơn và niềm hy vọng*. Bible Daily from Alpha giúp Kinh Thánh trở nên dễ tiếp cận, sát với đời sống và hấp dẫn, đồng thời giúp bạn áp dụng sự khôn ngoan của Kinh Thánh vào từng ngày.",
+        "Khám phá các kế hoạch đọc miễn phí, rồi đọc hoặc nghe ở bất cứ đâu trên hành trình của bạn."
+      ],
+      "cta": "Khám phá các kế hoạch của chúng tôi",
+      "imageAlts": [
+        "Một phụ nữ ở ngoài trời cầm điện thoại và đeo tai nghe",
+        "Một người đàn ông đội mũ đứng cạnh dòng chữ rằng nhiều điều có thể thay đổi trong một năm",
+        "Đôi tay đang cầm điện thoại mở Bible Daily from Alpha",
+        "Một phụ nữ đeo tai nghe đứng chờ bên một chiếc xe buýt đang đi qua"
+      ]
+    },
+    "impact": {
+      "stat": "99%",
+      "statBefore": "người dùng thường xuyên nói rằng Bible Daily From Alpha đã tạo",
+      "statEmphasis": "tác động tích cực",
+      "statMiddle": "đến",
+      "statClose": "đời sống của họ",
+      "quote": "Lòng tôi reo vui mỗi sáng khi tôi đọc Bible Daily",
+      "attribution": "Darlene Zschech, người dẫn thờ phượng",
+      "usersFigure": "14.4m",
+      "usersWord": "người dùng",
+      "usersSince": "từ năm 2010",
+      "countries": "Người dùng ở mọi quốc gia trên thế giới",
+      "languagesFigure": "12",
+      "languagesLabel": "ngôn ngữ... và vẫn đang tăng thêm!",
+      "photoAlt": "Một phụ nữ mỉm cười đeo tai nghe đang cầm điện thoại"
+    },
+    "video": {
+      "url": "",
+      "alt": "Một người đàn ông đi ngang qua cánh cửa trước màu xanh ngọc"
+    },
+    "plans": {
+      "eyebrow": "Kế hoạch đọc",
+      "heading": "Tìm một kế hoạch phù hợp",
+      "italic": "với đời sống của bạn",
+      "body": "Dù bạn đang tìm một kế hoạch trọn năm hay muốn biết Kinh Thánh nói gì về những chủ đề cụ thể, bạn có thể khám phá Kinh Thánh theo nhịp của mình.",
+      "cta": "Khám phá các kế hoạch của chúng tôi",
+      "cards": [
+        {
+          "title": "365 ngày",
+          "italic": "kế hoạch",
+          "body": "Do Nicky and Pippa Gumbel viết, các kế hoạch Classic 365, Express 365 và Youth 365 đi qua toàn bộ Kinh Thánh, mỗi ngày gồm một phần Cựu Ước và Tân Ước cùng một thi thiên hoặc châm ngôn. Phần giải nghĩa của gia đình Gumbel làm nổi bật chủ đề mỗi ngày, giúp bạn hiểu Lời Chúa sâu hơn và áp dụng cách thực tế vào đời sống.",
+          "actionLabel": "Thử Classic 365 hôm nay",
+          "actionHref": "/reading",
+          "imageAlt": "Một người đàn ông thu âm tại bàn làm việc trước giá sách"
+        },
+        {
+          "title": "Theo chủ đề",
+          "italic": "kế hoạch",
+          "body": "Nếu bạn muốn tập trung vào các chủ đề như lo âu, các mối quan hệ và mục đích sống, các kế hoạch theo chủ đề của chúng tôi, lấy từ kế hoạch Express 365, sẽ giúp bạn áp dụng sự khôn ngoan của Kinh Thánh vào đời sống hằng ngày.",
+          "actionLabel": "Thử các kế hoạch theo chủ đề",
+          "actionHref": "/plans",
+          "imageAlt": "Một phụ nữ đeo tai nghe đứng chờ bên một chiếc xe buýt đang đi qua"
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Bắt đầu thôi",
+      "heading": "Tải ứng dụng miễn phí",
+      "italic": "hôm nay",
+      "body": "Để trải nghiệm tốt nhất các kế hoạch 365 ngày và các kế hoạch theo chủ đề, hãy tải ứng dụng miễn phí Bible Daily From Alpha.",
+      "cta": "Tải ngay",
+      "imageAlt": "Một người đàn ông đeo tai nghe mỉm cười nhìn điện thoại"
+    }
+  },
+  "th": {
+    "hero": {
+      "title": "อยากรู้เกี่ยวกับ",
+      "italic": "พระคัมภีร์ไหม?",
+      "cta": "ดาวน์โหลดแอป",
+      "imageAlt": "มือถือโทรศัพท์ที่เปิด Bible Daily from Alpha อยู่"
+    },
+    "start": {
+      "eyebrow": "มีแอปสำหรับเรื่องนี้",
+      "heading": "เริ่มจากเล็ก ๆ",
+      "italic": "เริ่มวันนี้",
+      "body": [
+        "การอ่านพระวจนะของพระเจ้าส่งผลดีต่อความเครียด ความวิตกกังวล ความเหงา และความหวัง*. Bible Daily from Alpha ทำให้พระคัมภีร์เข้าถึงได้ เกี่ยวข้องกับชีวิต และชวนให้อ่าน และช่วยให้คุณนำปัญญาของพระคัมภีร์ไปใช้ในชีวิตประจำวัน",
+        "สำรวจแผนการอ่านฟรี แล้วอ่านหรือฟังได้ทุกที่บนเส้นทางของคุณ"
+      ],
+      "cta": "ค้นพบแผนของเรา",
+      "imageAlts": [
+        "ผู้หญิงยืนข้างนอกถือโทรศัพท์และใส่หูฟัง",
+        "ผู้ชายสวมหมวกยืนข้างข้อความว่าหลายสิ่งเปลี่ยนแปลงได้ในหนึ่งปี",
+        "มือถือโทรศัพท์ที่เปิด Bible Daily from Alpha อยู่",
+        "ผู้หญิงใส่หูฟังรออยู่ข้างรถบัสที่กำลังผ่านไป"
+      ]
+    },
+    "impact": {
+      "stat": "99%",
+      "statBefore": "ของผู้ใช้ประจำกล่าวว่า Bible Daily From Alpha ได้สร้าง",
+      "statEmphasis": "ผลกระทบเชิงบวก",
+      "statMiddle": "ต่อ",
+      "statClose": "ชีวิตของพวกเขา",
+      "quote": "หัวใจของฉันตื่นเต้นทุกเช้าเมื่อฉันอ่าน Bible Daily",
+      "attribution": "Darlene Zschech, ผู้นำนมัสการ",
+      "usersFigure": "14.4m",
+      "usersWord": "ผู้ใช้",
+      "usersSince": "ตั้งแต่ปี 2010",
+      "countries": "มีผู้ใช้ในทุกประเทศทั่วโลก",
+      "languagesFigure": "12",
+      "languagesLabel": "ภาษา... และยังเพิ่มขึ้นอีก!",
+      "photoAlt": "ผู้หญิงยิ้มใส่หูฟังขณะถือโทรศัพท์"
+    },
+    "video": {
+      "url": "",
+      "alt": "ผู้ชายเดินผ่านประตูหน้าบ้านสีเขียวอมฟ้า"
+    },
+    "plans": {
+      "eyebrow": "แผนการอ่าน",
+      "heading": "หาแผนที่เหมาะ",
+      "italic": "กับชีวิตของคุณ",
+      "body": "ไม่ว่าคุณจะมองหาแผนยาวหนึ่งปี หรืออยากรู้ว่าพระคัมภีร์พูดถึงหัวข้อใดเป็นพิเศษ คุณสามารถสำรวจพระคัมภีร์ได้ตามจังหวะของคุณ",
+      "cta": "ค้นพบแผนของเรา",
+      "cards": [
+        {
+          "title": "365 วัน",
+          "italic": "แผน",
+          "body": "เขียนโดย Nicky and Pippa Gumbel แผน Classic 365, Express 365 และ Youth 365 พาคุณอ่านพระคัมภีร์ทั้งเล่ม โดยแต่ละวันมีตอนจากพันธสัญญาเดิมและพันธสัญญาใหม่ พร้อมสดุดีหรือสุภาษิต คำอธิบายของตระกูล Gumbel ดึงธีมของแต่ละวันออกมา เพื่อให้คุณเข้าใจพระวจนะของพระเจ้าลึกขึ้นและนำไปใช้ได้จริงในชีวิต",
+          "actionLabel": "ลอง Classic 365 ของวันนี้",
+          "actionHref": "/reading",
+          "imageAlt": "ผู้ชายกำลังบันทึกเสียงที่โต๊ะหน้าชั้นหนังสือ"
+        },
+        {
+          "title": "ตามหัวข้อ",
+          "italic": "แผน",
+          "body": "หากคุณอยากเน้นหัวข้ออย่างความวิตกกังวล ความสัมพันธ์ และจุดประสงค์ แผนตามหัวข้อของเราซึ่งนำมาจากแผน Express 365 จะช่วยให้คุณนำปัญญาของพระคัมภีร์ไปใช้ในชีวิตประจำวัน",
+          "actionLabel": "ลองแผนตามหัวข้อของเรา",
+          "actionHref": "/plans",
+          "imageAlt": "ผู้หญิงใส่หูฟังรออยู่ข้างรถบัสที่กำลังผ่านไป"
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "เริ่มกันเลย",
+      "heading": "ดาวน์โหลดแอปฟรี",
+      "italic": "วันนี้",
+      "body": "เพื่อประสบการณ์ที่ดีที่สุดกับแผน 365 วันและแผนตามหัวข้อของเรา ให้ดาวน์โหลดแอปฟรี Bible Daily From Alpha",
+      "cta": "ดาวน์โหลดเลย",
+      "imageAlt": "ชายใส่หูฟังยิ้มขณะมองโทรศัพท์"
+    }
+  },
+  "id": {
+    "hero": {
+      "title": "Penasaran dengan",
+      "italic": "Alkitab?",
+      "cta": "Unduh aplikasinya",
+      "imageAlt": "Tangan memegang ponsel yang terbuka di Bible Daily from Alpha"
+    },
+    "start": {
+      "eyebrow": "Ada aplikasi untuk itu",
+      "heading": "Mulai dari yang kecil",
+      "italic": "mulai hari ini",
+      "body": [
+        "Membaca Firman Allah berdampak positif pada stres, kecemasan, kesepian, dan pengharapan*. Bible Daily from Alpha membuat Alkitab mudah dijangkau, relevan, dan menarik, serta menolong Anda menerapkan hikmatnya dalam kehidupan sehari-hari.",
+        "Jelajahi rencana baca gratis, lalu baca atau dengarkan di mana pun Anda berada dalam perjalanan Anda."
+      ],
+      "cta": "Temukan rencana kami",
+      "imageAlts": [
+        "Seorang perempuan di luar ruangan memegang ponsel dan memakai earphone",
+        "Seorang pria bertopi di samping kata-kata bahwa banyak hal dapat berubah dalam setahun",
+        "Tangan memegang ponsel yang terbuka di Bible Daily from Alpha",
+        "Seorang perempuan memakai headphone menunggu di samping bus yang lewat"
+      ]
+    },
+    "impact": {
+      "stat": "99%",
+      "statBefore": "pengguna rutin mengatakan bahwa Bible Daily From Alpha telah memberi",
+      "statEmphasis": "dampak positif",
+      "statMiddle": "bagi",
+      "statClose": "hidup mereka",
+      "quote": "Hatiku bersukacita setiap pagi ketika aku membaca Bible Daily",
+      "attribution": "Darlene Zschech, pemimpin pujian",
+      "usersFigure": "14.4m",
+      "usersWord": "pengguna",
+      "usersSince": "sejak 2010",
+      "countries": "Pengguna di setiap negara di dunia",
+      "languagesFigure": "12",
+      "languagesLabel": "bahasa... dan terus bertambah!",
+      "photoAlt": "Seorang perempuan tersenyum dengan headphone sambil memegang ponsel"
+    },
+    "video": {
+      "url": "",
+      "alt": "Seorang pria berjalan melewati pintu depan berwarna hijau kebiruan"
+    },
+    "plans": {
+      "eyebrow": "Rencana baca",
+      "heading": "Temukan rencana yang sesuai",
+      "italic": "dengan hidup Anda",
+      "body": "Baik Anda mencari rencana setahun penuh maupun ingin tahu apa yang Alkitab katakan tentang topik tertentu, Anda dapat menjelajahi Alkitab dengan kecepatan Anda sendiri.",
+      "cta": "Temukan rencana kami",
+      "cards": [
+        {
+          "title": "365 hari",
+          "italic": "rencana",
+          "body": "Ditulis oleh Nicky and Pippa Gumbel, rencana Classic 365, Express 365, dan Youth 365 mencakup seluruh Alkitab, dengan bagian Perjanjian Lama dan Perjanjian Baru serta sebuah Mazmur atau Amsal setiap hari. Komentar keluarga Gumbel mengangkat tema setiap hari agar Anda memahami Firman Allah lebih dalam dan menerapkannya secara praktis dalam hidup Anda.",
+          "actionLabel": "Coba Classic 365 hari ini",
+          "actionHref": "/reading",
+          "imageAlt": "Seorang pria merekam di meja di depan rak buku"
+        },
+        {
+          "title": "Bertema",
+          "italic": "rencana",
+          "body": "Jika Anda ingin berfokus pada topik seperti kecemasan, hubungan, dan tujuan hidup, rencana bertema kami, yang diambil dari rencana Express 365, akan menolong Anda menerapkan hikmat Alkitab dalam kehidupan sehari-hari.",
+          "actionLabel": "Coba rencana bertema kami",
+          "actionHref": "/plans",
+          "imageAlt": "Seorang perempuan memakai headphone menunggu di samping bus yang lewat"
+        }
+      ]
+    },
+    "download": {
+      "eyebrow": "Mulai sekarang",
+      "heading": "Unduh aplikasi gratisnya",
+      "italic": "hari ini",
+      "body": "Untuk pengalaman terbaik dengan rencana 365 hari dan rencana bertema kami, unduh aplikasi gratis Bible Daily From Alpha.",
+      "cta": "Unduh sekarang",
+      "imageAlt": "Seorang pria dengan earphone tersenyum memandang ponselnya"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+---
+import DonationResult from '../../../../components/DonationResult.astro';
+import { localePaths } from '../../../../data/locales';
+
+export function getStaticPaths() {
+	return localePaths();
+}
+---
+
+<DonationResult kind="cancelled" />

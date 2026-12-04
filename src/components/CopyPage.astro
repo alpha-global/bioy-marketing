@@ -1,0 +1,32 @@
+---
+import { renderMarkdown } from '../lib/markdown';
+
+interface Props {
+	title: string;
+	lede?: string | null;
+	body?: string | null;
+	image?: { src?: string | null; desc?: string | null } | null;
+}
+
+const { title, lede, body, image } = Astro.props;
+const html = renderMarkdown(body);
+---
+
+<article class="mx-auto flex w-full max-w-content flex-col gap-6 px-6 py-12">
+	<h1 class="text-h2 text-black">{title}</h1>
+	{
+		image?.src && (
+			<img class="max-h-[480px] w-full object-cover" src={image.src} alt={image.desc ?? ''} />
+		)
+	}
+	{lede && <p class="text-body-large text-black">{lede}</p>}
+	{
+		html && (
+			<div
+				class="font-jakarta text-body text-black [&_a]:underline [&_h2]:mt-8 [&_h2]:text-h5 [&_h3]:mt-6 [&_h3]:text-title [&_li]:ms-5 [&_ol]:list-decimal [&_p+p]:mt-4 [&_ul]:list-disc"
+				set:html={html}
+			/>
+		)
+	}
+	<slot />
+</article>

@@ -1,0 +1,65 @@
+---
+import { languages, locales } from '../data/locales';
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>Bible Daily From Alpha</title>
+		<link rel="canonical" href={new URL('/en/', Astro.site).href} />
+		{languages.map((language) => <link rel="alternate" hreflang={language.locale} href={new URL(`/${language.locale}/`, Astro.site).href} />)}
+		<link rel="alternate" hreflang="x-default" href={new URL('/en/', Astro.site).href} />
+		<script is:inline src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+	</head>
+	<body class="bg-neutral font-jakarta text-black">
+		<ul id="languages" hidden class="mx-auto flex max-w-content flex-col gap-3 px-6 py-12">
+			{
+				languages.map((language) => (
+					<li>
+						<a class="text-body underline" href={`/${language.locale}/`}>
+							{language.language}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+		<noscript>
+			<ul class="mx-auto flex max-w-content flex-col gap-3 px-6 py-12">
+				{
+					languages.map((language) => (
+						<li>
+							<a href={`/${language.locale}/`}>{language.language}</a>
+						</li>
+					))
+				}
+			</ul>
+		</noscript>
+		<script is:inline define:vars={{ locales }}>
+			const hash = window.location.hash;
+			const identityToken =
+				hash.includes('recovery_token=') ||
+				hash.includes('confirmation_token=') ||
+				hash.includes('invite_token=');
+			if (window.netlifyIdentity) {
+				window.netlifyIdentity.on('init', (user) => {
+					if (!user) {
+						window.netlifyIdentity.on('login', () => {
+							document.location.href = '/admin/';
+						});
+					}
+				});
+			}
+			const list = document.getElementById('languages');
+			if (identityToken) {
+				if (list) list.hidden = false;
+			} else if (window.location.pathname === '/') {
+				const browser = (navigator.language || 'en').slice(0, 2);
+				const locale = locales.includes(browser) ? browser : 'en';
+				window.location.replace(`/${locale}/`);
+			}
+		</script>
+	</body>
+</html>

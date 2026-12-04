@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Button from './Button.astro';
+
+interface Props {
+	image: ImageMetadata;
+	imageAlt: string;
+	title: string;
+	italic: string;
+	body: string;
+	actionLabel: string;
+	actionHref: string;
+	class?: string;
+}
+
+const { image, imageAlt, title, italic, body, actionLabel, actionHref, class: className } = Astro.props;
+---
+
+<article
+	class:list={[
+		'flex flex-col overflow-hidden rounded-xl border border-blue bg-neutral lg:h-[595px] lg:rounded-[6px] lg:border-[0.5px] lg:pb-[5px]',
+		className,
+	]}
+>
+	<Image
+		src={image}
+		alt={imageAlt}
+		width={684}
+		height={452}
+		class="h-[207px] w-full shrink-0 object-cover lg:h-[226px]"
+	/>
+	<div class="flex flex-col gap-[14px] p-[17px] text-brick lg:flex-1 lg:gap-[18px] lg:p-5">
+		<h3>
+			<span class="block font-oswald text-[39px] font-bold uppercase leading-[43px] tracking-[-2.34px] lg:inline lg:text-[43px] lg:leading-none lg:tracking-[-0.06em]">
+				{title}{' '}
+			</span>
+			<span class="block font-instrument text-[49px] italic leading-[52px] lg:inline lg:text-[50px] lg:leading-none lg:tracking-[-0.06em]">{italic}</span>
+		</h3>
+		<p class="font-jakarta text-[15px] font-medium leading-6 lg:flex-1 lg:text-xs lg:leading-[1.65]">{body}</p>
+		<Button href={actionHref} arrow uppercase spread class="lg:w-auto lg:self-end lg:justify-center">{actionLabel}</Button>
+	</div>
+</article>

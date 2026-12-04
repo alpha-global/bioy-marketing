@@ -1,0 +1,164 @@
+---
+import { getImage } from 'astro:assets';
+import still from '../../assets/home/video-still.png';
+
+interface Props {
+	url?: string | null;
+	alt: string;
+}
+
+const { url, alt } = Astro.props;
+
+function embedSrc(value: string | null | undefined): string | undefined {
+	const raw = value?.trim();
+	if (!raw) return undefined;
+	let parsed: URL;
+	try {
+		parsed = new URL(raw);
+	} catch {
+		return undefined;
+	}
+	if (parsed.protocol !== 'https:') return undefined;
+	const host = parsed.hostname.replace(/^www\./, '');
+	if (host === 'youtu.be') {
+		const id = parsed.pathname.split('/').filter(Boolean)[0];
+		return id ? `https://www.youtube.com/embed/${encodeURIComponent(id)}` : undefined;
+	}
+	if (host === 'youtube.com' || host === 'm.youtube.com') {
+		if (parsed.pathname.startsWith('/embed/')) return parsed.toString();
+		const id = parsed.searchParams.get('v');
+		return id ? `https://www.youtube.com/embed/${encodeURIComponent(id)}` : undefined;
+	}
+	if (host === 'player.vimeo.com') return parsed.toString();
+	if (host === 'vimeo.com') {
+		const id = parsed.pathname.split('/').filter(Boolean).pop();
+		return id ? `https://player.vimeo.com/video/${encodeURIComponent(id)}` : undefined;
+	}
+	return undefined;
+}
+
+const embed = embedSrc(url);
+const poster = await getImage({ src: still, width: 1440, format: 'webp' });
+const control =
+	'flex size-14 cursor-pointer items-center justify-center rounded-full bg-black/45 text-neutral backdrop-blur-sm transition-[background-color,translate] duration-300 ease-out hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral motion-reduce:transition-colors lg:size-16';
+---
+
+<section class="bg-neutral pt-[50px] lg:pt-0" aria-label={alt}>
+	{
+		embed ? (
+			<div class="aspect-[157/101] w-full lg:aspect-video">
+				<iframe
+					class="h-full w-full"
+					src={embed}
+					title={alt}
+					loading="lazy"
+					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+					allowfullscreen
+				/>
+			</div>
+		) : (
+			<div class="group relative" data-home-video-player>
+				<video
+					class="block aspect-[157/101] h-auto w-full bg-black object-cover lg:aspect-video"
+					src="/videos/home.mp4"
+					poster={poster.src}
+					aria-label={alt}
+					muted
+					loop
+					playsinline
+					preload="none"
+					data-autoplay
+				/>
+				<div class="pointer-events-none absolute inset-0 flex scale-95 items-center justify-center gap-4 opacity-0 transition-[opacity,scale] duration-500 ease-out group-data-[controls]:pointer-events-auto group-data-[controls]:scale-100 group-data-[controls]:opacity-100 group-data-[controls]:duration-300 motion-reduce:transition-opacity [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:scale-100 [@media(hover:none)]:opacity-100">
+					<button type="button" class:list={[control, 'hover:translate-x-1.5 motion-reduce:hover:translate-x-0']} data-video-play aria-label="Pause video">
+						<svg class="size-6" data-icon-pause viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+							<rect x="6" y="5" width="4" height="14" rx="1" />
+							<rect x="14" y="5" width="4" height="14" rx="1" />
+						</svg>
+						<svg class="hidden size-6" data-icon-play viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+							<path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
+						</svg>
+					</button>
+					<button type="button" class:list={[control, 'hover:-translate-x-1.5 motion-reduce:hover:translate-x-0']} data-video-sound aria-label="Unmute video">
+						<svg class="size-6" data-icon-muted viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" />
+							<path d="m16 9 5 6M21 9l-5 6" />
+						</svg>
+						<svg class="hidden size-6" data-icon-sound viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" />
+							<path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+						</svg>
+					</button>
+				</div>
+			</div>
+		)
+	}
+</section>
+
+<script>
+	for (const player of document.querySelectorAll<HTMLElement>('[data-home-video-player]')) {
+		const video = player.querySelector('video');
+		const play = player.querySelector<HTMLButtonElement>('[data-video-play]');
+		const sound = player.querySelector<HTMLButtonElement>('[data-video-sound]');
+		if (!video || !play || !sound) continue;
+
+		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let pausedByReader = false;
+		new IntersectionObserver(
+			([entry]) => {
+				if (!entry) return;
+				if (entry.isIntersecting && !reduceMotion && !pausedByReader) {
+					video.preload = 'auto';
+					void video.play().catch(() => undefined);
+				} else if (!entry.isIntersecting && !video.paused) {
+					video.pause();
+				}
+			},
+			{ rootMargin: '200px 0px' },
+		).observe(video);
+
+		const show = (button: HTMLElement, icon: string, visible: boolean) =>
+			button.querySelector(`[data-icon-${icon}]`)?.classList.toggle('hidden', !visible);
+
+		const sync = () => {
+			show(play, 'pause', !video.paused);
+			show(play, 'play', video.paused);
+			play.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+			show(sound, 'muted', video.muted);
+			show(sound, 'sound', !video.muted);
+			sound.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
+		};
+
+		let hideTimer: number | undefined;
+		const showControls = () => {
+			window.clearTimeout(hideTimer);
+			player.dataset.controls = '';
+		};
+		const hideControls = (delay: number) => {
+			window.clearTimeout(hideTimer);
+			hideTimer = window.setTimeout(() => {
+				if (!player.querySelector(':focus-visible')) delete player.dataset.controls;
+			}, delay);
+		};
+		player.addEventListener('pointerenter', showControls);
+		player.addEventListener('pointermove', showControls);
+		player.addEventListener('pointerleave', () => hideControls(700));
+		player.addEventListener('focusin', () => {
+			if (player.querySelector(':focus-visible')) showControls();
+		});
+		player.addEventListener('focusout', () => {
+			if (!player.matches(':hover')) hideControls(700);
+		});
+
+		play.addEventListener('click', () => {
+			pausedByReader = !video.paused;
+			if (video.paused) void video.play();
+			else video.pause();
+		});
+		sound.addEventListener('click', () => {
+			video.muted = !video.muted;
+		});
+		for (const event of ['play', 'pause', 'volumechange']) video.addEventListener(event, sync);
+		sync();
+	}
+</script>

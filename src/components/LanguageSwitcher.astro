@@ -1,0 +1,54 @@
+---
+import { languages, localeFromPath, swapLocale, type Locale } from '../data/locales';
+
+interface Props {
+	tone?: 'default' | 'overlay';
+	compact?: boolean;
+	locale?: Locale;
+}
+
+const { tone = 'default', compact = false, locale: localeProp } = Astro.props;
+const pathname = Astro.url.pathname;
+const locale = localeProp ?? localeFromPath(pathname);
+
+function hrefFor(next: Locale) {
+	return swapLocale(pathname, next);
+}
+---
+
+<details class={compact ? 'shrink-0' : 'relative'}>
+	<summary
+		class:list={[
+			'inline-flex cursor-pointer list-none items-center justify-center rounded-full border px-button-x py-button-y font-jakarta text-[14px] font-semibold uppercase leading-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red [&::-webkit-details-marker]:hidden',
+			tone === 'overlay' ? 'border-neutral text-neutral' : 'border-black text-black',
+			compact && 'min-h-11 header-snug:px-3.5 header-tight:px-2.5',
+		]}
+	>
+		<span class="sr-only">Language: </span>{locale}
+	</summary>
+	<ul
+		class:list={[
+			'z-50 mt-2 flex flex-col rounded-2xl border border-black bg-neutral p-2',
+			!compact && 'absolute end-0 max-h-80 w-56 overflow-auto',
+			compact && 'absolute inset-x-6 top-full max-h-[70vh] overflow-auto shadow-lg',
+		]}
+	>
+		{
+			languages.map((language) => (
+				<li>
+					<a
+						href={hrefFor(language.locale)}
+						hreflang={language.locale}
+						aria-current={language.locale === locale ? 'true' : undefined}
+						class:list={[
+							'block rounded-xl px-3 py-2 font-jakarta text-sm text-black hover:bg-sand',
+							language.locale === locale && 'font-semibold text-red',
+						]}
+					>
+						{language.language}
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</details>

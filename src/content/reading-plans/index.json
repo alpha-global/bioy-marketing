@@ -1,0 +1,160 @@
+{
+  "en": {
+    "title": "Reading plans",
+    "intro": {
+      "eyebrow": "Reading plans",
+      "heading": "Find what you’re",
+      "italic": "looking for"
+    },
+    "actions": {
+      "download": "Download now",
+      "readNow": "Read now",
+      "readOnline": "Read online",
+      "buyBook": "Buy as a book",
+      "youVersion": "Read on YouVersion"
+    },
+    "thirtyDays": {
+      "eyebrow": "Just 30 days",
+      "heading": "30 days in the",
+      "italic": "Bible",
+      "points": [
+        "An engaging introduction to the Bible in just 30 days",
+        "Best suited for those interested in starting to read the Bible",
+        "Based on Nicky Gumbel’s book, 30 Days"
+      ],
+      "readHref": "/30days",
+      "bookHref": "",
+      "youVersionHref": "https://www.bible.com/organizations/452aa645-ff2c-4a22-81e1-1e51718c5663?utm_source=bnapweb&utm_medium=page&utm_campaign=30days",
+      "imageAlt": "A man smiling as he listens through earphones"
+    },
+    "themed": {
+      "eyebrow": "Topical plans",
+      "heading": "Themed Bible",
+      "italic": "plans",
+      "points": [
+        "Topical plans sharing Biblical wisdom on various themes",
+        "Best suited for those interested in hearing what the Bible has to say on a specific topic",
+        "Curated from Nicky and Pippa Gumbel’s 365-Day Plans"
+      ],
+      "readHref": "/plans/themed",
+      "youVersionHref": "https://www.bible.com/organizations/452aa645-ff2c-4a22-81e1-1e51718c5663?utm_source=bnapweb&utm_medium=page&utm_campaign=themed",
+      "imageAlt": "A woman smiling at her phone outdoors"
+    },
+    "yearly": {
+      "eyebrow": "A whole year",
+      "heading": "365-day",
+      "italic": "plan",
+      "points": [
+        "A year-long plan",
+        "Each day includes passages from Psalms or Proverbs, the Old Testament and the New Testament.",
+        "In-depth commentary from Nicky and Pippa Gumbel draws out a daily theme from the passages."
+      ],
+      "editions": {
+        "classic": {
+          "title": "Classic 365",
+          "summary": "Covers every verse of the Bible",
+          "duration": "21 minutes a day",
+          "imageAlt": "Nicky Gumbel recording at a microphone"
+        },
+        "express": {
+          "title": "Express 365",
+          "summary": "Covers selected portions of scripture",
+          "duration": "12 minutes a day",
+          "imageAlt": "A man in headphones shading his eyes from the sun"
+        },
+        "youth": {
+          "title": "Youth 365",
+          "summary": "Covers selected portions of scripture with everyday application from Toby Stokes",
+          "duration": "12 minutes a day",
+          "imageAlt": "A young woman in headphones waiting for a bus"
+        }
+      }
+    },
+    "themedListing": {
+      "title": "Themed reading plans",
+      "eyebrow": "Themed reading plans",
+      "heading": "Themed reading",
+      "italic": "plans",
+      "readNow": "Read now"
+    }
+  },
+  "ar": {
+    "title": "خطط القراءة",
+    "intro": {
+      "eyebrow": "خطط القراءة",
+      "heading": "اعثر على ما",
+      "italic": "تبحث عنه"
+    },
+    "actions": {
+      "download": "نزّل الآن",
+      "readNow": "اقرأ الآن",
+      "readOnline": "اقرأ عبر الإنترنت",
+      "buyBook": "اشترِه ككتاب",
+      "youVersion": "اقرأ على YouVersion"
+    },
+    "thirtyDays": {
+      "eyebrow": "30 يومًا فقط",
+      "heading": "30 يومًا في",
+      "italic": "الكتاب المقدس",
+      "points": [
+        "مقدمة شيّقة إلى الكتاب المقدس في 30 يومًا فقط",
+        "مناسبة لمن يرغب في بدء قراءة الكتاب المقدس",
+        "مبنية على كتاب Nicky Gumbel، 30 Days"
+      ],
+      "readHref": "/30days",
+      "bookHref": "",
+      "youVersionHref": "https://www.bible.com/organizations/452aa645-ff2c-4a22-81e1-1e51718c5663?utm_source=bnapweb&utm_medium=page&utm_campaign=30days",
+      "imageAlt": "رجل يبتسم وهو يستمع عبر سمّاعتين"
+    },
+    "themed": {
+      "eyebrow": "خطط موضوعية",
+      "heading": "خطط الكتاب المقدس",
+      "italic": "حسب الموضوع",
+      "points": [
+        "خطط موضوعية تشارك حكمة الكتاب المقدس حول موضوعات متنوعة",
+        "مناسبة لمن يريد أن يسمع ما يقوله الكتاب المقدس عن موضوع محدد",
+        "مختارة من خطط 365 يومًا لـ Nicky وPippa Gumbel"
+      ],
+      "readHref": "/plans/themed",
+      "youVersionHref": "https://www.bible.com/organizations/452aa645-ff2c-4a22-81e1-1e51718c5663?utm_source=bnapweb&utm_medium=page&utm_campaign=themed",
+      "imageAlt": "امرأة تبتسم وهي تنظر إلى هاتفها في الهواء الطلق"
+    },
+    "yearly": {
+      "eyebrow": "عام كامل",
+      "heading": "خطة",
+      "italic": "365 يومًا",
+      "points": [
+        "خطة لمدة عام كامل",
+        "يتضمن كل يوم مقاطع من المزامير أو الأمثال، ومن العهد القديم والعهد الجديد.",
+        "يستخرج تعليق Nicky وPippa Gumbel المعمّق موضوعًا يوميًا من المقاطع."
+      ],
+      "editions": {
+        "classic": {
+          "title": "Classic 365",
+          "summary": "يغطي كل آية في الكتاب المقدس",
+          "duration": "21 دقيقة يوميًا",
+          "imageAlt": "Nicky Gumbel يسجّل أمام ميكروفون"
+        },
+        "express": {
+          "title": "Express 365",
+          "summary": "يغطي أجزاء مختارة من الكتاب المقدس",
+          "duration": "12 دقيقة يوميًا",
+          "imageAlt": "رجل يضع سمّاعتين ويحجب الشمس عن عينيه"
+        },
+        "youth": {
+          "title": "Youth 365",
+          "summary": "يغطي أجزاء مختارة من الكتاب المقدس مع تطبيق عملي يومي من Toby Stokes",
+          "duration": "12 دقيقة يوميًا",
+          "imageAlt": "شابة تضع سمّاعتين تنتظر الحافلة"
+        }
+      }
+    },
+    "themedListing": {
+      "title": "خطط القراءة الموضوعية",
+      "eyebrow": "خطط القراءة الموضوعية",
+      "heading": "خطط القراءة",
+      "italic": "الموضوعية",
+      "readNow": "اقرأ الآن"
+    }
+  }
+}

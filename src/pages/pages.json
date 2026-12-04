@@ -1,4 +1,0 @@
-{
-  "layout": "dynamicPage",
-  "permalink": "/{{ locale }}/{{ title | slug }}/index.html"
-}

@@ -1,0 +1,45 @@
+---
+import DisplayHeading from './DisplayHeading.astro';
+import Eyebrow from './Eyebrow.astro';
+import { paragraphs } from '../../data/text';
+
+interface Props {
+	eyebrow: string;
+	heading: string;
+	italic: string;
+	left: string;
+	right: string;
+	highlight: string;
+}
+
+const { eyebrow, heading, italic, left, right, highlight } = Astro.props;
+const columns = [paragraphs(left), paragraphs(right)];
+---
+
+<section class="bg-neutral px-6 py-[50px] lg:px-12 lg:py-20 xl:px-28">
+	<div class="desktop-fit mx-auto flex w-full max-w-page flex-col gap-[18px] lg:gap-8">
+		<div class="flex flex-col gap-[18px] text-brick lg:gap-6">
+			<Eyebrow>{eyebrow}</Eyebrow>
+			<DisplayHeading heading={heading} italic={italic} size="title" level={1} class="text-red" />
+		</div>
+		<div class="grid gap-[26px] lg:grid-cols-2 lg:gap-12">
+			{
+				columns.map((column, index) => (
+					<div class="flex flex-col gap-[26px] text-brick lg:gap-6">
+						<div class="hidden py-2.5 lg:block" aria-hidden="true">
+							<div class="h-px bg-red" />
+						</div>
+						<div class="space-y-[1lh] font-jakarta text-base font-medium leading-[26px] lg:text-body">
+							{column.map((paragraph) => <p>{paragraph}</p>)}
+						</div>
+						{index === 1 && (
+							<p class="font-jakarta text-[25px] font-semibold leading-[26px] lg:text-[32px] lg:leading-[1.18]">
+								{highlight}
+							</p>
+						)}
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>

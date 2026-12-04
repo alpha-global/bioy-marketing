@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import type { ThemedPlan } from '../../data/plans';
+import Button from '../Button.astro';
+import PlanHeading from './PlanHeading.astro';
+
+interface Props {
+	plan: ThemedPlan;
+	readNow: string;
+	href: string;
+}
+
+const { plan, readNow, href } = Astro.props;
+const photoClass =
+	'h-[318px] w-full rounded-[10px] object-cover lg:h-[562px] lg:w-[49.86%] lg:shrink-0 lg:rounded-none lg:rounded-t-[10.85px]';
+const photoStyle = plan.image.position ? `object-position: ${plan.image.position};` : undefined;
+---
+
+<section
+	class="bg-[var(--plan-bg)] text-[var(--plan-fg)] lg:pt-[50px]"
+	style={`--plan-bg: ${plan.colors.background}; --plan-fg: ${plan.colors.foreground};`}
+>
+	<div class="desktop-fit mx-auto flex w-full max-w-page flex-col gap-[18px] px-6 py-[50px] lg:flex-row lg:items-center lg:gap-0 lg:p-0">
+		<div class="flex flex-col gap-[18px] lg:order-last lg:min-w-0 lg:flex-1 lg:gap-7 lg:px-12 xl:px-28">
+			<PlanHeading heading={plan.title} italic={plan.italic} />
+			<div class="flex flex-col gap-[18px] lg:gap-7">
+				<p class="font-jakarta text-base font-medium leading-6 lg:max-w-[534px] lg:text-body-large">{plan.summary}</p>
+				<Button
+					href={href}
+					variant="outline-current"
+					arrow
+					uppercase
+					spread
+					class="min-h-[44px] max-lg:px-[15px] max-lg:py-[11px] lg:min-h-0 lg:w-auto lg:self-start lg:justify-center"
+				>
+					{readNow}
+				</Button>
+			</div>
+		</div>
+		{
+			typeof plan.image.src === 'string' ? (
+				<img
+					src={plan.image.src}
+					alt={plan.image.alt}
+					loading="lazy"
+					decoding="async"
+					class={photoClass}
+					style={photoStyle}
+				/>
+			) : (
+				<Image
+					src={plan.image.src}
+					alt={plan.image.alt}
+					widths={[480, 720, 1080, 1440]}
+					sizes="(min-width: 64rem) 50vw, 100vw"
+					class={photoClass}
+					style={photoStyle}
+				/>
+			)
+		}
+	</div>
+</section>

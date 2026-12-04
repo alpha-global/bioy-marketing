@@ -1,0 +1,163 @@
+---
+import planPhoto from '../assets/plans/classic-365.jpg';
+import bookmark from '../assets/logo/bookmark.svg';
+import wordmark from '../assets/logo/wordmark.svg';
+import wordmarkAndIcon from '../assets/logo/wordmark-and-icon.svg';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import Noise from '../components/Noise.astro';
+import PageIntro from '../components/PageIntro.astro';
+import PlanCard from '../components/PlanCard.astro';
+import Layout from '../layouts/Layout.astro';
+
+const colors = [
+	['bg-neutral', 'neutral', '#FFFEEE'],
+	['bg-brick', 'brick', '#6C2C25'],
+	['bg-red', 'red', '#E42312'],
+	['bg-blue', 'blue', '#ACCDD6'],
+	['bg-maroon', 'maroon', '#9D0000'],
+	['bg-black', 'black', '#1A1A1A'],
+	['bg-sand', 'sand', '#E4BC81'],
+	['bg-pinks', 'pinks', '#FBA5E4'],
+	['bg-dark-gray', 'dark-gray', '#333333'],
+] as const;
+
+const textStyles = [
+	['text-h1', 'H1'],
+	['text-h2', 'H2'],
+	['text-h2-display', 'H2 display'],
+	['text-h3', 'H3'],
+	['text-h5', 'H5'],
+	['text-title', 'Title'],
+	['text-section-title', 'Section title'],
+	['text-eyebrow', 'Eyebrow'],
+	['text-body', 'Body'],
+	['text-body-large', 'Body large'],
+	['text-button', 'Button'],
+	['text-devotion-body', 'Devotion body'],
+	['text-devotion-subtitle', 'Devotion subtitle'],
+	['text-pull-quote', 'Pull quote'],
+	['text-scripture', 'Scripture'],
+] as const;
+
+const icons = [
+	'menu',
+	'arrow-right',
+	'check',
+	'chevron-left',
+	'chevron-right',
+	'play',
+	'rotate-ccw',
+	'rotate-cw',
+	'skip-back',
+	'skip-forward',
+	'x',
+] as const;
+
+const logos = [
+	{ src: wordmark, alt: 'BDFA wordmark' },
+	{ src: bookmark, alt: 'BDFA bookmark' },
+	{ src: wordmarkAndIcon, alt: 'BDFA wordmark and bookmark' },
+];
+---
+
+<Layout title="BDFA foundations" noindex alternates={false}>
+	<PageIntro eyebrow="Reading plans" heading="Find what you’re" italic="looking for" />
+	<div class="mx-auto flex max-w-page flex-col gap-section px-content-y py-header-y">
+		<section class="flex max-w-content flex-col gap-content-y" aria-labelledby="buttons">
+			<h2 id="buttons" class="text-h5 text-brick">Buttons</h2>
+			<div class="flex flex-wrap items-center gap-button-x">
+				<Button href="#download" arrow uppercase>Download the app</Button>
+				<Button href="#download" variant="solid-red">Download now</Button>
+				<Button variant="outline-black" uppercase>EN</Button>
+			</div>
+			<div class="bg-black p-button-x">
+				<Button href="#download" variant="outline-neutral" uppercase>Download the app</Button>
+			</div>
+		</section>
+
+		<section class="flex max-w-[342px] flex-col gap-content-y" aria-labelledby="plan-card">
+			<h2 id="plan-card" class="text-h5 text-brick">Plan card</h2>
+			<PlanCard
+				image={planPhoto}
+				imageAlt="A person recording a reading at a desk"
+				title="365-day"
+				italic="plans"
+				body="Written by Nicky and Pippa Gumbel, the Classic 365, Express 365 and Youth 365 plans cover the whole Bible, including a part of the Old and New Testaments plus a Psalm or Proverb every day. The Gumbels’ commentary draws out themes each day to give a deeper understanding of God’s Word, helping you apply it practically to your life."
+				actionLabel="Try today’s Classic 365"
+				actionHref="/reading"
+			/>
+		</section>
+
+		<section class="flex max-w-content flex-col gap-content-y" aria-labelledby="noise">
+			<h2 id="noise" class="text-h5 text-brick">Multitone noise</h2>
+			<div class="grid grid-cols-2 gap-button-gap">
+				<Noise class="h-40 border border-black/10 bg-neutral" />
+				<Noise class="h-40 bg-brick" />
+			</div>
+		</section>
+
+		<header class="max-w-content">
+			<p class="text-eyebrow text-brick">Foundations</p>
+			<h1 class="text-h2 text-black">Design system</h1>
+		</header>
+
+		<section class="flex max-w-content flex-col gap-content-y" aria-labelledby="colours">
+			<h2 id="colours" class="text-h5 text-brick">Colours</h2>
+			<ul class="grid grid-cols-2 gap-button-gap sm:grid-cols-3">
+				{
+					colors.map(([swatch, name, hex]) => (
+						<li class="flex flex-col gap-button-y">
+							<div class:list={['h-16 w-full border border-black/10', swatch]} />
+							<p class="text-button text-dark-gray">
+								{name}
+								<span class="normal-case">{hex}</span>
+							</p>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<section class="flex max-w-content flex-col gap-stack" aria-labelledby="type">
+			<h2 id="type" class="text-h5 text-brick">Text styles</h2>
+			{
+				textStyles.map(([className, label]) => (
+					<div class="flex flex-col gap-button-y">
+						<p class="text-button text-brick">{label}</p>
+						<p class:list={[className, className === 'text-body' || className === 'text-body-large' ? 'text-dark-gray' : 'text-black']}>
+							{label}
+						</p>
+					</div>
+				))
+			}
+		</section>
+
+		<section class="flex max-w-content flex-col gap-content-y" aria-labelledby="logos">
+			<h2 id="logos" class="text-h5 text-brick">Logo</h2>
+			<ul class="flex flex-wrap items-end gap-header-x">
+				{
+					logos.map((logo) => (
+						<li>
+							<img src={logo.src.src} width={logo.src.width} height={logo.src.height} alt={logo.alt} />
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<section class="flex max-w-content flex-col gap-content-y" aria-labelledby="icons">
+			<h2 id="icons" class="text-h5 text-brick">Icons</h2>
+			<ul class="flex flex-wrap gap-button-x text-brick">
+				{
+					icons.map((name) => (
+						<li>
+							<Icon name={name} />
+							<span class="sr-only">{name}</span>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+	</div>
+</Layout>

@@ -1,0 +1,31 @@
+---
+import { getEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { dayOfYear } from '../../data/devotions';
+import { localePaths, localized, type Locale } from '../../data/locales';
+
+export function getStaticPaths() {
+	return localePaths();
+}
+
+const locale = Astro.params.locale as Locale;
+const labels = await getEntry('devotion', 'index');
+const own = localized(labels?.data, locale) ?? {};
+const heading = own.todaysReading || labels?.data.en?.todaysReading || 'Today’s reading';
+const fallbackHref = `/${locale}/classic/${dayOfYear()}`;
+---
+
+<Layout title={heading} locale={locale}>
+	<section class="px-6 py-[50px] lg:px-12 xl:px-28">
+		<div class="desktop-fit mx-auto max-w-page">
+			<a href={fallbackHref} data-today-link class="font-jakarta text-[35px] font-semibold leading-[43px] text-red underline lg:text-[48px]">
+				{heading}
+			</a>
+		</div>
+	</section>
+	<script is:inline define:vars={{ locale }}>
+		const now = new Date();
+		const day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+		location.replace(`/${locale}/classic/${day}`);
+	</script>
+</Layout>

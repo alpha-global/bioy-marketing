@@ -1,0 +1,453 @@
+@import "tailwindcss";
+
+@theme {
+	--color-neutral: #fffeee;
+	--color-brick: #6c2c25;
+	--color-red: #e42312;
+	--color-blue: #accdd6;
+	--color-maroon: #9d0000;
+	--color-black: #1a1a1a;
+	--color-sand: #e4bc81;
+	--color-pinks: #fba5e4;
+	--color-dark-gray: #333333;
+
+	--font-garamond: var(--font-garamond-src);
+	--font-oswald: var(--font-oswald-src);
+	--font-jakarta: var(--font-jakarta-src);
+	--font-instrument: var(--font-instrument-src);
+
+	--spacing-page: 1440px;
+	--spacing-content: 840px;
+	--spacing-header-x: 50px;
+	--spacing-header-y: 20px;
+	--spacing-content-y: 24px;
+	--spacing-stack: 96px;
+	--spacing-section: 200px;
+	--spacing-button-x: 20px;
+	--spacing-button-y: 10px;
+	--spacing-button-gap: 10px;
+}
+
+@custom-variant header-wide {
+	:where(html[data-header='wide']) & {
+		@slot;
+	}
+	@media (width >= 80rem) {
+		:where(html:not([data-header])) & {
+			@slot;
+		}
+	}
+}
+
+@custom-variant header-compact {
+	:where(html[data-header='compact']) & {
+		@slot;
+	}
+	@media (width < 80rem) {
+		:where(html:not([data-header])) & {
+			@slot;
+		}
+	}
+}
+
+@custom-variant header-snug {
+	:where(html[data-header-fit='snug'], html[data-header-fit='tight']) & {
+		@slot;
+	}
+	@media (width < 400px) {
+		:where(html:not([data-header-fit])) & {
+			@slot;
+		}
+	}
+}
+
+@custom-variant header-tight {
+	:where(html[data-header-fit='tight']) & {
+		@slot;
+	}
+	@media (width < 360px) {
+		:where(html:not([data-header-fit])) & {
+			@slot;
+		}
+	}
+}
+
+html[data-header-ready] [data-header-group] {
+	transition:
+		opacity 300ms ease-out,
+		translate 300ms ease-out,
+		visibility 300ms;
+}
+
+html[data-header-ready] [data-site-header] {
+	transition:
+		padding 300ms ease-out,
+		background-color 300ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html[data-header-ready] [data-header-group],
+	html[data-header-ready] [data-site-header] {
+		transition: none;
+	}
+}
+
+@custom-variant ar {
+	:where(html[lang='ar']) & {
+		@slot;
+	}
+}
+
+/* Arabic: joined script needs an Arabic face, no tracking, no italics/caps, and roomier lines. */
+html[lang='ar'] {
+	--font-jakarta: var(--font-arabic-src), var(--font-jakarta-src);
+	--font-oswald: var(--font-arabic-src), var(--font-oswald-src);
+	--font-instrument: var(--font-instrument-src), var(--font-arabic-src);
+	--font-garamond: var(--font-arabic-src), var(--font-garamond-src);
+}
+
+html[lang='ar'] * {
+	letter-spacing: 0 !important;
+}
+
+/* The language pill shows a Latin code (AR), so keep it on the Latin font and uppercase. */
+html[lang='ar'] summary {
+	font-family: var(--font-jakarta-src), sans-serif;
+}
+html[lang='ar'] :not(summary) {
+	text-transform: none !important;
+}
+
+html[lang='ar'] :is(h1, h2, h3, h4, h5, h6, [class*='text-h'], [class*='text-section-title'], [class*='text-eyebrow']),
+html[lang='ar'] :is(p, blockquote)[class*='leading-'],
+html[lang='ar'] :is(h1, h2, h3, h4, h5, h6) * {
+	font-style: normal !important;
+	line-height: 1.5 !important;
+}
+
+html[lang='ar'] :is(h1, h2, h3, h4, h5, h6) * {
+	font-family: var(--font-arabic-src), var(--font-oswald-src);
+}
+
+html[lang='ar'] span[class*='font-instrument'] {
+	font-family: var(--font-arabic-src), var(--font-instrument-src);
+	font-style: normal !important;
+}
+
+body {
+	background-color: var(--color-neutral);
+	color: var(--color-dark-gray);
+	font-family: var(--font-jakarta);
+}
+
+@utility text-h1 {
+	font-family: var(--font-oswald);
+	font-size: 80px;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.08em;
+	text-transform: uppercase;
+}
+
+@utility text-h2 {
+	font-family: var(--font-oswald);
+	font-size: 38px;
+	font-weight: 600;
+	line-height: 1.18;
+	letter-spacing: 0;
+	text-transform: uppercase;
+}
+
+@utility text-h2-display {
+	font-family: var(--font-instrument);
+	font-size: 110px;
+	font-style: italic;
+	font-weight: 400;
+	line-height: 0.79;
+	letter-spacing: -0.08em;
+}
+
+@utility text-h3 {
+	font-family: var(--font-jakarta);
+	font-size: 32px;
+	font-weight: 600;
+	line-height: 1.18;
+	letter-spacing: -0.5px;
+}
+
+@utility text-h5 {
+	font-family: var(--font-oswald);
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.18;
+	letter-spacing: -0.08em;
+	text-transform: uppercase;
+}
+
+@utility text-title {
+	font-family: var(--font-jakarta);
+	font-size: 38px;
+	font-weight: 600;
+	line-height: 1.18;
+	letter-spacing: 0;
+}
+
+@utility text-section-title {
+	font-family: var(--font-oswald);
+	font-size: 38px;
+	font-weight: 700;
+	line-height: 36px;
+	letter-spacing: -0.08em;
+	text-transform: uppercase;
+}
+
+@utility text-eyebrow {
+	font-family: var(--font-oswald);
+	font-size: 30px;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.08em;
+	text-transform: uppercase;
+}
+
+@utility text-body {
+	font-family: var(--font-jakarta);
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 1.65;
+	letter-spacing: 0;
+}
+
+@utility text-body-large {
+	font-family: var(--font-jakarta);
+	font-size: 20px;
+	font-weight: 500;
+	line-height: 1.65;
+	letter-spacing: 0;
+}
+
+@utility text-button {
+	font-family: var(--font-jakarta);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: normal;
+	letter-spacing: 0;
+	text-transform: uppercase;
+}
+
+@utility text-devotion-body {
+	font-family: var(--font-jakarta);
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 1.5;
+	letter-spacing: 0;
+}
+
+@utility text-devotion-subtitle {
+	font-family: var(--font-jakarta);
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.5;
+	letter-spacing: 0;
+}
+
+@utility text-pull-quote {
+	font-family: var(--font-jakarta);
+	font-size: 32px;
+	font-weight: 600;
+	line-height: 1.18;
+	letter-spacing: -0.5px;
+}
+
+@utility text-scripture {
+	font-family: var(--font-garamond);
+	font-size: 48px;
+	font-weight: 700;
+	line-height: 1.5;
+	letter-spacing: 0;
+}
+
+@utility desktop-fit {
+	@media (width >= 64rem) and (width < 72rem) {
+		zoom: 0.78;
+	}
+	@media (width >= 72rem) and (width < 80rem) {
+		zoom: 0.88;
+	}
+}
+
+#BNAP {
+	font: initial;
+	line-height: normal;
+	text-align: initial;
+}
+
+:where(#BNAP)
+	:is(
+		a,
+		b,
+		blockquote,
+		button,
+		dd,
+		div,
+		dl,
+		dt,
+		fieldset,
+		figcaption,
+		figure,
+		form,
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6,
+		hr,
+		img,
+		input,
+		label,
+		legend,
+		li,
+		ol,
+		optgroup,
+		option,
+		p,
+		select,
+		small,
+		span,
+		strong,
+		table,
+		tbody,
+		td,
+		textarea,
+		tfoot,
+		th,
+		thead,
+		tr,
+		ul
+	) {
+	all: revert;
+}
+
+:where(#BNAP)
+	:is(
+		[multiple],
+		[type='checkbox'],
+		[type='date'],
+		[type='datetime-local'],
+		[type='email'],
+		[type='month'],
+		[type='number'],
+		[type='password'],
+		[type='radio'],
+		[type='search'],
+		[type='tel'],
+		[type='text'],
+		[type='time'],
+		[type='url'],
+		[type='week'],
+		input:not([type]),
+		select,
+		textarea
+	) {
+	all: revert;
+}
+
+:where(#BNAP) :is(input, textarea)::placeholder {
+	all: revert;
+}
+
+:where(#BNAP) ::before,
+:where(#BNAP) ::after {
+	box-sizing: content-box;
+}
+
+:where(#BNAP)
+	:is([type='checkbox'], [type='radio']):is(:checked, :focus, :indeterminate) {
+	all: revert;
+}
+
+:where(#BNAP) :is([type='checkbox'], [type='radio']):checked:is(:focus, :hover) {
+	all: revert;
+}
+
+:where(#BNAP) :is(.block, .flex, .hidden, .inline, .inline-block, .inline-flex) {
+	all: revert;
+}
+
+#BNAP .wFormContainer {
+	zoom: 0.8;
+	max-width: none;
+	margin: 0;
+	border: 0;
+}
+
+@media (min-width: 64rem) {
+	#BNAP .wFormContainer {
+		zoom: 0.65;
+	}
+}
+
+#BNAP :is(.wFormHeader, .wFormFooter) {
+	display: none;
+}
+
+#BNAP :is(.wForm, .wForm form) {
+	margin: 0;
+	border: 0;
+	padding: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+#BNAP .wfPageNextButton {
+	border: 1px solid var(--color-red);
+	border-radius: 100px;
+	padding: 14px 28px;
+	background: transparent;
+	color: var(--color-red);
+	font-size: 20px;
+	font-weight: 600;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: background-color 0.3s ease-out, color 0.3s ease-out;
+}
+
+#BNAP .wfPageNextButton:hover {
+	background: var(--color-red);
+	color: var(--color-neutral);
+}
+
+.scripture :is(h4, h5, h6) {
+	font-size: 18px;
+	font-style: italic;
+	font-weight: 400;
+	line-height: 32px;
+	color: var(--color-brick);
+}
+
+.scripture * + :is(h4, h5, h6) {
+	margin-top: 32px;
+}
+
+@media (width >= 64rem) {
+	.scripture :is(h4, h5, h6) {
+		font-size: 24px;
+		line-height: 1.5;
+	}
+
+	.scripture * + :is(h4, h5, h6) {
+		margin-top: 42px;
+	}
+}

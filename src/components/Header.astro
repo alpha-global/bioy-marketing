@@ -1,0 +1,185 @@
+---
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import Logo from './Logo.astro';
+import Navigation from './Navigation.astro';
+import { appDownloadHref, navigationLabels } from '../data/navigation';
+import { localeFromPath, localeHref, type Locale } from '../data/locales';
+
+interface Props {
+	overlay?: boolean;
+	locale?: Locale;
+}
+
+const { overlay = false, locale: localeProp } = Astro.props;
+const locale = localeProp ?? localeFromPath(Astro.url.pathname);
+const home = localeHref(locale, '/');
+const labels = await navigationLabels(locale);
+---
+
+<header
+	class:list={[
+		'relative z-50 overflow-x-clip px-6 py-3 header-wide:py-header-y header-wide:pe-[43.5px] header-wide:ps-header-x',
+		overlay ? 'bg-neutral header-wide:absolute header-wide:inset-x-0 header-wide:top-0 header-wide:bg-transparent' : 'bg-neutral',
+	]}
+	data-site-header
+>
+	<div class="flex items-center justify-between">
+		<a
+			href={home}
+			class="inline-flex text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red header-wide:h-[104px] header-wide:items-center"
+			aria-label="Bible Daily From Alpha, home"
+			data-header-logo
+		>
+			<Logo id={`header-logo-${locale}`} />
+		</a>
+
+		<div
+			class="flex w-max shrink-0 items-center gap-8 header-compact:pointer-events-none header-compact:invisible header-compact:absolute header-compact:end-6 header-compact:-translate-y-2 header-compact:opacity-0"
+			data-header-group="wide"
+		>
+			<Navigation variant="desktop" tone={overlay ? 'overlay' : 'default'} locale={locale} />
+			<LanguageSwitcher tone={overlay ? 'overlay' : 'default'} locale={locale} />
+			<Button href={appDownloadHref(locale)} arrow uppercase>{labels.downloadApp}</Button>
+		</div>
+
+		<div
+			class="flex items-center gap-2 header-snug:gap-1.5 header-tight:gap-1 header-wide:pointer-events-none header-wide:invisible header-wide:absolute header-wide:end-[43.5px] header-wide:translate-y-2 header-wide:opacity-0"
+			data-header-group="compact"
+		>
+			<LanguageSwitcher compact locale={locale} />
+			<Button href={appDownloadHref(locale)} variant="solid-red" class="whitespace-nowrap header-snug:px-3.5 header-tight:px-2.5">
+				<span class="header-tight:hidden">{labels.downloadNow}</span>
+				<span class="hidden header-tight:inline">{labels.download}</span>
+			</Button>
+			<button
+				type="button"
+				class="inline-flex h-11 w-[70px] shrink-0 items-center justify-center header-snug:w-11 rounded-full border border-red text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+				data-menu-open
+				aria-expanded="false"
+				aria-controls={`site-menu-${locale}`}
+			>
+				<Icon name="menu" />
+				<span class="sr-only">{labels.menu}</span>
+			</button>
+		</div>
+	</div>
+
+	<div
+		id={`site-menu-${locale}`}
+		class="fixed inset-0 z-50 overflow-y-auto bg-neutral"
+		role="dialog"
+		aria-modal="true"
+		aria-label={labels.menu}
+		data-menu
+		hidden
+	>
+		<div class="flex w-full flex-col gap-[7px] p-6">
+			<div class="flex items-center justify-between">
+				<a href={home} class="text-red" aria-label="Bible Daily From Alpha, home">
+					<Logo id={`menu-logo-${locale}`} />
+				</a>
+				<button
+					type="button"
+					class="inline-flex min-h-11 items-center rounded-full border border-red px-[15px] py-[11px] font-jakarta text-[14px] font-semibold leading-[19px] text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+					data-menu-close
+				>
+					{labels.close}
+				</button>
+			</div>
+			<div class="h-px w-full bg-[#d9c7bc]"></div>
+			<Navigation variant="mobile" />
+		</div>
+	</div>
+</header>
+<script is:inline>
+	(() => {
+		const header = document.currentScript?.previousElementSibling;
+		const frame = header instanceof Element ? header.closest('[data-not-found]') : null;
+		if (frame instanceof HTMLElement && frame.dataset.notFound !== document.documentElement.dataset.locale) return;
+		const logo = header?.querySelector('[data-header-logo]');
+		const wideGroup = header?.querySelector('[data-header-group="wide"]');
+		const compactGroup = header?.querySelector('[data-header-group="compact"]');
+		if (!header || !logo || !wideGroup || !compactGroup) return;
+		const html = document.documentElement;
+		const minimumGap = 220;
+		const widePadding = 50 + 43.5;
+		const compactPadding = 48;
+		const compactGap = 12;
+		const width = (element) => element.getBoundingClientRect().width;
+		const updateFit = () => {
+			const fits = () => width(compactGroup) <= width(html) - compactPadding - width(logo) - compactGap;
+			html.dataset.headerFit = 'roomy';
+			if (html.dataset.header !== 'compact' || fits()) return;
+			html.dataset.headerFit = 'snug';
+			if (fits()) return;
+			html.dataset.headerFit = 'tight';
+		};
+		const update = () => {
+			const needed = widePadding + width(logo) + minimumGap + width(wideGroup);
+			const mode = width(html) >= needed ? 'wide' : 'compact';
+			const changed = html.dataset.header !== mode;
+			html.dataset.header = mode;
+			updateFit();
+			if (!changed) return;
+			header.dispatchEvent(new CustomEvent('header-mode', { detail: mode }));
+		};
+		update();
+		const observer = new ResizeObserver(update);
+		observer.observe(html);
+		observer.observe(wideGroup);
+		document.fonts?.ready.then(update);
+		document.fonts?.addEventListener('loadingdone', update);
+		requestAnimationFrame(() => requestAnimationFrame(() => (html.dataset.headerReady = '')));
+	})();
+</script>
+
+<script>
+	document.querySelectorAll('[data-site-header]').forEach((root) => {
+		if (!(root instanceof HTMLElement)) return;
+		const openButton = root.querySelector('[data-menu-open]');
+		const closeButton = root.querySelector('[data-menu-close]');
+		const menu = root.querySelector('[data-menu]');
+		if (
+			!(openButton instanceof HTMLButtonElement) ||
+			!(closeButton instanceof HTMLButtonElement) ||
+			!(menu instanceof HTMLElement)
+		) {
+			return;
+		}
+
+		const setPageInert = (inert: boolean) => {
+			for (let node: HTMLElement = menu; node.parentElement && node !== document.body; node = node.parentElement) {
+				for (const sibling of node.parentElement.children) {
+					if (sibling !== node && !(sibling instanceof HTMLScriptElement)) sibling.toggleAttribute('inert', inert);
+				}
+			}
+		};
+
+		const setOpen = (open: boolean) => {
+			menu.hidden = !open;
+			setPageInert(open);
+			openButton.setAttribute('aria-expanded', String(open));
+			document.body.style.overflow = open ? 'hidden' : '';
+		};
+
+		openButton.addEventListener('click', () => {
+			setOpen(true);
+			closeButton.focus();
+		});
+		closeButton.addEventListener('click', () => {
+			setOpen(false);
+			openButton.focus();
+		});
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && !menu.hidden) {
+				setOpen(false);
+				openButton.focus();
+			}
+		});
+		root.addEventListener('header-mode', (event) => {
+			if (event instanceof CustomEvent && event.detail === 'wide' && !menu.hidden) setOpen(false);
+		});
+	});
+</script>

@@ -1,0 +1,98 @@
+---
+import { getEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Fonts from '../components/Fonts.astro';
+import RenameBanner from '../components/RenameBanner.astro';
+import shareImage from '../assets/share/start-where-you-are.jpg';
+import { localeFromPath, localized, locales, swapLocale, type Locale } from '../data/locales';
+import { appStores } from '../data/navigation';
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+	image?: ImageMetadata;
+	canonical?: string;
+	alternates?: readonly Locale[] | false;
+	noindex?: boolean;
+	overlay?: boolean;
+	locale?: Locale;
+}
+
+const SITE_NAME = 'Bible Daily From Alpha';
+
+const {
+	title,
+	description: descriptionProp,
+	image = shareImage,
+	canonical: canonicalProp,
+	alternates = locales,
+	noindex = false,
+	overlay = false,
+	locale: localeProp,
+} = Astro.props;
+const locale = localeProp ?? localeFromPath(Astro.url.pathname);
+
+const settings = await getEntry('settings', 'index');
+const description =
+	descriptionProp?.trim() || localized(settings?.data, locale)?.social?.desc?.trim() || settings?.data.en?.social?.desc?.trim() || undefined;
+
+const pageTitle = title && title !== SITE_NAME ? `${title} | ${SITE_NAME}` : SITE_NAME;
+const canonicalPath = canonicalProp ?? Astro.url.pathname;
+const absolute = (pathname: string) => new URL(pathname, Astro.site).href;
+const canonical = absolute(canonicalPath);
+const languageLinks = alternates
+	? [...alternates.map((code) => ({ hreflang: code, href: absolute(swapLocale(canonicalPath, code)) })),
+		...(alternates.includes('en') ? [{ hreflang: 'x-default', href: absolute(swapLocale(canonicalPath, 'en')) }] : [])]
+	: [];
+const share = await getImage({ src: image, width: 1200, format: 'jpg' });
+---
+
+<!doctype html>
+<html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<Fonts />
+		<meta name="generator" content={Astro.generator} />
+		<title>{pageTitle}</title>
+		{description && <meta name="description" content={description} />}
+		<meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow'} />
+		<link rel="canonical" href={canonical} />
+		{languageLinks.map((link) => <link rel="alternate" hreflang={link.hreflang} href={link.href} />)}
+		<meta property="og:site_name" content={SITE_NAME} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={pageTitle} />
+		{description && <meta property="og:description" content={description} />}
+		<meta property="og:url" content={canonical} />
+		<meta property="og:locale" content={locale} />
+		<meta property="og:image" content={absolute(share.src)} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={pageTitle} />
+		{description && <meta name="twitter:description" content={description} />}
+		<meta name="twitter:image" content={absolute(share.src)} />
+	</head>
+	<body>
+		<RenameBanner locale={locale} />
+		<div class="relative">
+			<Header overlay={overlay} locale={locale} />
+			<main id="main">
+				<slot />
+			</main>
+			<Footer locale={locale} />
+		</div>
+		<script is:inline define:vars={{ appStores }}>
+			(() => {
+				const agent = navigator.userAgent;
+				const iPadOS = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+				const store = /android/i.test(agent) ? appStores.android : /iPad|iPhone|iPod/.test(agent) || iPadOS ? appStores.ios : null;
+				if (!store) return;
+				for (const link of document.querySelectorAll('a[href$="#download"]')) link.href = store;
+			})();
+		</script>
+	</body>
+</html>

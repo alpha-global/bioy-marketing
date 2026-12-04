@@ -1,0 +1,73 @@
+---
+import { Picture } from 'astro:assets';
+import heroPhoto from '../../assets/home/gallery-hands.jpg';
+import Button from '../Button.astro';
+import Sticker from './Sticker.astro';
+
+interface Props {
+	title: string;
+	italic: string;
+	cta: string;
+	imageAlt: string;
+}
+
+const { title, italic, cta, imageAlt } = Astro.props;
+---
+
+<div class="relative">
+	<section class="relative isolate flex h-[500px] items-center justify-center overflow-hidden px-6 lg:h-[844px]">
+		<Picture
+			src={heroPhoto}
+			formats={['avif', 'webp']}
+			alt={imageAlt}
+			widths={[780, 1440, 2000, 2732]}
+			sizes="(min-width: 1024px) 2732px, 100vw"
+			loading="eager"
+			fetchpriority="high"
+			class="absolute inset-0 h-full w-full object-cover lg:inset-auto lg:top-[-1638px] lg:left-[calc(50%-2092px)] lg:h-auto lg:w-[3543px] lg:max-w-none"
+			pictureAttributes={{ class: 'contents' }}
+		/>
+		<video
+			class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700 data-[playing]:opacity-100 motion-reduce:hidden"
+			autoplay
+			muted
+			loop
+			playsinline
+			preload="auto"
+			aria-hidden="true"
+			tabindex="-1"
+			data-hero-video
+		>
+			<source src="/videos/hero.webm" type="video/webm" />
+			<source src="/videos/hero.mp4" type="video/mp4" />
+		</video>
+		<div class="absolute inset-0 bg-black/[0.38]" aria-hidden="true"></div>
+		<div class="relative z-10 flex w-full max-w-[944px] flex-col items-center gap-[18px] text-center text-neutral lg:gap-[41px] header-wide:pt-[144px]">
+			<h1 class="flex flex-col items-center">
+				<span class="font-oswald text-[55px] font-bold uppercase leading-[59px] tracking-[-0.06em] lg:text-[143px] lg:leading-none">
+					{title}
+				</span>
+				<span class="font-instrument text-[65px] italic leading-[68px] lg:text-[162px] lg:leading-[0.92]">
+					{italic}
+				</span>
+			</h1>
+			<Button href="#download" variant="outline-neutral" arrow uppercase>{cta}</Button>
+		</div>
+	</section>
+	<Sticker
+		class="end-[17%] bottom-[-89px] z-10 hidden lg:block"
+		width={164}
+		height={178}
+		rotate={-19.12}
+		crop={{ width: '431%', height: '300.96%', left: '-192.31%', top: '-9.6%' }}
+	/>
+</div>
+
+<script>
+	// Keep the photo as the fallback; reveal the video only once it is actually playing.
+	document.querySelectorAll<HTMLVideoElement>('[data-hero-video]').forEach((video) => {
+		const reveal = () => video.setAttribute('data-playing', '');
+		video.addEventListener('playing', reveal, { once: true });
+		if (!video.paused && video.readyState > 2) reveal();
+	});
+</script>

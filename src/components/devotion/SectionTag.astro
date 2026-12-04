@@ -1,0 +1,17 @@
+---
+import tail from '../../assets/devotion/section-tag-tail.svg';
+
+interface Props {
+	label: string;
+	id?: string;
+}
+
+const { label, id } = Astro.props;
+---
+
+<h2 id={id} class="flex scroll-mt-6 items-stretch self-start lg:w-full lg:self-stretch">
+	<span class="rounded-[4px] bg-maroon px-3 py-1.5 font-oswald text-[15px] font-bold uppercase leading-5 tracking-[-0.01em] text-neutral lg:flex lg:h-[79px] lg:min-w-0 lg:flex-1 lg:items-center lg:rounded-none lg:px-[13px] lg:py-2 lg:text-[38px] lg:leading-9 lg:tracking-[-0.08em]">
+		{label}
+	</span>
+	<img src={tail.src} alt="" width="25" height="79" class="hidden shrink-0 lg:block rtl:-scale-x-100" />
+</h2>

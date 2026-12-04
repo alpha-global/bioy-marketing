@@ -1,0 +1,78 @@
+---
+import Icon from './Icon.astro';
+import { navigationLabels, primaryNav } from '../data/navigation';
+import { localeFromPath, localeHref, type Locale } from '../data/locales';
+
+interface Props {
+	variant: 'desktop' | 'mobile';
+	tone?: 'default' | 'overlay';
+	locale?: Locale;
+}
+
+const { variant, tone = 'default', locale: localeProp } = Astro.props;
+const pathname = Astro.url.pathname;
+const locale = localeProp ?? localeFromPath(pathname);
+const labels = await navigationLabels(locale);
+
+function normalize(path: string) {
+	if (path.length > 1 && path.endsWith('/')) return path.slice(0, -1);
+	return path;
+}
+
+const devotionPath = new RegExp(`^/${locale}/classic/\\d+$`);
+
+function isCurrent(href: string) {
+	const current = normalize(pathname);
+	const target = normalize(href);
+	if (target === `/${locale}`) return current === target;
+	if (target === `/${locale}/reading` && devotionPath.test(current)) return true;
+	return current === target || current.startsWith(`${target}/`);
+}
+
+const desktopLinkClass =
+	'inline-flex items-center justify-center font-jakarta text-[14px] leading-normal transition-[color,font-size,font-weight] duration-300 ease-out motion-reduce:transition-none hover:text-[20px] hover:text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red';
+---
+
+{
+	variant === 'desktop' ? (
+		<nav class="flex w-[704px] items-center justify-between" aria-label="Primary">
+			{primaryNav.map((item) => {
+				const href = localeHref(locale, item.href);
+				const current = isCurrent(href);
+				return (
+					<a
+						href={href}
+						aria-current={current ? 'page' : undefined}
+						class:list={[
+							desktopLinkClass,
+							tone === 'overlay' && current && 'rounded-full bg-neutral/10 px-6 py-2.5 text-[20px] font-extrabold text-neutral',
+							tone === 'overlay' && !current && 'p-2.5 font-normal text-neutral hover:font-semibold',
+							tone === 'default' && current && 'p-2.5 text-[20px] font-extrabold text-red',
+							tone === 'default' && !current && 'p-2.5 font-normal text-black hover:font-semibold',
+						]}
+					>
+						{labels[item.key]}
+					</a>
+				);
+			})}
+		</nav>
+	) : (
+		<nav class="flex flex-col" aria-label="Mobile">
+			{
+				primaryNav.map((item) => {
+					const href = localeHref(locale, item.href);
+					return (
+						<a
+							href={href}
+							aria-current={isCurrent(href) ? 'page' : undefined}
+							class="flex min-h-11 items-center justify-between py-2.5 font-jakarta text-[17px] font-semibold leading-6 text-brick focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
+						>
+							<span>{labels[item.key]}</span>
+							<Icon name="arrow-right" class="shrink-0 rtl:-scale-x-100" />
+						</a>
+					);
+				})
+			}
+		</nav>
+	)
+}

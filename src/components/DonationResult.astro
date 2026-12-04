@@ -1,0 +1,48 @@
+---
+import { getEntry } from 'astro:content';
+import Button from './Button.astro';
+import Layout from '../layouts/Layout.astro';
+import { navigationLabels } from '../data/navigation';
+import { localeHref, localized, type Locale } from '../data/locales';
+import { paragraphs } from '../data/text';
+
+interface Props {
+	kind: 'success' | 'cancelled';
+}
+
+const { kind } = Astro.props;
+const locale = Astro.params.locale as Locale;
+const entry = await getEntry('donate', 'index');
+if (!entry) throw new Error('Missing donate content');
+
+const copy = localized(entry.data, locale);
+const english = entry.data.en;
+const result = copy?.[kind]?.title ? copy[kind] : english?.[kind];
+const eyebrow = copy?.eyebrow ?? english?.eyebrow ?? '';
+const title = result?.title || (kind === 'success' ? 'Donation Successful' : 'Donation Cancelled');
+const body = paragraphs(result?.body);
+const close = result?.close ?? '';
+const labels = await navigationLabels(locale);
+---
+
+<Layout title={title}>
+	<section class="px-6 py-[50px] lg:px-12 lg:py-[100px] xl:px-28">
+		<div class="desktop-fit mx-auto flex w-full max-w-page flex-col items-start gap-[18px] lg:max-w-[760px] lg:gap-7">
+			{
+				eyebrow && (
+					<p class="font-oswald text-[15px] font-bold uppercase leading-5 tracking-[-0.01em] text-red lg:text-[30px] lg:leading-none lg:tracking-[-0.08em]">
+						{eyebrow}
+					</p>
+				)
+			}
+			<h1 class="font-oswald text-[43px] font-bold uppercase leading-[47px] tracking-[-0.06em] text-brick lg:text-[80px] lg:leading-[84px] lg:tracking-[-0.08em]">
+				{title}
+			</h1>
+			<div class="flex flex-col gap-[26px] font-jakarta text-base font-medium leading-[26px] text-brick lg:gap-[30px] lg:text-lg lg:leading-[1.65]">
+				{body.map((paragraph) => <p>{paragraph}</p>)}
+				{close && <p>{close}</p>}
+			</div>
+			<Button href={localeHref(locale, '/')}>{labels.home}</Button>
+		</div>
+	</section>
+</Layout>
