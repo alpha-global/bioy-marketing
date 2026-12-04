@@ -4,7 +4,7 @@ import PlansIntro from '../../../components/plans/PlansIntro.astro';
 import ThemedPlanRow from '../../../components/plans/ThemedPlanRow.astro';
 import Layout from '../../../layouts/Layout.astro';
 import { localeHref, localePaths, localized, type Locale } from '../../../data/locales';
-import { getThemedPlans } from '../../../data/plans';
+import { getThemedPlans, planLocales } from '../../../data/plans';
 
 export function getStaticPaths() {
 	return localePaths();
@@ -20,10 +20,12 @@ if (!listing?.eyebrow || !listing.heading || !listing.italic || !listing.readNow
 	throw new Error('Missing themed plans copy');
 }
 
+// Plan chapters only exist in some languages; other locales link to the first available one.
+const planLocale = (planLocales as readonly Locale[]).includes(locale) ? locale : planLocales[0];
 const plans = await getThemedPlans(locale);
 ---
 
 <Layout title={listing.title ?? `${listing.heading} ${listing.italic}`}>
 	<PlansIntro eyebrow={listing.eyebrow} heading={listing.heading} italic={listing.italic} largeItalic />
-	{plans.map((plan) => <ThemedPlanRow plan={plan} readNow={listing.readNow ?? ''} href={localeHref(locale, plan.href)} />)}
+	{plans.map((plan) => <ThemedPlanRow plan={plan} readNow={listing.readNow ?? ''} href={localeHref(planLocale, plan.href)} />)}
 </Layout>
