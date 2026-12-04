@@ -153,12 +153,21 @@ async function fetchJson<T>(url: string): Promise<T> {
 
 const referencesLabel = /^\*\*\s*references?\s*\*\*\s*/i;
 
+// The CMS often leaves a space inside bold markers ("**Heading **"), which Markdown shows as literal asterisks.
+function tidyMarkdown(value: string): string {
+	return value.replace(/\*\*([^*\n]+?)\*\*/g, (_, inner: string) => {
+		const text = inner.trim();
+		if (!text) return inner;
+		return `${inner.match(/^\s*/)![0]}**${text}**${inner.match(/\s*$/)![0]}`;
+	});
+}
+
 type Item = NonNullable<NonNullable<ChapterPage['data'][number]['bundle']['blocks']>[number]['items']>[number];
 
 // A chapter is an introduction, then readings (one or more passages followed by commentary), then a references note.
 function structureChapter(blocks: ChapterPage['data'][number]['bundle']['blocks']) {
 	const items: Item[] = (blocks ?? []).flatMap((block) => block.items ?? []);
-	const text = (item: Item) => item.content?.trim() ?? '';
+	const text = (item: Item) => tidyMarkdown(item.content?.trim() ?? '');
 	let introduction = '';
 	let references = '';
 	const readings: PlanReading[] = [];
