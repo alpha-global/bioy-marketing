@@ -1,7 +1,9 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { editionLocales } from '../../src/data/devotions';
+import { legacyEditionRedirects } from '../../src/data/legacy-editions';
+import legacyRedirects from '../../src/data/legacy-redirects.json';
 
 const build = path.resolve('build');
 const read = (file: string) => readFileSync(path.join(build, file), 'utf8');
@@ -33,10 +35,49 @@ describe('old site URLs', () => {
 		}
 	});
 
-	it('still has a devotion route for every edition and language the old site had', () => {
-		const old = ['ar/classic', 'ar/express', 'ar/youth', 'de/classic', 'de/express', 'en/classic', 'en/express', 'en/youth', 'es/classic', 'fr/classic', 'hi/classic', 'id/classic', 'it/classic', 'th/classic', 'vi/classic', 'zh/classic'];
+	it('still has a devotion route for every Classic language the old site had', () => {
+		const old = ['ar/classic', 'de/classic', 'en/classic', 'es/classic', 'fr/classic', 'hi/classic', 'id/classic', 'it/classic', 'th/classic', 'vi/classic', 'zh/classic'];
 		const now = Object.entries(editionLocales).flatMap(([edition, locales]) => locales.map((locale) => `${locale}/${edition}`));
 		expect(now).toEqual(expect.arrayContaining(old));
+	});
+});
+
+describe('removed Express and Youth editions', () => {
+	const redirects = { ...legacyRedirects, ...legacyEditionRedirects() } as Record<string, string>;
+	const refreshTarget = (url: string) => read(builtFile(url)!).match(/<meta http-equiv="refresh" content="\d+;url=([^"]+)"/)?.[1];
+
+	it('writes a redirect page for every old Express and Youth URL', () => {
+		for (const [from, to] of Object.entries(legacyEditionRedirects())) {
+			expect(builtFile(from), `${from} has no redirect page`).toBeDefined();
+			expect(refreshTarget(from), `${from} redirects to the wrong place`).toBe(to);
+		}
+	});
+
+	it('lands every edition landing redirect on a built Classic page', () => {
+		for (const [from, to] of Object.entries(legacyEditionRedirects())) {
+			if (from.split('/').length === 3) expect(builtFile(to), `${from} → ${to} is missing`).toBeDefined();
+		}
+	});
+
+	it('lands on a built Classic page for the days this build contains', () => {
+		const built = Object.entries(legacyEditionRedirects()).filter(([, to]) => builtFile(to) && !refreshTarget(to));
+		// A rolling-window build holds only some Classic days, so only that today's reading is guaranteed.
+		expect(built.length, 'no Express or Youth day redirects reach a built Classic page').toBeGreaterThan(0);
+	});
+
+	it('never redirects to a URL that redirects again', () => {
+		const sources = new Set(Object.keys(redirects).map((from) => from.replace(/\/$/, '')));
+		for (const [from, to] of Object.entries(redirects)) {
+			expect(sources.has(to.split('#')[0]!.replace(/\/$/, '')), `${from} → ${to} is a double hop`).toBe(false);
+		}
+	});
+
+	it('is not linked from any page except the reading plans page', () => {
+		const pages = readdirSync(build, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.html'));
+		for (const file of pages) {
+			if (/^[a-z]{2}\/plans\/index\.html$/.test(file)) continue;
+			expect(read(file), `${file} links to an Express or Youth URL`).not.toMatch(/href="\/[a-z]{2}\/(express|youth)(\/|")/);
+		}
 	});
 });
 
@@ -49,7 +90,7 @@ describe('sitemap.xml and robots.txt', () => {
 		for (const loc of locs) {
 			const url = new URL(loc);
 			expect(url.origin).toBe('https://bible.alpha.org');
-			if (/^\/[a-z]{2}\/(classic|express|youth)\/\d+$/.test(url.pathname)) continue;
+			if (/^\/[a-z]{2}\/classic\/\d+$/.test(url.pathname)) continue;
 			expect(builtFile(url.pathname), `${loc} is in the sitemap but not built`).toBeDefined();
 		}
 	});

@@ -274,9 +274,7 @@
     },
     "editions": {
       "intro": "The Bible with Nicky and Pippa Gumbel comes in three editions, and is being translated into many languages ...",
-      "classic": "Classic",
-      "youth": "Youth",
-      "express": "Express"
+      "classic": "Classic"
     }
   },
   "it": {
@@ -378,9 +376,7 @@
     },
     "editions": {
       "intro": "The Bible with Nicky and Pippa Gumbel comes in three editions, and is being translated into many languages ...",
-      "classic": "Classic",
-      "youth": "Youth",
-      "express": "Express"
+      "classic": "Classic"
     }
   },
   "fr": {
@@ -560,8 +556,6 @@
     },
     "editions": {
       "classic": "Clásica",
-      "express": "Exprés",
-      "youth": "Jóvenes",
       "intro": "Seleccione su edición"
     }
   },
@@ -844,9 +838,7 @@
     },
     "editions": {
       "intro": "The Bible with Nicky and Pippa Gumbel comes in three editions, and is being translated into many languages ...",
-      "classic": "Classic",
-      "youth": "Youth",
-      "express": "Express"
+      "classic": "Classic"
     }
   },
   "th": {
@@ -1033,9 +1025,7 @@
     },
     "editions": {
       "intro": "The Bible with Nicky and Pippa Gumbelcomes in three editions, and is being translated into many languages ...",
-      "classic": "Classic",
-      "youth": "Youth",
-      "express": "Express"
+      "classic": "Classic"
     }
   }
 }

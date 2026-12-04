@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { apiDays, buildDayRange, calendarDay, dayOfYear, daysInYear, isLeapYear } from '../../src/data/devotions';
+import { apiDays, buildDayRange, calendarDay, dayOfYear, daysInYear, editionLocales, isLeapYear } from '../../src/data/devotions';
 
 describe('dayOfYear', () => {
 	it('counts 1 January as day 1', () => expect(dayOfYear(new Date(2026, 0, 1))).toBe(1));
@@ -82,4 +82,8 @@ describe('leap years', () => {
 		expect(new Set(api).size).toBe(366);
 		expect(api.map((day) => calendarDay(day, true))).toEqual(days);
 	});
+});
+
+describe('editionLocales', () => {
+	it('only has the Classic edition', () => expect(Object.keys(editionLocales)).toEqual(['classic']));
 });

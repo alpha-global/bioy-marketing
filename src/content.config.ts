@@ -110,8 +110,6 @@ const homeLocale = z.looseObject({
 		.looseObject({
 			intro: text,
 			classic: text,
-			youth: text,
-			express: text,
 		})
 		.nullish(),
 });
@@ -343,8 +341,6 @@ const channelsLocale = z.looseObject({
 const editionLabelsLocale = z.looseObject({
 	intro: text,
 	classic: text,
-	youth: text,
-	express: text,
 });
 
 const gumbelsLocale = z.looseObject({

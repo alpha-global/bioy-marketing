@@ -19,7 +19,7 @@ function normalize(path: string) {
 	return path;
 }
 
-const devotionPath = new RegExp(`^/${locale}/(classic|express|youth)/\\d+$`);
+const devotionPath = new RegExp(`^/${locale}/classic/\\d+$`);
 
 function isCurrent(href: string) {
 	const current = normalize(pathname);

@@ -10,8 +10,6 @@ const CONCURRENCY = 6;
 
 export const editionLocales = {
 	classic: ['en', 'ar', 'de', 'es', 'fr', 'hi', 'id', 'it', 'th', 'vi', 'zh'],
-	express: ['en', 'ar', 'de'],
-	youth: ['en', 'ar', 'it'],
 } as const satisfies Record<string, readonly Locale[]>;
 
 export type Edition = keyof typeof editionLocales;

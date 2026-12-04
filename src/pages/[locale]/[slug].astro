@@ -4,7 +4,7 @@ import CopyPage from '../../components/CopyPage.astro';
 import Layout from '../../layouts/Layout.astro';
 import { legacySlug, localized, locales, type Locale } from '../../data/locales';
 
-const editionSlugs = ['classic', 'express', 'youth'] as const;
+const editionSlugs = ['classic'] as const;
 type EditionSlug = (typeof editionSlugs)[number];
 
 interface Props {
@@ -23,7 +23,7 @@ export async function getStaticPaths() {
 		paths.push({ params: { locale, slug }, props });
 	}
 
-	const editionSlugs = ['classic', 'express', 'youth'] as const;
+	const editionSlugs = ['classic'] as const;
 	for (const locale of locales) {
 		for (const slug of editionSlugs) add(locale, slug, { kind: 'edition', id: slug });
 	}

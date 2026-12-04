@@ -3,6 +3,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 import { seoFiles } from './integrations/seo-files';
+import { legacyEditionRedirects } from './src/data/legacy-editions';
 import legacyRedirects from './src/data/legacy-redirects.json' with { type: 'json' };
 
 // https://astro.build/config
@@ -14,7 +15,7 @@ export default defineConfig({
     locales: ['en', 'ar', 'de', 'es', 'fr', 'hi', 'id', 'it', 'th', 'vi', 'zh'],
     routing: 'manual',
   },
-  redirects: legacyRedirects,
+  redirects: { ...legacyRedirects, ...legacyEditionRedirects() },
   integrations: [seoFiles()],
   fonts: [
     {

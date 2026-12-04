@@ -1080,8 +1080,6 @@ collections:
               [
                 {name: 'intro', label: 'Introduction', widget: 'string', i18n: true},
                 {name: 'classic', label: 'Classic', widget: 'string', i18n: true},
-                {name: 'youth', label: 'Youth', widget: 'string', i18n: true},
-                {name: 'express', label: 'Express', widget: 'string', i18n: true},
               ],
           },
           {
@@ -1388,7 +1386,7 @@ collections:
                         name: 'edition',
                         label: 'Edition',
                         widget: 'string',
-                        hint: 'Classic, Express or Youth',
+                        hint: 'Classic',
                         i18n: true,
                       },
                       {
