@@ -27,6 +27,20 @@ const { title, italic, cta, imageAlt } = Astro.props;
 			class="absolute inset-0 h-full w-full object-cover lg:inset-auto lg:top-[-1638px] lg:left-[calc(50%-2092px)] lg:h-auto lg:w-[3543px] lg:max-w-none"
 			pictureAttributes={{ class: 'contents' }}
 		/>
+		<video
+			class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700 data-[playing]:opacity-100 motion-reduce:hidden"
+			autoplay
+			muted
+			loop
+			playsinline
+			preload="auto"
+			aria-hidden="true"
+			tabindex="-1"
+			data-hero-video
+		>
+			<source src="/videos/hero.webm" type="video/webm" />
+			<source src="/videos/hero.mp4" type="video/mp4" />
+		</video>
 		<div class="absolute inset-0 bg-black/[0.38]" aria-hidden="true"></div>
 		<div class="relative z-10 flex w-full max-w-[944px] flex-col items-center gap-[18px] text-center text-neutral lg:gap-[41px] header-wide:pt-[144px]">
 			<h1 class="flex flex-col items-center">
@@ -48,3 +62,12 @@ const { title, italic, cta, imageAlt } = Astro.props;
 		crop={{ width: '431%', height: '300.96%', left: '-192.31%', top: '-9.6%' }}
 	/>
 </div>
+
+<script>
+	// Keep the photo as the fallback; reveal the video only once it is actually playing.
+	document.querySelectorAll<HTMLVideoElement>('[data-hero-video]').forEach((video) => {
+		const reveal = () => video.setAttribute('data-playing', '');
+		video.addEventListener('playing', reveal, { once: true });
+		if (!video.paused && video.readyState > 2) reveal();
+	});
+</script>
