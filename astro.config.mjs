@@ -6,6 +6,10 @@ import { seoFiles } from './integrations/seo-files';
 import { legacyEditionRedirects } from './src/data/legacy-editions';
 import legacyRedirects from './src/data/legacy-redirects.json' with { type: 'json' };
 
+try {
+  process.loadEnvFile();
+} catch {}
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://bible.alpha.org',
@@ -62,6 +66,8 @@ export default defineConfig({
     },
   ],
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+    // .env is mounted by 1Password as a named pipe; every read emits a file event, which would restart the dev server in a loop.
+    server: { watch: { ignored: ['**/.env'] } },
   }
 });
