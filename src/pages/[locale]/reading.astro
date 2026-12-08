@@ -1,7 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import { dayOfYear } from '../../data/devotions';
+import { dayOfYear, readingLocale } from '../../data/devotions';
 import { localePaths, localized, type Locale } from '../../data/locales';
 
 export function getStaticPaths() {
@@ -12,7 +12,9 @@ const locale = Astro.params.locale as Locale;
 const labels = await getEntry('devotion', 'index');
 const own = localized(labels?.data, locale) ?? {};
 const heading = own.todaysReading || labels?.data.en?.todaysReading || 'Today’s reading';
-const fallbackHref = `/${locale}/classic/${dayOfYear()}`;
+
+const dayLocale = await readingLocale(locale);
+const fallbackHref = `/${dayLocale}/classic/${dayOfYear()}`;
 ---
 
 <Layout title={heading} locale={locale}>
@@ -23,9 +25,9 @@ const fallbackHref = `/${locale}/classic/${dayOfYear()}`;
 			</a>
 		</div>
 	</section>
-	<script is:inline define:vars={{ locale }}>
+	<script is:inline define:vars={{ dayLocale }}>
 		const now = new Date();
 		const day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
-		location.replace(`/${locale}/classic/${day}`);
+		location.replace(`/${dayLocale}/classic/${day}`);
 	</script>
 </Layout>

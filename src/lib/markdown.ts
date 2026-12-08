@@ -6,6 +6,15 @@ export function renderMarkdown(value: string | null | undefined): string {
 	return typeof parsed === 'string' ? parsed : '';
 }
 
+// The CMS often leaves a space inside bold markers ("**Heading **"), which Markdown shows as literal asterisks.
+export function tidyMarkdown(value: string): string {
+	return value.replace(/\*\*([^*\n]+?)\*\*/g, (_, inner: string) => {
+		const text = inner.trim();
+		if (!text) return inner;
+		return `${inner.match(/^\s*/)![0]}**${text}**${inner.match(/\s*$/)![0]}`;
+	});
+}
+
 const devotionMarked = new Marked({
 	walkTokens(token: Token) {
 		if (token.type === 'heading') token.depth = Math.min(token.depth + 2, 6);

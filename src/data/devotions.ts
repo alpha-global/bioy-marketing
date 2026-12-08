@@ -1,16 +1,11 @@
-import { createHash } from 'node:crypto';
-import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
-import path from 'node:path';
+import { blockScripture, blockText, getChapters, getManifest, getStories, type Chapter } from './content-api';
 import type { Locale } from './locales';
-
-const API = 'https://content.bioy.app/api/v1';
-const CACHE_DIR = path.resolve('.cache/devotions');
-const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
-const CONCURRENCY = 6;
 
 export const editionLocales = {
 	classic: ['en', 'ar', 'de', 'es', 'fr', 'hi', 'id', 'it', 'th', 'vi', 'zh'],
 } as const satisfies Record<string, readonly Locale[]>;
+
+export const editionStoryTitles: Record<string, string> = { classic: 'Classic' };
 
 export type Edition = keyof typeof editionLocales;
 export const editions = Object.keys(editionLocales) as Edition[];
@@ -82,11 +77,6 @@ export interface Devotion {
 	bundle: DevotionBundle;
 }
 
-interface ChapterPage {
-	data: { number: number; bundle: DevotionBundle }[];
-	meta: { next_page_url: string | null; last_page: number };
-}
-
 export function dayOfYear(date = new Date()): number {
 	const start = new Date(date.getFullYear(), 0, 0);
 	return Math.floor((date.getTime() - start.getTime()) / 86_400_000);
@@ -108,85 +98,148 @@ export function buildDayRange(
 	return today < 11 ? { from: 1, to: 10 } : { from: today - 5, to: today };
 }
 
-let active = 0;
-const waiting: (() => void)[] = [];
+const storyIds = new Map<Edition, Promise<number | undefined>>();
 
-async function limited<T>(task: () => Promise<T>): Promise<T> {
-	if (active >= CONCURRENCY) await new Promise<void>((resolve) => waiting.push(resolve));
-	active++;
-	try {
-		return await task();
-	} finally {
-		active--;
-		waiting.shift()?.();
+function editionStoryId(edition: Edition): Promise<number | undefined> {
+	if (!storyIds.has(edition)) {
+		const title = editionStoryTitles[edition]!.toLowerCase();
+		storyIds.set(edition, getStories('en').then((stories) => stories.find((story) => story.title.trim().toLowerCase() === title)?.id));
 	}
-}
-
-async function readCache(key: string): Promise<ChapterPage | undefined> {
-	const file = path.join(CACHE_DIR, `${key}.json`);
-	try {
-		const info = await stat(file);
-		if (Date.now() - info.mtimeMs > CACHE_TTL_MS) return undefined;
-		return JSON.parse(await readFile(file, 'utf8')) as ChapterPage;
-	} catch {
-		return undefined;
-	}
-}
-
-async function writeCache(key: string, page: ChapterPage): Promise<void> {
-	await mkdir(CACHE_DIR, { recursive: true });
-	await writeFile(path.join(CACHE_DIR, `${key}.json`), JSON.stringify(page));
-}
-
-async function fetchPage(url: string): Promise<ChapterPage> {
-	const key = createHash('sha1').update(url).digest('hex');
-	const cached = await readCache(key);
-	if (cached) return cached;
-
-	let lastError: unknown;
-	for (let attempt = 1; attempt <= 3; attempt++) {
-		try {
-			const response = await limited(() => fetch(url));
-			if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
-			const page = (await response.json()) as ChapterPage;
-			await writeCache(key, page);
-			return page;
-		} catch (error) {
-			lastError = error;
-			await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
-		}
-	}
-	throw new Error(`Content API request failed: ${url}: ${String(lastError)}`);
+	return storyIds.get(edition)!;
 }
 
 export async function fetchDevotionRange(edition: Edition, locale: Locale, from: number, to: number): Promise<Devotion[]> {
-	const base = `${API}/chapter/from/${from}/to/${to}?locale=${locale}&story=${edition}`;
-	const first = await fetchPage(base);
-	const rest = await Promise.all(
-		Array.from({ length: Math.max(0, first.meta.last_page - 1) }, (_, index) => fetchPage(`${base}&page=${index + 2}`)),
-	);
+	const storyId = await editionStoryId(edition);
+	if (storyId === undefined) throw new Error(`Studio has no live Story titled "${editionStoryTitles[edition]}" for the ${edition} edition`);
+	const chapters = await getChapters(storyId, locale, from, to);
+	return chapters
+		.filter((chapter) => chapter.title?.trim())
+		.map((chapter) => ({ number: chapter.number, locale, edition, bundle: toDevotionBundle(chapter) }));
+}
 
-	return [first, ...rest]
-		.flatMap((page) => page.data)
-		.filter((chapter) => chapter.bundle?.title)
-		.map((chapter) => ({ number: chapter.number, locale, edition, bundle: chapter.bundle }));
+const leadingHeading = /^#{1,6}[^\n]*\n+/;
+
+/**
+ * A Studio Chapter as the daily page reads it. The introduction comes first; then each title Block opens a reading
+ * (Wisdom, New Testament, Old Testament) made of its Scripture, Commentary and Prayer Blocks; then Reflection Blocks
+ * give Pippa adds (text) and the verse of the day (scripture); the Conclusion is the summary and References the
+ * references. Heading items are labels the page draws itself.
+ */
+export function toDevotionBundle(chapter: Chapter): DevotionBundle {
+	const bundle: DevotionBundle = {
+		title: chapter.title.trim(),
+		audio: chapter.audioUrl ? { url: chapter.audioUrl } : null,
+		audioChapters: (chapter.cueMarkers ?? []).map(({ start, title }) => ({ start, title: title ?? '' })),
+	};
+	const readings: Reading[] = [];
+	let reading: Reading | undefined;
+	for (const block of chapter.blocks) {
+		if (block.kind === 'title') {
+			reading = {};
+			readings.push(reading);
+			continue;
+		}
+		const text = blockText(block) || null;
+		const scripture = blockScripture(block);
+		switch (block.purpose) {
+			case 'Introduction':
+				if (!reading && text) bundle.introduction ??= text.replace(leadingHeading, '');
+				break;
+			case 'Scripture':
+				if (reading && scripture) reading.passage = scripture;
+				break;
+			case 'Commentary':
+				if (reading) reading.comment = text;
+				break;
+			case 'Prayer':
+				if (reading) reading.prayer = text;
+				break;
+			case 'Reflection':
+				if (scripture) bundle.verseOfTheDay = scripture;
+				else if (text) bundle.pippa = text;
+				break;
+			case 'Conclusion':
+				bundle.summary = text;
+				break;
+			case 'Reference':
+			case 'Unclassified':
+				if (text) bundle.references = text;
+				break;
+		}
+	}
+	const [wisdom, newTestament, oldTestament] = readings.filter((entry) => entry.passage || entry.comment);
+	return { ...bundle, wisdom, newTestament, oldTestament };
+}
+
+export interface EditionLanguages {
+	live: Locale[];
+	fallback: Locale;
+}
+
+const languageCache = new Map<Edition, Promise<EditionLanguages>>();
+
+// Never throws: if Studio can't say, the build carries on in English.
+export function editionLanguages(edition: Edition = 'classic'): Promise<EditionLanguages> {
+	if (!languageCache.has(edition)) {
+		languageCache.set(
+			edition,
+			(async () => {
+				try {
+					const [manifest, storyId] = await Promise.all([getManifest(), editionStoryId(edition)]);
+					const studio = manifest.stories.find((story) => story.id === storyId)?.locales.map(({ locale }) => locale) ?? [];
+					const supported: readonly string[] = editionLocales[edition];
+					const live = studio.filter((locale): locale is Locale => supported.includes(locale));
+					const unsupported = studio.filter((locale) => !supported.includes(locale));
+					const base = manifest.locales.find((language) => language.base)?.locale;
+					const fallback = live.find((locale) => locale === base) ?? (live.includes('en') ? 'en' : (live[0] ?? 'en'));
+					console.info(`[devotions] ${edition} is live in ${live.join(', ') || 'no language'} on Studio`);
+					if (unsupported.length) console.warn(`[devotions] ${edition} is also live in ${unsupported.join(', ')}, which the site has no pages for`);
+					return { live, fallback };
+				} catch (error) {
+					console.warn(`[devotions] could not read ${edition}'s languages from Studio, so using English only: ${String(error)}`);
+					return { live: ['en'], fallback: 'en' };
+				}
+			})(),
+		);
+	}
+	return languageCache.get(edition)!;
+}
+
+export async function readingLocale(locale: Locale, edition: Edition = 'classic'): Promise<Locale> {
+	const { live, fallback } = await editionLanguages(edition);
+	return live.includes(locale) ? locale : fallback;
 }
 
 let allDevotions: Promise<Devotion[]> | undefined;
 
+// A language that fails is skipped so the others still publish; the build fails only when every language does.
 export function getDevotions(): Promise<Devotion[]> {
 	allDevotions ??= (async () => {
 		const { from, to } = buildDayRange();
 		const leap = isLeapYear(new Date().getFullYear());
 		const { range, leapDay } = apiDays(from, to, leap);
-		const requests = editions.flatMap((edition) =>
-			editionLocales[edition].flatMap((locale) => [
-				range ? fetchDevotionRange(edition, locale, range.from, range.to) : Promise.resolve([]),
-				leapDay ? fetchDevotionRange(edition, locale, API_LEAP_DAY, API_LEAP_DAY) : Promise.resolve([]),
-			]),
+		const jobs = await Promise.all(
+			editions.map(async (edition) =>
+				(await editionLanguages(edition)).live.map(async (locale) => {
+					try {
+						const days = await Promise.all([
+							range ? fetchDevotionRange(edition, locale, range.from, range.to) : [],
+							leapDay ? fetchDevotionRange(edition, locale, API_LEAP_DAY, API_LEAP_DAY) : [],
+						]);
+						return days.flat();
+					} catch (error) {
+						console.warn(`[devotions] skipped ${edition} in ${locale}: ${String(error)}`);
+						return undefined;
+					}
+				}),
+			),
 		);
-		const devotions = (await Promise.all(requests))
-			.flat()
+		const results = await Promise.all(jobs.flat());
+		if (results.length && results.every((result) => result === undefined)) {
+			throw new Error('[devotions] no language could be fetched from Studio; see the warnings above');
+		}
+		const devotions = results
+			.flatMap((result) => result ?? [])
 			.map((devotion) => ({ ...devotion, number: calendarDay(devotion.number, leap) }));
 		console.info(`[devotions] days ${from}–${to}: ${devotions.length} devotions`);
 		return devotions;

@@ -1,0 +1,47 @@
+---
+import type { ContentItem } from '../../data/content-api';
+import { cleanReference } from '../../data/text';
+import { renderDevotionText, renderScripture, tidyMarkdown } from '../../lib/markdown';
+import { devotionText, label, referencesText } from '../devotion/styles';
+
+interface Props {
+	item: ContentItem;
+	purpose: string;
+	hideReference?: boolean;
+}
+
+const { item, purpose, hideReference = false } = Astro.props;
+
+const align = { left: 'text-start', center: 'text-center', right: 'text-end' }[item.alignment ?? 'left'];
+const textClass =
+	purpose === 'Prayer'
+		? 'font-garamond text-[29px] font-bold leading-[37px] text-brick lg:text-[48px] lg:leading-[1.5] [&_p+p]:mt-[0.5em]'
+		: purpose === 'Reference'
+			? referencesText
+			: devotionText;
+const reference = cleanReference(item.reference)?.trim();
+---
+
+{item.type === 'heading' && item.text?.trim() && <h2 class:list={[label, align]}>{item.text.trim()}</h2>}
+
+{item.type === 'text' && item.body?.trim() && <div class={textClass} set:html={renderDevotionText(tidyMarkdown(item.body))} />}
+
+{
+	item.type === 'scripture' && item.passage?.trim() && (
+		<div class="flex flex-col gap-3.5 lg:gap-4">
+			{reference && !hideReference && (
+				<p class="font-garamond text-[30px] font-bold leading-[37px] text-[#212121] lg:text-[24px] lg:leading-[1.5]">{reference}</p>
+			)}
+			<div
+				class="scripture font-garamond text-[21px] font-medium leading-8 text-black lg:text-[28px] lg:leading-[1.5]"
+				set:html={renderScripture(item.passage)}
+			/>
+		</div>
+	)
+}
+
+{
+	item.type === 'image' && item.url && (
+		<img src={item.url} width={item.width} height={item.height} alt="" loading="lazy" decoding="async" class="h-auto w-full rounded-2xl" />
+	)
+}

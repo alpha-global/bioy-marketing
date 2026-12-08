@@ -1,14 +1,12 @@
 ---
-import { cleanReference } from '../../../../data/text';
 import { getEntry } from 'astro:content';
 import Icon from '../../../../components/Icon.astro';
+import ContentBlock from '../../../../components/blocks/ContentBlock.astro';
 import AudioPlayer from '../../../../components/devotion/AudioPlayer.astro';
-import Reading from '../../../../components/devotion/Reading.astro';
-import { referencesText } from '../../../../components/devotion/styles';
 import Layout from '../../../../layouts/Layout.astro';
 import { getPlanChapters, getPlans, planLocales, type PlanChapter } from '../../../../data/plans';
 import type { Locale } from '../../../../data/locales';
-import { renderDevotionText } from '../../../../lib/markdown';
+import { placeBlocks } from '../../../../lib/blocks';
 
 interface Props {
 	plan: { slug: string; name: string };
@@ -39,15 +37,12 @@ const labelsEntry = await getEntry('devotion', 'index');
 const own = labelsEntry?.data[locale] ?? {};
 const english = labelsEntry?.data.en ?? {};
 const label = (key: string, fallback: string) => own[key] || english[key] || fallback;
-const labels = {
-	wisdom: label('wisdom', 'Wisdom'),
-	newTestament: label('newTestament', 'New Testament'),
-	oldTestament: label('oldTestament', 'Old Testament'),
-	introduction: label('introduction', 'Introduction'),
-	bible: label('bible', 'Bible'),
-	commentary: label('commentary', 'Commentary'),
-	prayer: label('prayer', 'Prayer'),
-	references: label('references', 'References'),
+const purposeLabels: Record<string, string> = {
+	Introduction: label('introduction', 'Introduction'),
+	Scripture: label('bible', 'Bible'),
+	Commentary: label('commentary', 'Commentary'),
+	Prayer: label('prayer', 'Prayer'),
+	Reference: label('references', 'References'),
 };
 const playerLabels = {
 	play: label('play', 'Play'),
@@ -68,20 +63,17 @@ const chapterHref = (n: number) => `/${locale}/plans/${plan.slug}/${n}`;
 const previousHref = number > 1 ? chapterHref(number - 1) : undefined;
 const nextHref = number < total ? chapterHref(number + 1) : undefined;
 
-// Every chapter reads Wisdom, New Testament, then Old Testament, like the daily devotion. Anything else is labelled by its passage.
-const sectionTitles = [labels.wisdom, labels.newTestament, labels.oldTestament];
-const sectionIds = ['wisdom', 'new-testament', 'old-testament'];
-const classicOrder = chapter.readings.length === sectionTitles.length;
-const readings = chapter.readings.map((reading, index) => ({
-	id: classicOrder ? sectionIds[index] : `reading-${index + 1}`,
-	title: classicOrder ? sectionTitles[index] : cleanReference(reading.passage.reference),
-	reading,
-}));
+const blocks = placeBlocks(chapter.blocks);
+const contents = blocks
+	.filter(({ block }) => block.inNavigation)
+	.map(({ block, anchor, heading }) => {
+		const kind = purposeLabels[block.purpose] ?? block.purpose;
+		const detail = heading === title ? '' : heading;
+		return { anchor, kind, detail: detail.toLowerCase() === kind.toLowerCase() ? '' : detail };
+	});
 
 const audioSrc = chapter.audio?.url ?? undefined;
 const playerId = 'devotion-audio';
-const introduction = renderDevotionText(chapter.introduction);
-const references = renderDevotionText(chapter.references);
 
 const dayButton =
 	'inline-flex whitespace-nowrap min-h-11 items-center justify-center gap-2.5 pointer-events-auto rounded-full border border-blue bg-neutral px-[15px] py-[11px] font-jakarta text-[14px] font-semibold uppercase leading-[19px] text-brick transition-colors hover:bg-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red lg:min-h-0 lg:px-5 lg:py-2.5 lg:leading-normal';
@@ -120,14 +112,16 @@ const dayButton =
 
 			<ul class="flex flex-col divide-y divide-[#d9c7bc] lg:w-[295px] lg:gap-[14.5px] lg:divide-y-0">
 				{
-					readings.map(({ id, title: section, reading }) => (
+					contents.map(({ anchor, kind, detail }) => (
 						<li>
-							<a href={`#${id}`} class="group flex items-center justify-between gap-3 py-[9px] lg:block lg:py-0">
+							<a href={`#${anchor}`} class="group flex items-center justify-between gap-3 py-[9px] lg:block lg:py-0">
 								<span class="flex min-w-0 flex-col gap-0.5 lg:gap-[1.5px]">
-									<span class="font-oswald text-[15px] font-bold uppercase leading-5 text-red lg:text-[20px] lg:leading-[1.18]">{section}</span>
-									<span class="font-jakarta text-base font-medium leading-[23px] text-dark-gray group-hover:underline lg:text-[18px] lg:leading-9 lg:tracking-[0.01em]">
-										{cleanReference(reading.passage.reference)}
-									</span>
+									<span class="font-oswald text-[15px] font-bold uppercase leading-5 text-red lg:text-[20px] lg:leading-[1.18]">{kind}</span>
+									{detail && (
+										<span class="font-jakarta text-base font-medium leading-[23px] text-dark-gray group-hover:underline lg:text-[18px] lg:leading-9 lg:tracking-[0.01em]">
+											{detail}
+										</span>
+									)}
 								</span>
 								<span aria-hidden="true" class="font-jakarta text-[18px] leading-[23px] text-red lg:hidden rtl:-scale-x-100">↘</span>
 							</a>
@@ -137,37 +131,8 @@ const dayButton =
 			</ul>
 		</div>
 
-		<div class="mx-auto flex max-w-content flex-col gap-[100px] px-6 pb-[100px] pt-[100px] lg:gap-[200px] lg:px-0 lg:pb-[200px] lg:pt-24">
-			{
-				introduction && (
-					<section class="flex flex-col gap-3.5 lg:gap-4" aria-labelledby="introduction">
-						<h2 id="introduction" class="font-jakarta text-[27px] font-semibold leading-[34px] text-dark-gray lg:text-[38px] lg:leading-[1.18]">
-							{labels.introduction}
-						</h2>
-						<div class="font-jakarta text-base font-medium leading-[27px] text-dark-gray lg:leading-6 [&_em]:italic [&_p+p]:mt-[1lh]" set:html={introduction} />
-					</section>
-				)
-			}
-
-			{
-				readings.map(({ id, title: section, reading }) => (
-					<Reading
-						id={id}
-						title={section}
-						reading={{ passage: reading.passage, comment: reading.comment }}
-						labels={{ bible: labels.bible, commentary: labels.commentary, prayer: labels.prayer }}
-					/>
-				))
-			}
-
-			{
-				references && (
-					<section aria-labelledby="references" class={referencesText}>
-						<h2 id="references" class="font-bold">{labels.references}</h2>
-						<div set:html={references} />
-					</section>
-				)
-			}
+		<div class="mx-auto flex max-w-content flex-col gap-[60px] px-6 pb-[100px] pt-[100px] lg:gap-[100px] lg:px-0 lg:pb-[200px] lg:pt-24">
+			{blocks.map(({ block, anchor }) => <ContentBlock block={block} anchor={anchor} pageTitle={title} />)}
 		</div>
 		<div class="pointer-events-none sticky bottom-4 z-20 lg:bottom-[50px]">
 			<div class="contents lg:mx-auto lg:flex lg:max-w-page lg:items-center lg:justify-between lg:gap-6 lg:px-3 min-[90rem]:px-0">

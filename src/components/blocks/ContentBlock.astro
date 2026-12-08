@@ -1,0 +1,42 @@
+---
+import type { Block } from '../../data/content-api';
+import SectionTag from '../devotion/SectionTag.astro';
+import BlockItem from './BlockItem.astro';
+
+interface Props {
+	block: Block;
+	anchor: string;
+	/** A heading item repeating the page's own title (an introduction's, usually) is left out. */
+	pageTitle?: string;
+}
+
+const { block, anchor, pageTitle } = Astro.props;
+const items = (block.items ?? []).filter((item) => !(item.type === 'heading' && item.text?.trim() === pageTitle?.trim()));
+const heading = items.find((item) => item.type === 'heading')?.text?.trim();
+---
+
+{
+	block.kind === 'title' ? (
+		<section class="flex scroll-mt-6 flex-col gap-3.5 lg:gap-7" aria-labelledby={anchor}>
+			<SectionTag id={anchor} label={block.title?.trim() || block.name?.trim() || ''} />
+			{block.subtitle?.trim() && <p class="font-jakarta text-base font-medium leading-[27px] text-dark-gray lg:text-[24px] lg:leading-[1.5]">{block.subtitle.trim()}</p>}
+			{block.coverImageUrl && (
+				<img
+					src={block.coverImageUrl}
+					width={block.coverImageWidth}
+					height={block.coverImageHeight}
+					alt=""
+					loading="lazy"
+					decoding="async"
+					class="h-auto w-full rounded-2xl"
+				/>
+			)}
+		</section>
+	) : (
+		<section id={anchor} class="flex scroll-mt-6 flex-col gap-3.5 lg:gap-7" data-purpose={block.purpose}>
+			{items.map((item) => (
+				<BlockItem item={item} purpose={block.purpose} hideReference={item.type === 'scripture' && item.reference?.trim() === heading} />
+			))}
+		</section>
+	)
+}
