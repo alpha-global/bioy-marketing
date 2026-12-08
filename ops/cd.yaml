@@ -11,10 +11,17 @@ steps:
     entrypoint: 'npm'
     args: ['run', 'production']
     id: Build
+    secretEnv: ['STUDIO_API_TOKEN']
 
   - name: gcr.io/cloud-builders/gsutil
     args: ['-m', 'cp', '-r', '-z', 'html,css,js,svg,xml,json,txt', 'build/*', 'gs://$_BUCKET_NAME']
     id: Copy
+
+availableSecrets:
+  secretManager:
+    # The build service account needs Secret Manager Secret Accessor on this secret.
+    - versionName: projects/$PROJECT_ID/secrets/studio-api-token/versions/latest
+      env: STUDIO_API_TOKEN
 
 tags:
   - production
