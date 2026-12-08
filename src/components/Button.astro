@@ -10,6 +10,8 @@ type Variant =
 	| 'outline-maroon'
 	| 'outline-current';
 
+type Size = 'sm' | 'md' | 'lg';
+
 interface Props {
 	href?: string;
 	type?: 'button' | 'submit';
@@ -17,6 +19,7 @@ interface Props {
 	arrow?: boolean;
 	uppercase?: boolean;
 	spread?: boolean;
+	size?: Size;
 	class?: string;
 	id?: string;
 }
@@ -28,6 +31,7 @@ const {
 	arrow = false,
 	uppercase = false,
 	spread = false,
+	size = 'md',
 	class: className,
 	id,
 } = Astro.props;
@@ -42,8 +46,15 @@ const variants: Record<Variant, string> = {
 	'outline-current': 'border-current',
 };
 
+const sizes: Record<Size, string> = {
+	sm: 'px-4 py-2 text-xs',
+	md: 'px-button-x py-button-y text-[14px]',
+	lg: 'px-5 py-3 text-base lg:gap-3 lg:px-8 lg:py-4',
+};
+
 const classes = [
-	'inline-flex items-center justify-center gap-button-gap rounded-full border border-solid px-button-x py-button-y font-jakarta text-[14px] font-semibold leading-normal transition-colors duration-300 ease-out motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red',
+	'inline-flex items-center justify-center gap-button-gap rounded-full border border-solid font-jakarta font-semibold leading-normal transition-colors duration-300 ease-out motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red',
+	sizes[size],
 	variants[variant],
 	uppercase && 'uppercase',
 	spread && 'w-full justify-between',

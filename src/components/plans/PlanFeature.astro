@@ -29,59 +29,86 @@ const tones = {
 	red: {
 		section: 'bg-[#002b39] lg:bg-red',
 		eyebrow: 'text-[#fcebff] lg:text-neutral',
+		title: 'text-[#fcebff] lg:text-neutral',
 		text: 'text-[#fcebff] lg:text-neutral',
-		primary: 'bg-red text-neutral max-lg:border-red lg:bg-transparent',
+		primary: 'border-red bg-red text-neutral lg:border-neutral lg:bg-neutral lg:text-red',
 		secondary: 'text-[#fcebff] lg:text-neutral',
 	},
 	blue: {
 		section: 'bg-blue',
-		eyebrow: 'text-brick',
+		eyebrow: 'text-neutral',
+		title: 'text-neutral',
 		text: 'text-brick',
-		primary: 'text-maroon',
-		secondary: 'text-brick',
+		primary: 'border-red bg-red text-neutral',
+		secondary: 'text-neutral',
 	},
 } as const;
 
 const colours = tones[tone];
+const [primary, ...secondary] = actions;
 ---
 
 <section class:list={[colours.section, 'lg:pt-[88px]', className]}>
-	<div class="desktop-fit mx-auto flex w-full max-w-page flex-col gap-[18px] px-6 py-[50px] lg:flex-row lg:items-start lg:gap-[72px] lg:p-0">
-		<div class="flex flex-col gap-[18px] lg:order-last lg:max-w-[534px] lg:flex-1 lg:gap-7">
-			<p
-				class:list={[
-					'font-oswald text-[15px] font-bold uppercase leading-5 tracking-[-0.01em] lg:text-eyebrow',
-					colours.eyebrow,
-				]}
-			>
-				{eyebrow}
-			</p>
-			<PlanHeading heading={heading} italic={italic} compact={compactHeading} class={colours.text} />
+	<div class="desktop-fit mx-auto flex w-full max-w-page flex-col gap-[18px] px-6 py-[50px] lg:flex-row lg:items-center lg:gap-[72px] lg:p-0">
+		<div class="flex flex-col gap-[18px] lg:order-last lg:max-w-[534px] lg:flex-1 lg:gap-6 lg:py-10">
+			<div class="flex flex-col gap-[18px] lg:gap-2">
+				<p
+					class:list={[
+						'font-oswald text-[15px] font-bold uppercase leading-5 tracking-[-0.01em] lg:text-eyebrow',
+						colours.eyebrow,
+					]}
+				>
+					{eyebrow}
+				</p>
+				<PlanHeading heading={heading} italic={italic} compact={compactHeading} class={colours.title} />
+			</div>
 			<ul
 				class:list={[
-					'ms-[18px] list-disc space-y-[7px] font-jakarta text-base font-medium leading-6 lg:ms-[30px] lg:space-y-0 lg:text-body-large',
+					'ms-[18px] list-disc space-y-2.5 font-jakarta text-base font-medium leading-[1.4] lg:ms-[30px] lg:space-y-3 lg:text-[20px] lg:leading-[1.4]',
 					colours.text,
 				]}
 			>
 				{points.map((point) => <li>{point}</li>)}
 			</ul>
-			<div class="flex flex-col gap-[18px] lg:items-start lg:gap-4">
+			<div class="flex flex-col items-stretch gap-3 lg:items-start lg:gap-4">
 				{
-					actions.map((action) => (
+					primary && (
 						<Button
-							href={action.href}
+							href={primary.href}
 							variant="outline-current"
 							arrow
 							uppercase
 							spread
+							size="lg"
 							class:list={[
-								'min-h-[44px] max-lg:px-[15px] max-lg:py-[11px] lg:min-h-0 lg:w-auto lg:justify-center',
-								action.primary ? colours.primary : colours.secondary,
+								'min-h-[52px] lg:min-h-0 lg:w-auto lg:justify-center',
+								colours.primary,
 							]}
 						>
-							{action.label}
+							{primary.label}
 						</Button>
-					))
+					)
+				}
+				{
+					secondary.length > 0 && (
+						<div class="flex flex-wrap gap-3">
+							{secondary.map((action) => (
+								<Button
+									href={action.href}
+									variant="outline-current"
+									arrow
+									uppercase
+									size="sm"
+									class:list={[
+										'min-h-[44px] flex-1 whitespace-nowrap lg:min-h-0 lg:flex-none',
+										colours.secondary,
+									]}
+								>
+									{action.label}
+								</Button>
+							))}
+						</div>
+					)
 				}
 			</div>
 		</div>
