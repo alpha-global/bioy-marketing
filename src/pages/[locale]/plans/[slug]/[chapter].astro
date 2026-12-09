@@ -67,7 +67,8 @@ const nextHref = number < total ? chapterHref(number + 1) : undefined;
 const blocks = placeBlocks(chapter.blocks);
 const contents = contentsEntries(blocks, (purpose) => purposeLabels[purpose] ?? purpose, title).map((entry) => ({
 	...entry,
-	detail: cleanReference(entry.detail) ?? entry.detail,
+	// A space after each comma lets a long reference wrap between verse ranges, not inside one.
+	detail: (cleanReference(entry.detail) ?? entry.detail).replace(/,(?=\S)/g, ', '),
 }));
 
 const audioSrc = chapter.audio?.url ?? undefined;
@@ -116,7 +117,7 @@ const dayButton =
 								<span class="flex min-w-0 flex-col gap-0.5 lg:gap-[1.5px]">
 									<span class="font-oswald text-[15px] font-bold uppercase leading-5 text-red lg:text-[20px] lg:leading-[1.18]">{kind}</span>
 									{detail && (
-										<span class="font-jakarta text-base font-medium leading-[23px] text-dark-gray group-hover:underline lg:text-[18px] lg:leading-9 lg:tracking-[0.01em]">
+										<span class="font-jakarta text-base font-medium leading-[23px] text-dark-gray group-hover:underline lg:py-[5px] lg:text-[18px] lg:leading-[26px] lg:tracking-[0.01em]">
 											{detail}
 										</span>
 									)}
