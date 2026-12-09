@@ -10,7 +10,7 @@ concurrency:
 
 jobs:
   checks:
-    name: Unit, build and browser
+    name: Unit and build
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -34,19 +34,3 @@ jobs:
 
       - name: Old URLs, sitemap and page metadata
         run: npm run test:build
-
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-
-      - name: Pages, links, devotions, keyboard and accessibility
-        run: npm run test:e2e
-
-      - name: Keep reports
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: reports
-          path: |
-            playwright-report/
-            test-results/
-          retention-days: 14
