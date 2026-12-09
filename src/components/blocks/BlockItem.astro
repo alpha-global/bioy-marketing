@@ -8,9 +8,11 @@ interface Props {
 	item: ContentItem;
 	purpose: string;
 	hideReference?: boolean;
+	/** The level of the heading the item sits under: its block's heading item, or the page title when it has none. */
+	parent?: number;
 }
 
-const { item, purpose, hideReference = false } = Astro.props;
+const { item, purpose, hideReference = false, parent = 2 } = Astro.props;
 
 const align = { left: 'text-start', center: 'text-center', right: 'text-end' }[item.alignment ?? 'left'];
 const textClass =
@@ -24,7 +26,7 @@ const reference = cleanReference(item.reference)?.trim();
 
 {item.type === 'heading' && item.text?.trim() && <h2 class:list={[label, align]}>{item.text.trim()}</h2>}
 
-{item.type === 'text' && item.body?.trim() && <div class={textClass} set:html={renderDevotionText(tidyMarkdown(item.body))} />}
+{item.type === 'text' && item.body?.trim() && <div class={textClass} set:html={renderDevotionText(tidyMarkdown(item.body), parent)} />}
 
 {
 	item.type === 'scripture' && item.passage?.trim() && (
@@ -34,7 +36,7 @@ const reference = cleanReference(item.reference)?.trim();
 			)}
 			<div
 				class="scripture font-garamond text-[21px] font-medium leading-8 text-black lg:text-[28px] lg:leading-[1.5]"
-				set:html={renderScripture(item.passage)}
+				set:html={renderScripture(item.passage, parent)}
 			/>
 		</div>
 	)

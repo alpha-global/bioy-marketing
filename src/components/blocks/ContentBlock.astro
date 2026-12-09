@@ -35,7 +35,7 @@ const heading = items.find((item) => item.type === 'heading')?.text?.trim();
 	) : (
 		<section id={anchor} class="flex scroll-mt-6 flex-col gap-3.5 lg:gap-7" data-purpose={block.purpose}>
 			{items.map((item) => (
-				<BlockItem item={item} purpose={block.purpose} hideReference={item.type === 'scripture' && item.reference?.trim() === heading} />
+				<BlockItem item={item} purpose={block.purpose} parent={heading ? 2 : 1} hideReference={item.type === 'scripture' && item.reference?.trim() === heading} />
 			))}
 		</section>
 	)

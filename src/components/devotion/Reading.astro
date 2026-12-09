@@ -14,8 +14,8 @@ interface Props {
 
 const { id, title, reading, labels } = Astro.props;
 const reference = cleanReference(reading.passage?.reference)?.trim();
-const scripture = renderScripture(reading.passage?.verse);
-const commentary = renderDevotionText(reading.comment);
+const scripture = renderScripture(reading.passage?.verse, 3);
+const commentary = renderDevotionText(reading.comment, 3);
 const prayer = reading.prayer?.trim();
 ---
 
@@ -56,7 +56,7 @@ const prayer = reading.prayer?.trim();
 				<h3 class={labelClass}>{labels.prayer}</h3>
 				<div
 					class="font-garamond text-[29px] font-bold leading-[37px] text-brick lg:text-[48px] lg:leading-[1.5] [&_p+p]:mt-[0.5em]"
-					set:html={renderDevotionText(prayer)}
+					set:html={renderDevotionText(prayer, 3)}
 				/>
 			</div>
 		)
