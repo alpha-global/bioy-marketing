@@ -20,7 +20,6 @@ export function blockHeading(block: Block): string {
 	return block.items?.find((item) => item.type === 'heading' && item.text?.trim())?.text?.trim() || block.name?.trim() || '';
 }
 
-/** Blocks in the order Studio sends them, each with a unique anchor for the page's contents list. */
 export function placeBlocks(blocks: Block[]): PlacedBlock[] {
 	const used = new Set<string>();
 	return blocks.map((block, index) => {

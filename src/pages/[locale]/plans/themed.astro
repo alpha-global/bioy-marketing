@@ -20,7 +20,6 @@ if (!listing?.eyebrow || !listing.heading || !listing.italic || !listing.readNow
 	throw new Error('Missing themed plans copy');
 }
 
-// Plan chapters only exist in some languages; other locales link to the first available one.
 const planLocale = (planLocales as readonly Locale[]).includes(locale) ? locale : planLocales[0];
 const plans = await getThemedPlans(locale);
 ---
