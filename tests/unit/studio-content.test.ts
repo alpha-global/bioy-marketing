@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Block, Chapter, ContentItem } from '../../src/data/content-api';
 import { editionLanguages, readingLocale, toDevotionBundle } from '../../src/data/devotions';
 import { planSlug } from '../../src/data/plans';
-import { placeBlocks } from '../../src/lib/blocks';
+import { contentsEntries, placeBlocks } from '../../src/lib/blocks';
 
 const heading = (text: string): ContentItem => ({ type: 'heading', text });
 const text = (body: string): ContentItem => ({ type: 'text', body });
@@ -92,6 +92,31 @@ describe('placeBlocks (plans)', () => {
 
 	it('gives every block a unique anchor', () => {
 		expect(placed.map(({ anchor }) => anchor)).toEqual(['prayer', 'psalm-42-6-11', 'wisdom', 'prayer-4', 'untitled']);
+	});
+});
+
+describe('contentsEntries (plans)', () => {
+	const nav = (entry: Block): Block => ({ ...entry, inNavigation: true });
+	const section = (name: string): Block => nav({ ...title(name), purpose: 'Introduction' });
+	const placed = placeBlocks([
+		nav(block('Introduction', 'Introduction', [text('## Introduction\n\nI can’t even remember')])),
+		section('Wisdom'),
+		block('Wisdom Scripture', 'Scripture', [heading('Bible'), scripture('Psalm 42:6–11', 'Why, my soul')]),
+		block('Wisdom Prayer', 'Prayer', [heading('Prayer'), text('Lord')]),
+		section('New Testament'),
+		block('NT Scripture', 'Scripture', [heading('Bible'), scripture('Luke 12:6–8', 'Are not five sparrows')]),
+		section('Old Testament'),
+		block('References', 'Reference', [text('Bible Daily')]),
+	]);
+	const entries = contentsEntries(placed, (purpose) => purpose, 'How to Stop Worrying');
+
+	it('labels a section by its own title, not the purpose Studio gives it, with the passage it reads', () => {
+		expect(entries.map(({ kind, detail }) => [kind, detail])).toEqual([
+			['Introduction', ''],
+			['Wisdom', 'Psalm 42:6–11'],
+			['New Testament', 'Luke 12:6–8'],
+			['Old Testament', ''],
+		]);
 	});
 });
 

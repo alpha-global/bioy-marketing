@@ -6,7 +6,8 @@ import AudioPlayer from '../../../../components/devotion/AudioPlayer.astro';
 import Layout from '../../../../layouts/Layout.astro';
 import { getPlanChapters, getPlans, planLocales, type PlanChapter } from '../../../../data/plans';
 import type { Locale } from '../../../../data/locales';
-import { placeBlocks } from '../../../../lib/blocks';
+import { contentsEntries, placeBlocks } from '../../../../lib/blocks';
+import { cleanReference } from '../../../../data/text';
 
 interface Props {
 	plan: { slug: string; name: string };
@@ -64,13 +65,10 @@ const previousHref = number > 1 ? chapterHref(number - 1) : undefined;
 const nextHref = number < total ? chapterHref(number + 1) : undefined;
 
 const blocks = placeBlocks(chapter.blocks);
-const contents = blocks
-	.filter(({ block }) => block.inNavigation)
-	.map(({ block, anchor, heading }) => {
-		const kind = purposeLabels[block.purpose] ?? block.purpose;
-		const detail = heading === title ? '' : heading;
-		return { anchor, kind, detail: detail.toLowerCase() === kind.toLowerCase() ? '' : detail };
-	});
+const contents = contentsEntries(blocks, (purpose) => purposeLabels[purpose] ?? purpose, title).map((entry) => ({
+	...entry,
+	detail: cleanReference(entry.detail) ?? entry.detail,
+}));
 
 const audioSrc = chapter.audio?.url ?? undefined;
 const playerId = 'devotion-audio';
