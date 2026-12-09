@@ -1,8 +1,4 @@
-import type { ImageMetadata } from 'astro';
-import peace from '../assets/plans/peace.jpg';
-import purpose from '../assets/plans/purpose.jpg';
-import relationship from '../assets/plans/relationship.jpg';
-import { getChapters, getStories, type Block } from './content-api';
+import { getChapters, getManifest, getStories, type Block } from './content-api';
 import { editionStoryTitles } from './devotions';
 import { legacyEditions } from './legacy-editions';
 import type { Locale } from './locales';
@@ -17,64 +13,24 @@ export interface ThemedPlan {
 	italic: string;
 	summary: string;
 	href: string;
-	image: {
-		src: string | ImageMetadata;
-		alt: string;
-		position?: string;
-	};
+	image: string | null;
 	colors: {
 		background: string;
 		foreground: string;
 	};
 }
 
-type PlanText = Pick<ThemedPlan, 'title' | 'italic' | 'summary'> & { alt: string };
+const palette: ThemedPlan['colors'][] = [
+	{ background: '#325d3e', foreground: '#91f5ad' },
+	{ background: '#9648f5', foreground: '#fffeee' },
+	{ background: '#fba5e4', foreground: '#9d0000' },
+];
 
-// Translated copy for the placeholder plans, keyed by plan id. Locales not listed fall back to English.
-const translations: Partial<Record<Locale, Record<string, PlanText>>> = {
-	ar: {
-		'made-for-relationship': {
-			title: 'خُلقنا لـ',
-			italic: 'العلاقات',
-			summary: 'ما يقوله الكتاب المقدس عن الصداقة والعائلة والأشخاص الذين يضعهم الله في حياتنا.',
-			alt: 'امرأة ترتدي سترة حمراء تضحك وهي تمدّ يدها إلى الثلاجة',
-		},
-		'anxiety-and-peace': {
-			title: 'القلق و',
-			italic: 'السلام',
-			summary: 'آيات لأيام القلق، والسلام الذي يمنحه الله لنا فيها.',
-			alt: 'امرأة مستلقية في السرير تقرأ تطبيق الكتاب المقدس على هاتفها',
-		},
-	},
-};
+// 30 Days in the Bible has its own page and section on /plans, so the themed list leaves it out.
+const notThemed = new Set(['30-days-in-the-bible']);
 
 // Studio also publishes the yearly editions as Stories. They are devotions, not plans, so the plans list skips them.
 const editionTitles = new Set([...Object.values(editionStoryTitles), ...legacyEditions].map((title) => title.toLowerCase()));
-
-type PlanStyle = Pick<ThemedPlan, 'title' | 'italic' | 'summary' | 'image' | 'colors'>;
-
-// Art, colours and English copy for plans we have designed for, keyed by slug.
-const knownPlans: Record<string, PlanStyle> = {
-	'made-for-relationship': {
-		title: 'Made for',
-		italic: 'relationship',
-		summary: 'What the Bible says about friendship, family and the people God puts in our lives.',
-		image: { src: relationship, alt: 'A woman in a red jumper laughing as she reaches into the fridge' },
-		colors: { background: '#325d3e', foreground: '#91f5ad' },
-	},
-	'anxiety-and-peace': {
-		title: 'Anxiety &',
-		italic: 'peace',
-		summary: 'Scripture for worried days, and the peace God offers in them.',
-		image: { src: peace, alt: 'A woman lying in bed reading the Bible app on her phone', position: '50% 7%' },
-		colors: { background: '#9648f5', foreground: '#fffeee' },
-	},
-};
-
-const defaultStyle = {
-	image: { src: purpose, alt: '' },
-	colors: { background: '#fba5e4', foreground: '#9d0000' },
-};
 
 export interface PlanChapter {
 	number: number;
@@ -147,29 +103,35 @@ export function getPlanChapters(plan: Plan, locale: Locale = 'en'): Promise<Plan
 	return chapterCache.get(key)!;
 }
 
+async function storiesIn(locale: Locale) {
+	if (locale === 'en') return new Map<number, { title: string; description: string | null }>();
+	try {
+		const manifest = await getManifest();
+		if (!manifest.locales.some((language) => language.locale === locale)) return new Map();
+		return new Map((await getStories(locale)).map((story) => [story.id, story]));
+	} catch (error) {
+		console.warn(`[plans] could not read ${locale} plans from Studio, so using English: ${String(error)}`);
+		return new Map();
+	}
+}
+
 export async function getThemedPlans(locale: Locale): Promise<ThemedPlan[]> {
-	const plans = await getPlans();
-	const localized = translations[locale];
-	return plans.map((plan) => {
-		const known = knownPlans[plan.slug];
-		const words = plan.name.split(/\s+/);
-		const base: PlanStyle = known ?? {
-			title: words.slice(0, -1).join(' '),
-			italic: words.at(-1) ?? plan.name,
-			summary: '',
-			...defaultStyle,
-		};
-		const result: ThemedPlan = {
-			id: plan.slug,
-			slug: plan.slug,
-			...base,
-			image: plan.coverImageUrl ? { src: plan.coverImageUrl, alt: '' } : base.image,
-			summary: plan.description || base.summary,
-			href: `/plans/${plan.slug}/1`,
-		};
-		const text = localized?.[plan.slug];
-		if (!text) return result;
-		const { alt, ...copy } = text;
-		return { ...result, ...copy, image: plan.coverImageUrl ? result.image : { ...result.image, alt } };
-	});
+	const [plans, translated] = await Promise.all([getPlans(), storiesIn(locale)]);
+	return plans
+		.filter((plan) => !notThemed.has(plan.slug))
+		.map((plan, index) => {
+			const story = translated.get(plan.id);
+			const name = story?.title.trim() || plan.name;
+			const words = name.split(/\s+/);
+			return {
+				id: plan.slug,
+				slug: plan.slug,
+				title: words.slice(0, -1).join(' '),
+				italic: words.at(-1) ?? name,
+				summary: story?.description?.trim() || plan.description,
+				href: `/plans/${plan.slug}/1`,
+				image: plan.coverImageUrl,
+				colors: palette[index % palette.length]!,
+			};
+		});
 }
