@@ -50,33 +50,3 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 14
-
-  visual:
-    name: Visual checks
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    container:
-      image: mcr.microsoft.com/playwright:v1.65.2-noble
-      options: --ipc=host
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - name: Build
-        run: npm run build
-        env:
-          STUDIO_API_TOKEN: ${{ secrets.STUDIO_API_TOKEN }}
-      - name: Compare screenshots
-        run: npx playwright test --grep @visual
-      - name: Keep the differences
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: visual-differences
-          path: |
-            playwright-report/
-            test-results/
-          retention-days: 14

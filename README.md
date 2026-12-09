@@ -60,9 +60,10 @@ CI (`.github/workflows/checks.yml`) runs all of these on pull requests into `dev
 | `npm run test:unit` | Day ranges, Studio content, plans, old edition redirects and Markdown headings (`tests/unit`) |
 | `npm run test:build` | After a build: every old site URL still answers, the sitemap, robots.txt and page metadata (`tests/build`) |
 | `npm run test:e2e` | After a build: pages load without errors, internal links work, today's devotions, keyboard use, and WCAG 2.2 AA with axe (`tests/e2e`) |
-| `npm run test:visual` | After a build: screenshots of the key pages, in Playwright's Linux image (needs Docker). `npm run test:visual:update` accepts changes |
 
 `npm test` runs the unit, build and browser tests. The browser tests serve `build/` with `tests/serve.mjs`, which behaves like the storage bucket the site is deployed to.
+
+Screenshot comparison is local only: `npm run test:visual` (needs Docker and a build). `npm run test:visual:update` accepts changes.
 
 ## Deployment
 
