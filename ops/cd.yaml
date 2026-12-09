@@ -9,7 +9,7 @@ steps:
 
   - name: 'node:24'
     entrypoint: 'npm'
-    args: ['run', 'production']
+    args: ['run', 'build']
     id: Build
     secretEnv: ['STUDIO_API_TOKEN']
 

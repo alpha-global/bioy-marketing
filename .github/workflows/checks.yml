@@ -2,16 +2,11 @@ name: Checks
 
 on:
   pull_request:
-  push:
-    branches: [develop, main]
-  workflow_dispatch:
+    branches: [develop]
 
 concurrency:
   group: checks-${{ github.ref }}
   cancel-in-progress: true
-
-env:
-  STUDIO_API_TOKEN: ${{ secrets.STUDIO_API_TOKEN }}
 
 jobs:
   checks:
@@ -34,6 +29,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          STUDIO_API_TOKEN: ${{ secrets.STUDIO_API_TOKEN }}
 
       - name: Old URLs, sitemap and page metadata
         run: npm run test:build
@@ -68,7 +65,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Build
+        run: npm run build
+        env:
+          STUDIO_API_TOKEN: ${{ secrets.STUDIO_API_TOKEN }}
       - name: Compare screenshots
         run: npx playwright test --grep @visual
       - name: Keep the differences
