@@ -4,6 +4,7 @@ import purpose from '../assets/plans/purpose.jpg';
 import relationship from '../assets/plans/relationship.jpg';
 import { getChapters, getStories, type Block } from './content-api';
 import { editionStoryTitles } from './devotions';
+import { legacyEditions } from './legacy-editions';
 import type { Locale } from './locales';
 
 // Plans are only published in English for now. Every other locale links to the English chapters.
@@ -47,7 +48,8 @@ const translations: Partial<Record<Locale, Record<string, PlanText>>> = {
 	},
 };
 
-const editionTitles = new Set(Object.values(editionStoryTitles).map((title) => title.toLowerCase()));
+// Studio also publishes the yearly editions as Stories. They are devotions, not plans, so the plans list skips them.
+const editionTitles = new Set([...Object.values(editionStoryTitles), ...legacyEditions].map((title) => title.toLowerCase()));
 
 type PlanStyle = Pick<ThemedPlan, 'title' | 'italic' | 'summary' | 'image' | 'colors'>;
 
