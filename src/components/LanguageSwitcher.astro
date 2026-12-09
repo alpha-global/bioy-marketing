@@ -1,4 +1,5 @@
 ---
+import { editionLanguages } from '../data/devotions';
 import { languages, localeFromPath, swapLocale, type Locale } from '../data/locales';
 
 interface Props {
@@ -11,7 +12,10 @@ const { tone = 'default', compact = false, locale: localeProp } = Astro.props;
 const pathname = Astro.url.pathname;
 const locale = localeProp ?? localeFromPath(pathname);
 
+const dayLocales = /^\/[a-z]{2}\/classic\/\d+\/?$/.test(pathname) ? (await editionLanguages('classic')).live : undefined;
+
 function hrefFor(next: Locale) {
+	if (dayLocales && !dayLocales.includes(next)) return `/${next}/`;
 	return swapLocale(pathname, next);
 }
 ---

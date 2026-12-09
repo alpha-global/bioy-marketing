@@ -6,8 +6,8 @@ export const devotionText = [
 	'[&_p+p]:mt-[1lh] [&_a]:underline [&_em]:italic [&_strong]:font-bold',
 	'[&_:is(ul,ol)]:my-[1lh] [&_li]:ms-6 [&_ol]:list-decimal [&_ul]:list-disc',
 	'[&_blockquote]:border-s-4 [&_blockquote]:border-red [&_blockquote]:ps-4',
-	'[&_:is(h4,h5,h6)]:mb-3.5 [&_:is(h4,h5,h6)]:mt-[1lh] [&_:is(h4,h5,h6)]:text-[25px] [&_:is(h4,h5,h6)]:font-extrabold [&_:is(h4,h5,h6)]:leading-[33px] [&_:is(h4,h5,h6)]:text-brick',
-	'lg:[&_:is(h4,h5,h6)]:text-[24px] lg:[&_:is(h4,h5,h6)]:leading-[25px] [&>:first-child]:mt-0',
+	'[&_:is(h2,h3,h4,h5,h6)]:mb-3.5 [&_:is(h2,h3,h4,h5,h6)]:mt-[1lh] [&_:is(h2,h3,h4,h5,h6)]:text-[25px] [&_:is(h2,h3,h4,h5,h6)]:font-extrabold [&_:is(h2,h3,h4,h5,h6)]:leading-[33px] [&_:is(h2,h3,h4,h5,h6)]:text-brick',
+	'lg:[&_:is(h2,h3,h4,h5,h6)]:text-[24px] lg:[&_:is(h2,h3,h4,h5,h6)]:leading-[25px] [&>:first-child]:mt-0',
 ].join(' ');
 
 export const referencesText = [

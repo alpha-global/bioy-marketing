@@ -1,0 +1,14 @@
+{
+	"permissions": {
+		"deny": [
+			"Read(./.env)",
+			"Read(./.env.local)",
+			"Read(./.env.production)",
+			"Bash(cat .env)",
+			"Bash(cat .env.local)",
+			"Bash(cat .env.production)",
+			"Bash(op read:*)",
+			"Bash(op item get:* --reveal*)"
+		]
+	}
+}

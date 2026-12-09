@@ -1,10 +1,8 @@
 ---
 import { getEntry } from 'astro:content';
-import Button from '../components/Button.astro';
-import Footer from '../components/Footer.astro';
 import Fonts from '../components/Fonts.astro';
-import Header from '../components/Header.astro';
-import { localeHref, locales, type Locale } from '../data/locales';
+import NotFoundFrame from '../components/NotFoundFrame.astro';
+import { locales, type Locale } from '../data/locales';
 import '../styles/global.css';
 
 const settings = await getEntry('settings', 'index');
@@ -17,10 +15,9 @@ function copyFor(locale: Locale) {
 	return { locale, description, goHome };
 }
 
-const frames = locales.map(copyFor);
-const frameCss = locales
-	.map((locale) => `html[data-locale="${locale}"] [data-not-found="${locale}"]{display:block}`)
-	.join('');
+// The page holds one language, so it has one header, main and footer. English is in the HTML; a script swaps in the
+// visitor's language from a template.
+const [english404, ...others] = locales.map(copyFor);
 ---
 
 <!doctype html>
@@ -40,24 +37,23 @@ const frameCss = locales
 			document.documentElement.lang = locale;
 			document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
 		</script>
-		<style is:inline set:html={`[data-not-found]{display:none}html:not([data-locale]) [data-not-found="en"]{display:block}${frameCss}`}></style>
 	</head>
 	<body>
+		<div data-not-found>
+			<NotFoundFrame {...english404} />
+		</div>
 		{
-			frames.map((frame) => (
-				<div data-not-found={frame.locale}>
-					<Header locale={frame.locale} />
-					<section class="px-6 py-[50px] lg:min-h-[50vh] lg:px-12 lg:py-[100px] xl:px-28">
-						<div class="desktop-fit mx-auto flex w-full max-w-page flex-col items-start gap-8">
-							<h1 class="max-w-[900px] font-oswald text-[43px] font-bold uppercase leading-[47px] tracking-[-0.06em] text-brick lg:text-[80px] lg:leading-[84px] lg:tracking-[-0.08em]">
-								{frame.description}
-							</h1>
-							<Button href={localeHref(frame.locale, '/')}>{frame.goHome}</Button>
-						</div>
-					</section>
-					<Footer locale={frame.locale} />
-				</div>
+			others.map((frame) => (
+				<template data-not-found={frame.locale}>
+					<NotFoundFrame {...frame} />
+				</template>
 			))
 		}
+		<script is:inline>
+			(() => {
+				const frame = document.querySelector(`template[data-not-found="${document.documentElement.lang}"]`);
+				if (frame) document.querySelector('div[data-not-found]').replaceChildren(frame.content.cloneNode(true));
+			})();
+		</script>
 	</body>
 </html>

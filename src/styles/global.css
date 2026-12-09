@@ -191,7 +191,7 @@ body {
 	font-size: 20px;
 	font-weight: 700;
 	line-height: 1.18;
-	letter-spacing: -0.08em;
+	letter-spacing: -0.02em;
 	text-transform: uppercase;
 }
 
@@ -208,7 +208,7 @@ body {
 	font-size: 38px;
 	font-weight: 700;
 	line-height: 36px;
-	letter-spacing: -0.08em;
+	letter-spacing: -0.02em;
 	text-transform: uppercase;
 }
 
@@ -217,7 +217,7 @@ body {
 	font-size: 30px;
 	font-weight: 700;
 	line-height: 1;
-	letter-spacing: -0.08em;
+	letter-spacing: -0.02em;
 	text-transform: uppercase;
 }
 
@@ -429,7 +429,7 @@ body {
 	color: var(--color-neutral);
 }
 
-.scripture :is(h4, h5, h6) {
+.scripture :is(h2, h3, h4, h5, h6) {
 	font-size: 18px;
 	font-style: italic;
 	font-weight: 400;
@@ -437,17 +437,17 @@ body {
 	color: var(--color-brick);
 }
 
-.scripture * + :is(h4, h5, h6) {
+.scripture * + :is(h2, h3, h4, h5, h6) {
 	margin-top: 32px;
 }
 
 @media (width >= 64rem) {
-	.scripture :is(h4, h5, h6) {
+	.scripture :is(h2, h3, h4, h5, h6) {
 		font-size: 24px;
 		line-height: 1.5;
 	}
 
-	.scripture * + :is(h4, h5, h6) {
+	.scripture * + :is(h2, h3, h4, h5, h6) {
 		margin-top: 42px;
 	}
 }

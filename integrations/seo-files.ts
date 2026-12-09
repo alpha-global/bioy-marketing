@@ -2,7 +2,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
-import { calendarDay, editionLocales, editions, fetchDevotionRange, isLeapYear } from '../src/data/devotions';
+import { calendarDay, editionLanguages, editions, fetchDevotionRange, isLeapYear } from '../src/data/devotions';
 
 export function seoFiles(): AstroIntegration {
 	let site = '';
@@ -58,16 +58,23 @@ async function indexablePages(root: string, site: string): Promise<string[]> {
 async function devotionUrls(): Promise<string[]> {
 	const leap = isLeapYear(new Date().getFullYear());
 	const lists = await Promise.all(
-		editions.flatMap((edition) =>
-			editionLocales[edition].map(async (locale) => {
-				const devotions = await fetchDevotionRange(edition, locale, 1, 366);
-				return devotions
-					.filter((devotion) => leap || devotion.number <= 365)
-					.map((devotion) => `/${locale}/${edition}/${calendarDay(devotion.number, leap)}`);
-			}),
+		editions.map(async (edition) =>
+			Promise.all(
+				(await editionLanguages(edition)).live.map(async (locale) => {
+					try {
+						const devotions = await fetchDevotionRange(edition, locale, 1, 366);
+						return devotions
+							.filter((devotion) => leap || devotion.number <= 365)
+							.map((devotion) => `/${locale}/${edition}/${calendarDay(devotion.number, leap)}`);
+					} catch (error) {
+						console.warn(`[seo-files] left ${edition} days in ${locale} out of the sitemap: ${String(error)}`);
+						return [];
+					}
+				}),
+			),
 		),
 	);
-	return lists.flat();
+	return lists.flat(2);
 }
 
 function escapeXml(value: string): string {

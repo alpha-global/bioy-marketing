@@ -9,12 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "build:full": "CLEAN_SLATE=true astro build",
-    "production": "astro build",
-    "production:cleanSlate": "CLEAN_SLATE=true astro build",
-    "content:all": "npm run wipe && CLEAN_SLATE=true astro build",
     "wipe": "rm -rf ./.cache && rm -rf ./build",
     "preview": "astro preview",
-    "astro": "astro",
     "cms": "npx decap-server",
     "check": "astro check",
     "test": "npm run test:unit && npm run test:build && npm run test:e2e",
@@ -34,6 +30,7 @@
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "1.65.2",
+    "@types/node": "^24.19.4",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   }

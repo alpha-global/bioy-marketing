@@ -86,7 +86,8 @@ describe('sitemap.xml and robots.txt', () => {
 	const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]!);
 
 	it('lists only pages on bible.alpha.org that exist or are devotion days', () => {
-		expect(locs.length).toBeGreaterThan(1000);
+		// Every Classic day in each language live on Studio (365 a language) plus the site's pages.
+		expect(locs.length).toBeGreaterThan(500);
 		for (const loc of locs) {
 			const url = new URL(loc);
 			expect(url.origin).toBe('https://bible.alpha.org');

@@ -65,9 +65,18 @@ const { title, italic, cta, imageAlt } = Astro.props;
 
 <script>
 	// Keep the photo as the fallback; reveal the video only once it is actually playing.
+	// On a refresh the cached video can start before this script runs, and some browsers
+	// skip autoplay on reload or back/forward restore, so check its state and nudge it.
 	document.querySelectorAll<HTMLVideoElement>('[data-hero-video]').forEach((video) => {
 		const reveal = () => video.setAttribute('data-playing', '');
+		const start = () => {
+			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+			if (video.paused) void video.play().catch(() => undefined);
+		};
 		video.addEventListener('playing', reveal, { once: true });
-		if (!video.paused && video.readyState > 2) reveal();
+		video.addEventListener('timeupdate', reveal, { once: true });
+		if (!video.paused && video.currentTime > 0) reveal();
+		start();
+		window.addEventListener('pageshow', start);
 	});
 </script>
