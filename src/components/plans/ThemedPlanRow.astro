@@ -1,4 +1,5 @@
 ---
+import logo from '../../assets/logo/wordmark-and-icon.svg';
 import type { ThemedPlan } from '../../data/plans';
 import Button from '../Button.astro';
 import PlanHeading from './PlanHeading.astro';
@@ -35,6 +36,15 @@ const photoClass =
 				</Button>
 			</div>
 		</div>
-		{plan.image && <img src={plan.image} alt="" loading="lazy" decoding="async" class={photoClass} />}
+		{plan.image ? (
+			<img src={plan.image} alt="" loading="lazy" decoding="async" class={photoClass} />
+		) : (
+			<div class:list={[photoClass, 'grid place-items-center bg-[color-mix(in_srgb,var(--plan-fg)_12%,transparent)]']} aria-hidden="true">
+				<span
+					class="block aspect-[75/54] w-[38%] max-w-[240px] bg-[var(--plan-fg)] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]"
+					style={`mask-image: url(${logo.src}); -webkit-mask-image: url(${logo.src});`}
+				/>
+			</div>
+		)}
 	</div>
 </section>
