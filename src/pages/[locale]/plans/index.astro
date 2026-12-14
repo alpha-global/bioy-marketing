@@ -34,7 +34,7 @@ const themed = copy?.themed ?? english?.themed;
 const yearly = copy?.yearly ?? english?.yearly;
 
 if (!intro?.eyebrow || !intro.heading || !intro.italic) throw new Error('Missing reading plans intro copy');
-if (!actions?.download || !actions.readNow || !actions.readOnline || !actions.buyBook || !actions.youVersion) {
+if (!actions?.download || !actions.readNow || !actions.readOnline || !actions.buyBook) {
 	throw new Error('Missing reading plans action labels');
 }
 for (const [name, block] of Object.entries({ thirtyDays, themed, yearly })) {
@@ -87,7 +87,6 @@ const hasLink = (value: string | null | undefined) => Boolean(value?.trim()) && 
 				{ label: actions.download, href: appDownloadHref(locale), primary: true },
 				{ label: actions.readNow, href: href(thirtyDays.readHref) },
 				...(hasLink(thirtyDays.bookHref) ? [{ label: actions.buyBook, href: href(thirtyDays.bookHref) }] : []),
-				{ label: actions.youVersion, href: href(thirtyDays.youVersionHref) },
 			]}
 		/>
 		<PlanFeature
@@ -102,7 +101,6 @@ const hasLink = (value: string | null | undefined) => Boolean(value?.trim()) && 
 			actions={[
 				{ label: actions.download, href: appDownloadHref(locale), primary: true },
 				{ label: actions.readOnline, href: href(themed.readHref) },
-				{ label: actions.youVersion, href: href(themed.youVersionHref) },
 			]}
 		/>
 		<YearlyPlan

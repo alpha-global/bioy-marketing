@@ -150,7 +150,6 @@ const planBlock = z
 		points: z.array(z.string()).nullish(),
 		readHref: text,
 		bookHref: text,
-		youVersionHref: text,
 		imageAlt: text,
 	})
 	.nullish();
@@ -173,7 +172,6 @@ const readingPlansLocale = z.looseObject({
 			readNow: text,
 			readOnline: text,
 			buyBook: text,
-			youVersion: text,
 		})
 		.nullish(),
 	thirtyDays: planBlock,
@@ -208,8 +206,6 @@ const thirtyDaysLocale = z.looseObject({
 	intro: text,
 	overview: z.array(z.string()).nullish(),
 	available: text,
-	youVersion: text,
-	youVersionHref: text,
 	youTube: text,
 	youTubeHref: text,
 	shareHeading: text,

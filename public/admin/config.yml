@@ -598,7 +598,7 @@ collections:
                     [
                       {
                         name: 'download',
-                        label: 'Download now',
+                        label: 'Download App',
                         widget: 'string',
                         i18n: true,
                       },
@@ -617,12 +617,6 @@ collections:
                       {
                         name: 'buyBook',
                         label: 'Buy as a book',
-                        widget: 'string',
-                        i18n: true,
-                      },
-                      {
-                        name: 'youVersion',
-                        label: 'Read on YouVersion',
                         widget: 'string',
                         i18n: true,
                       },
@@ -674,12 +668,6 @@ collections:
                         i18n: true,
                       },
                       {
-                        name: 'youVersionHref',
-                        label: 'YouVersion link',
-                        widget: 'string',
-                        i18n: true,
-                      },
-                      {
                         name: 'imageAlt',
                         label: 'Image description',
                         widget: 'string',
@@ -723,12 +711,6 @@ collections:
                       {
                         name: 'readHref',
                         label: 'Read online link',
-                        widget: 'string',
-                        i18n: true,
-                      },
-                      {
-                        name: 'youVersionHref',
-                        label: 'YouVersion link',
                         widget: 'string',
                         i18n: true,
                       },

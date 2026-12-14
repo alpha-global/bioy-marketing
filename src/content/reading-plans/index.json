@@ -7,11 +7,10 @@
       "italic": "looking for"
     },
     "actions": {
-      "download": "Download now",
+      "download": "Download App",
       "readNow": "Read now",
       "readOnline": "Read online",
-      "buyBook": "Buy as a book",
-      "youVersion": "Read on YouVersion"
+      "buyBook": "Buy as a book"
     },
     "thirtyDays": {
       "eyebrow": "Just 30 days",
@@ -24,7 +23,6 @@
       ],
       "readHref": "/30days",
       "bookHref": "",
-      "youVersionHref": "https://www.bible.com/organizations/452aa645-ff2c-4a22-81e1-1e51718c5663?utm_source=bnapweb&utm_medium=page&utm_campaign=30days",
       "imageAlt": "A man smiling as he listens through earphones"
     },
     "themed": {
@@ -37,7 +35,6 @@
         "Curated from Nicky and Pippa Gumbel’s 365-Day Plans"
       ],
       "readHref": "/plans/themed",
-      "youVersionHref": "https://www.bible.com/organizations/452aa645-ff2c-4a22-81e1-1e51718c5663?utm_source=bnapweb&utm_medium=page&utm_campaign=themed",
       "imageAlt": "A woman smiling at her phone outdoors"
     },
     "yearly": {
@@ -86,11 +83,10 @@
       "italic": "تبحث عنه"
     },
     "actions": {
-      "download": "نزّل الآن",
+      "download": "نزّل التطبيق",
       "readNow": "اقرأ الآن",
       "readOnline": "اقرأ عبر الإنترنت",
-      "buyBook": "اشترِه ككتاب",
-      "youVersion": "اقرأ على YouVersion"
+      "buyBook": "اشترِه ككتاب"
     },
     "thirtyDays": {
       "eyebrow": "30 يومًا فقط",
@@ -103,7 +99,6 @@
       ],
       "readHref": "/30days",
       "bookHref": "",
-      "youVersionHref": "https://www.bible.com/organizations/452aa645-ff2c-4a22-81e1-1e51718c5663?utm_source=bnapweb&utm_medium=page&utm_campaign=30days",
       "imageAlt": "رجل يبتسم وهو يستمع عبر سمّاعتين"
     },
     "themed": {
@@ -116,7 +111,6 @@
         "مختارة من خطط 365 يومًا لـ Nicky وPippa Gumbel"
       ],
       "readHref": "/plans/themed",
-      "youVersionHref": "https://www.bible.com/organizations/452aa645-ff2c-4a22-81e1-1e51718c5663?utm_source=bnapweb&utm_medium=page&utm_campaign=themed",
       "imageAlt": "امرأة تبتسم وهي تنظر إلى هاتفها في الهواء الطلق"
     },
     "yearly": {
