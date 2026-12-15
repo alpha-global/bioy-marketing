@@ -1,0 +1,16 @@
+---
+import { getEntry } from 'astro:content';
+import { faqSlugs } from '../../../data/faqs';
+import { localized, locales } from '../../../data/locales';
+
+export async function getStaticPaths() {
+	const entry = await getEntry('faqs', 'index');
+	if (!entry) return [];
+	return locales.flatMap((locale) =>
+		faqSlugs(localized(entry.data, locale)?.faqsItems ?? []).map(({ slug }) => ({ params: { locale, slug } })),
+	);
+}
+
+const { locale, slug } = Astro.params;
+return Astro.redirect(`/${locale}/faqs/#${encodeURIComponent(slug)}`);
+---

@@ -1,0 +1,10 @@
+---
+import { localePaths } from '../../data/locales';
+
+export function getStaticPaths() {
+	return localePaths();
+}
+
+const { locale } = Astro.params;
+return Astro.redirect(`/${locale}/share/`);
+---

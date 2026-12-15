@@ -1,0 +1,59 @@
+---
+import { getEntry } from 'astro:content';
+import Fonts from '../components/Fonts.astro';
+import NotFoundFrame from '../components/NotFoundFrame.astro';
+import { locales, type Locale } from '../data/locales';
+import '../styles/global.css';
+
+const settings = await getEntry('settings', 'index');
+const english = settings?.data.en?.['404Page'];
+
+function copyFor(locale: Locale) {
+	const own = settings?.data[locale]?.['404Page'];
+	const description = own?.description?.trim() || english?.description || "Sorry, that page doesn't exist";
+	const goHome = own?.goHomeButton?.trim() || english?.goHomeButton || 'Go Home';
+	return { locale, description, goHome };
+}
+
+// The page holds one language, so it has one header, main and footer. English is in the HTML; a script swaps in the
+// visitor's language from a template.
+const [english404, ...others] = locales.map(copyFor);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta name="robots" content="noindex" />
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<Fonts />
+		<meta name="generator" content={Astro.generator} />
+		<title>{english?.description || 'Not found'}</title>
+		<script is:inline define:vars={{ locales }}>
+			const first = location.pathname.split('/').filter(Boolean)[0];
+			const locale = locales.includes(first) ? first : 'en';
+			document.documentElement.dataset.locale = locale;
+			document.documentElement.lang = locale;
+			document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
+		</script>
+	</head>
+	<body>
+		<div data-not-found>
+			<NotFoundFrame {...english404} />
+		</div>
+		{
+			others.map((frame) => (
+				<template data-not-found={frame.locale}>
+					<NotFoundFrame {...frame} />
+				</template>
+			))
+		}
+		<script is:inline>
+			(() => {
+				const frame = document.querySelector(`template[data-not-found="${document.documentElement.lang}"]`);
+				if (frame) document.querySelector('div[data-not-found]').replaceChildren(frame.content.cloneNode(true));
+			})();
+		</script>
+	</body>
+</html>

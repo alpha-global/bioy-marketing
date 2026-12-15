@@ -1,0 +1,37 @@
+---
+interface Props {
+	heading: string;
+	italic: string;
+	headingEnd?: string;
+	size: 'title' | 'display';
+	level?: 1 | 2;
+	class?: string;
+}
+
+const { heading, italic, headingEnd, size, level = 2, class: className } = Astro.props;
+const Tag = level === 1 ? 'h1' : 'h2';
+const title = size === 'title';
+---
+
+<Tag
+	class:list={[
+		'font-oswald font-bold uppercase',
+		title
+			? 'flex flex-col text-[52px] leading-[56px] tracking-[-0.06em] lg:block lg:text-[80px] lg:leading-[100px] lg:tracking-[-0.08em]'
+			: 'text-[46px] leading-[56px] tracking-[-0.06em] lg:text-[80px] lg:leading-none lg:tracking-[-0.08em]',
+		className,
+	]}
+>
+	<span>{heading}</span>{' '}
+	<span
+		class:list={[
+			'font-instrument font-normal normal-case italic',
+			title
+				? 'text-[61px] leading-[64px] tracking-normal lg:text-[90px] lg:leading-[72px] lg:tracking-[-0.06em]'
+				: 'text-[56px] tracking-normal lg:text-[110px] lg:leading-[0.79] lg:tracking-[-0.08em]',
+		]}
+	>
+		{italic}
+	</span>
+	{headingEnd && <span class="block">{headingEnd}</span>}
+</Tag>

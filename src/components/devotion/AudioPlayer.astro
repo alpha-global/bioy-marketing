@@ -1,0 +1,302 @@
+---
+import type { AudioChapter } from '../../data/devotions';
+import BackIcon from '../../assets/devotion/player/back-15.svg';
+import ForwardIcon from '../../assets/devotion/player/forward-15.svg';
+import PauseIcon from '../../assets/devotion/player/pause.svg';
+import PlayIcon from '../../assets/devotion/player/play.svg';
+import SkipBackIcon from '../../assets/devotion/player/skip-back.svg';
+import SkipForwardIcon from '../../assets/devotion/player/skip-forward.svg';
+
+interface Props {
+	id: string;
+	src: string;
+	title: string;
+	chapters: AudioChapter[];
+	labels: {
+		play: string;
+		pause: string;
+		playbackSpeed: string;
+		seekBack: string;
+		seekForward: string;
+		previousChapter: string;
+		nextChapter: string;
+		position: string;
+		audioTitle: string;
+	};
+}
+
+const { id, src, title, chapters: allChapters, labels } = Astro.props;
+
+const chapters = allChapters.filter((chapter, index) => index === 0 || chapter.start > 0.5);
+
+const iconButton =
+	'flex items-center justify-center rounded-lg text-black transition-colors hover:text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red disabled:opacity-40';
+---
+
+<devotion-audio
+	id={id}
+	data-title={title}
+	data-chapters={JSON.stringify(chapters)}
+	data-play-label={labels.play}
+	data-pause-label={labels.pause}
+	class="audio-player pointer-events-auto mx-3 flex max-w-[480px] flex-col items-center gap-2 rounded-[20px] bg-[rgba(232,231,213,0.5)] px-4 py-4 backdrop-blur-[10px] min-[375px]:mx-[21px] min-[522px]:mx-auto lg:mx-0 lg:min-w-0 lg:max-w-[861px] lg:flex-1 lg:px-9 lg:py-6"
+	role="region"
+	aria-label={labels.audioTitle}
+>
+	<audio preload="metadata" src={src}></audio>
+
+	<div class="flex w-full items-center justify-center gap-4">
+		<button
+			type="button"
+			data-speed
+			class="min-w-6 shrink-0 font-jakarta text-[14px] font-bold text-black hover:text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-red"
+		>
+			<span class="sr-only">{labels.playbackSpeed}: </span><span data-speed-value>1x</span>
+		</button>
+		<p data-chapter-title class="truncate text-center font-jakarta text-base font-bold leading-6 text-brick lg:text-[20px] lg:leading-[1.18]" aria-live="polite">
+			{title}
+		</p>
+	</div>
+
+	<div dir="ltr" class="w-full lg:w-[787px] lg:max-w-full">
+		<div class="px-[22px]">
+			<input
+				type="range"
+				data-seek
+				min="0"
+				max="1000"
+				value="0"
+				step="1"
+				class="audio-scrubber w-full"
+				aria-label={labels.position}
+				aria-valuetext="0:00"
+			/>
+		</div>
+		<div class="flex justify-between font-jakarta text-[11px] font-medium leading-normal text-[#212121]">
+			<span data-current>0:00</span>
+			<span data-duration>–:––</span>
+		</div>
+	</div>
+
+	<div dir="ltr" class="flex items-center gap-5 min-[375px]:gap-[31px] lg:gap-[38px]">
+		<button type="button" data-previous-chapter class:list={[iconButton, 'h-11 w-[30px]']} aria-label={labels.previousChapter} disabled={chapters.length < 2}>
+			<SkipBackIcon width="30" height="32" aria-hidden="true" />
+		</button>
+		<button type="button" data-back class:list={[iconButton, 'h-11 w-7']} aria-label={labels.seekBack}>
+			<BackIcon width="28" height="32" aria-hidden="true" />
+		</button>
+		<button type="button" data-play class:list={[iconButton, 'size-11 lg:size-[54px]']} aria-label={labels.play}>
+			<PlayIcon class="size-full" aria-hidden="true" data-icon="play" />
+			<PauseIcon class="hidden size-full" aria-hidden="true" data-icon="pause" />
+		</button>
+		<button type="button" data-forward class:list={[iconButton, 'h-11 w-7']} aria-label={labels.seekForward}>
+			<ForwardIcon width="28" height="32" aria-hidden="true" />
+		</button>
+		<button type="button" data-next-chapter class:list={[iconButton, 'h-11 w-[30px]']} aria-label={labels.nextChapter} disabled={chapters.length < 2}>
+			<SkipForwardIcon width="30" height="32" aria-hidden="true" />
+		</button>
+	</div>
+</devotion-audio>
+
+<style is:global>
+	.audio-scrubber {
+		--progress: 0%;
+		height: 13px;
+		appearance: none;
+		background: transparent;
+		cursor: pointer;
+	}
+
+	.audio-scrubber::-webkit-slider-runnable-track {
+		height: 4px;
+		border-radius: 2px;
+		background: linear-gradient(to right, var(--color-red) var(--progress), #fff var(--progress));
+	}
+
+	.audio-scrubber::-moz-range-track {
+		height: 4px;
+		border-radius: 2px;
+		background: linear-gradient(to right, var(--color-red) var(--progress), #fff var(--progress));
+	}
+
+	.audio-scrubber::-webkit-slider-thumb {
+		width: 13px;
+		height: 13px;
+		margin-top: -4.5px;
+		border: 0;
+		border-radius: 50%;
+		appearance: none;
+		background: var(--color-red);
+		box-shadow: 0 3px 9px 1px rgb(0 0 0 / 0.25);
+	}
+
+	.audio-scrubber::-moz-range-thumb {
+		width: 13px;
+		height: 13px;
+		border: 0;
+		border-radius: 50%;
+		background: var(--color-red);
+		box-shadow: 0 3px 9px 1px rgb(0 0 0 / 0.25);
+	}
+
+	@keyframes seek-spin-back {
+		from { transform: rotate(0deg); }
+		to { transform: rotate(-360deg); }
+	}
+
+	@keyframes seek-spin-forward {
+		from { transform: rotate(0deg); }
+		to { transform: rotate(360deg); }
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		[data-back][data-seeking] svg {
+			animation: seek-spin-back 450ms cubic-bezier(0.33, 1, 0.68, 1);
+		}
+
+		[data-forward][data-seeking] svg {
+			animation: seek-spin-forward 450ms cubic-bezier(0.33, 1, 0.68, 1);
+		}
+	}
+
+	.audio-scrubber:focus-visible {
+		outline: 2px solid var(--color-red);
+		outline-offset: 4px;
+	}
+</style>
+
+<script>
+	interface Chapter {
+		start: number;
+		title: string;
+	}
+
+	const SPEEDS = [0.8, 1, 1.2, 1.5, 1.8, 2];
+	const SEEK_SECONDS = 15;
+
+	function formatTime(value: number): string {
+		if (!Number.isFinite(value)) return '–:––';
+		const total = Math.max(0, Math.floor(value));
+		const hours = Math.floor(total / 3600);
+		const minutes = Math.floor((total % 3600) / 60);
+		const seconds = String(total % 60).padStart(2, '0');
+		return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${seconds}` : `${minutes}:${seconds}`;
+	}
+
+	class DevotionAudio extends HTMLElement {
+		audio!: HTMLAudioElement;
+		chapters: Chapter[] = [];
+		seeking = false;
+
+		connectedCallback() {
+			this.audio = this.querySelector('audio')!;
+			this.chapters = JSON.parse(this.dataset.chapters ?? '[]');
+			const seek = this.querySelector<HTMLInputElement>('[data-seek]')!;
+
+			this.on('[data-play]', () => this.toggle());
+			this.on('[data-back]', (button) => {
+				this.skip(-SEEK_SECONDS);
+				this.animateSeek(button);
+			});
+			this.on('[data-forward]', (button) => {
+				this.skip(SEEK_SECONDS);
+				this.animateSeek(button);
+			});
+			this.on('[data-previous-chapter]', () => this.previousChapter());
+			this.on('[data-next-chapter]', () => this.nextChapter());
+			this.on('[data-speed]', (button) => this.cycleSpeed(button));
+
+			seek.addEventListener('input', () => {
+				this.seeking = true;
+				if (Number.isFinite(this.audio.duration)) {
+					this.audio.currentTime = (Number(seek.value) / 1000) * this.audio.duration;
+				}
+				this.render();
+			});
+			seek.addEventListener('change', () => (this.seeking = false));
+
+			for (const event of ['loadedmetadata', 'timeupdate', 'durationchange', 'play', 'pause', 'ended']) {
+				this.audio.addEventListener(event, () => this.render());
+			}
+
+			if ('mediaSession' in navigator) {
+				navigator.mediaSession.metadata = new MediaMetadata({ title: this.dataset.title ?? '' });
+				navigator.mediaSession.setActionHandler('seekbackward', () => this.skip(-SEEK_SECONDS));
+				navigator.mediaSession.setActionHandler('seekforward', () => this.skip(SEEK_SECONDS));
+				navigator.mediaSession.setActionHandler('previoustrack', () => this.previousChapter());
+				navigator.mediaSession.setActionHandler('nexttrack', () => this.nextChapter());
+			}
+
+			this.render();
+		}
+
+		on(selector: string, handler: (element: HTMLButtonElement) => void) {
+			const element = this.querySelector<HTMLButtonElement>(selector);
+			element?.addEventListener('click', () => handler(element));
+		}
+
+		toggle() {
+			if (this.audio.paused) void this.audio.play();
+			else this.audio.pause();
+		}
+
+		skip(seconds: number) {
+			this.audio.currentTime = Math.min(Math.max(0, this.audio.currentTime + seconds), this.audio.duration || Infinity);
+		}
+
+		animateSeek(button: HTMLButtonElement) {
+			button.removeAttribute('data-seeking');
+			void button.offsetWidth;
+			button.setAttribute('data-seeking', '');
+			button.addEventListener('animationend', () => button.removeAttribute('data-seeking'), { once: true });
+		}
+
+		nextChapter() {
+			const next = this.chapters.find((chapter) => chapter.start > this.audio.currentTime + 0.5);
+			if (next) this.audio.currentTime = next.start;
+		}
+
+		previousChapter() {
+			const passed = this.chapters.filter((chapter) => chapter.start < this.audio.currentTime - 3);
+			this.audio.currentTime = passed.at(-1)?.start ?? 0;
+		}
+
+		cycleSpeed(button: HTMLButtonElement) {
+			const index = SPEEDS.indexOf(this.audio.playbackRate);
+			const next = SPEEDS[(index + 1) % SPEEDS.length] ?? 1;
+			this.audio.playbackRate = next;
+			button.querySelector('[data-speed-value]')!.textContent = `${next}x`;
+		}
+
+		currentChapter(): Chapter | undefined {
+			return this.chapters.filter((chapter) => chapter.start <= this.audio.currentTime).at(-1);
+		}
+
+		render() {
+			const { currentTime, duration, paused } = this.audio;
+			const fraction = Number.isFinite(duration) && duration > 0 ? currentTime / duration : 0;
+			const seek = this.querySelector<HTMLInputElement>('[data-seek]')!;
+			if (!this.seeking) seek.value = String(Math.round(fraction * 1000));
+			seek.style.setProperty('--progress', `${fraction * 100}%`);
+			seek.setAttribute('aria-valuetext', `${formatTime(currentTime)} / ${formatTime(duration)}`);
+
+			this.querySelector('[data-current]')!.textContent = formatTime(currentTime);
+			this.querySelector('[data-duration]')!.textContent = formatTime(duration);
+
+			const title = this.querySelector('[data-chapter-title]')!;
+			const chapterTitle = currentTime > 0 ? this.currentChapter()?.title : undefined;
+			const nextTitle = chapterTitle ?? this.dataset.title ?? '';
+			if (title.textContent !== nextTitle) title.textContent = nextTitle;
+
+			const play = this.querySelector<HTMLButtonElement>('[data-play]')!;
+			const playIcon = play.querySelector('[data-icon="play"]')!;
+			const pauseIcon = play.querySelector('[data-icon="pause"]')!;
+			playIcon.classList.toggle('hidden', !paused);
+			pauseIcon.classList.toggle('hidden', paused);
+			play.setAttribute('aria-label', (paused ? this.dataset.playLabel : this.dataset.pauseLabel) ?? '');
+
+		}
+	}
+
+	customElements.define('devotion-audio', DevotionAudio);
+</script>

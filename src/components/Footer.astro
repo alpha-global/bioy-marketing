@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import Button from './Button.astro';
+import Logo from './Logo.astro';
+import {
+	appDownloadHref,
+	bibleSocietyCitation,
+	footerColumns,
+	legalLinks,
+	navigationLabels,
+} from '../data/navigation';
+import { localeFromPath, localeHref, type Locale } from '../data/locales';
+
+interface Props {
+	locale?: Locale;
+}
+
+const { locale: localeProp } = Astro.props;
+const locale = localeProp ?? localeFromPath(Astro.url.pathname);
+const [privacy, terms] = legalLinks;
+const labels = await navigationLabels(locale);
+const hasTerms = (await getCollection('legal', (entry) => entry.id === 'en/terms')).length > 0;
+---
+
+<footer class="border-t border-neutral bg-black px-6 py-[50px] text-neutral lg:p-header-x">
+	<div class="grid grid-cols-2 gap-x-3.5 gap-y-5 lg:grid-cols-3 lg:gap-12">
+		<div class="col-span-2 flex items-center justify-between lg:col-span-1 lg:h-[308px] lg:flex-col lg:items-start">
+			<Logo id={`footer-logo-${locale}`} class="text-neutral" />
+			<Button href={appDownloadHref(locale)} variant="outline-neutral" uppercase>{labels.downloadApp}</Button>
+		</div>
+		{
+			footerColumns.map((column) => (
+				<ul class="flex flex-col gap-[5px] lg:gap-4">
+					{column.map((item) => (
+						<li>
+							<a
+								class="block font-jakarta text-sm font-normal leading-[23px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral lg:p-2.5 lg:leading-normal"
+								href={localeHref(locale, item.href)}
+							>
+								{labels[item.key]}
+							</a>
+						</li>
+					))}
+				</ul>
+			))
+		}
+	</div>
+	<div class="mt-5 h-px w-full bg-neutral lg:mt-8"></div>
+	<p class="mt-5 text-start font-jakarta text-xs font-normal leading-normal lg:text-end">
+		<a
+			class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral"
+			href={localeHref(locale, privacy.href)}>{labels[privacy.key]}</a
+		>
+		{
+			hasTerms && (
+				<>
+					<span class="lg:hidden"> · </span>
+					<span class="hidden lg:inline"> - </span>
+					<a
+						class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral"
+						href={localeHref(locale, terms.href)}
+					>
+						{labels[terms.key]}
+					</a>
+				</>
+			)
+		}
+	</p>
+	<p class="mt-5 max-w-[534px] font-jakarta text-[11px] font-medium leading-[1.65] lg:text-[9px]">
+		<a class="underline" href={bibleSocietyCitation.href} target="_blank" rel="noreferrer">
+			{bibleSocietyCitation.label}
+		</a>
+	</p>
+</footer>

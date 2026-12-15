@@ -1,0 +1,28 @@
+---
+import type { Locale } from '../data/locales';
+import { localeHref } from '../data/locales';
+import Button from './Button.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+
+interface Props {
+	locale: Locale;
+	description: string;
+	goHome: string;
+}
+
+const { locale, description, goHome } = Astro.props;
+---
+
+<Header locale={locale} />
+<main id="main">
+	<section class="px-6 py-[50px] lg:min-h-[50vh] lg:px-12 lg:py-[100px] xl:px-28">
+		<div class="desktop-fit mx-auto flex w-full max-w-page flex-col items-start gap-8">
+			<h1 class="max-w-[900px] font-oswald text-[43px] font-bold uppercase leading-[47px] tracking-[-0.06em] text-brick lg:text-[80px] lg:leading-[84px] lg:tracking-[-0.08em]">
+				{description}
+			</h1>
+			<Button href={localeHref(locale, '/')}>{goHome}</Button>
+		</div>
+	</section>
+</main>
+<Footer locale={locale} />

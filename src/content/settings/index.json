@@ -1,0 +1,251 @@
+{
+  "de": {
+    "social": {
+      "desc": "Starte deinen Tag mit Bibel in einem Jahr, einer kostenlosen Bibellese-App von HTB und dem Alpha-Kurs mit Kommentar von Nicky & Pippa Gumbel."
+    },
+    "404Page": {
+      "description": "Tut mir leid, diese Seite existiert nicht",
+      "goHomeButton": "Nach Hause gehen"
+    },
+    "ticket": {
+      "form": {
+        "code": "<iframe frameborder=\"0\" allow=\"camera;\" style=\"height:500px;width:99%;border:none;\" src='https://forms.zohopublic.eu/bioy/form/BiOYSupportRequestEnglish/formperma/ZzdXpM2ldWtd-aWs20a3QNut-QNKdMw_x9NmZUP9gm8?zf_lang=de&zf_enablecamera=true'></iframe>"
+      },
+      "title": "Stellen Sie eine Frage zu BiOY"
+    },
+    "renameBanner": {
+      "enabled": true,
+      "label": "Willkommen",
+      "heading": "Du bist hier",
+      "italic": "genau richtig",
+      "body": "Bibel in einem Jahr hat einen neuen Namen:",
+      "emphasis": "Bible Daily From Alpha.",
+      "closeLabel": "Schließen"
+    }
+  },
+  "hi": {
+    "404Page": {
+      "description": "क्षमा करें, वह पृष्ठ मौजूद नहीं है",
+      "goHomeButton": "होम पेज़ पर जाएं"
+    },
+    "ticket": {
+      "form": {
+        "code": "<iframe frameborder=\"0\" allow=\"camera;\" style=\"height:500px;width:99%;border:none;\" src='https://forms.zohopublic.eu/bioy/form/BiOYSupportRequestEnglish/formperma/ZzdXpM2ldWtd-aWs20a3QNut-QNKdMw_x9NmZUP9gm8?zf_lang=hi&zf_enablecamera=true'></iframe>"
+      },
+      "title": "बायोवाई के बारे में एक प्रश्न पूछें"
+    },
+    "renameBanner": {
+      "enabled": true,
+      "label": "स्वागत है",
+      "heading": "आप सही",
+      "italic": "जगह पर हैं",
+      "body": "एक साल में बाइबल का नया नाम है:",
+      "emphasis": "Bible Daily From Alpha.",
+      "closeLabel": "बंद करें"
+    }
+  },
+  "en": {
+    "social": {
+      "desc": "Start your day with Bible Daily from Alpha, a free Bible reading app from HTB and the Alpha Course with commentary by Nicky and Pippa Gumbel."
+    },
+    "404Page": {
+      "description": "Sorry, that page doesn't exist",
+      "goHomeButton": "Go Home"
+    },
+    "ticket": {
+      "title": "Ask a question about Bible Daily from Alpha",
+      "form": {
+        "code": "<iframe aria-label='The Bible with Nicky and Pippa Gumbel Support Request' frameborder=\"0\" allow=\"camera;\" style=\"height:500px;width:99%;border:none;\" src='https://forms.zohopublic.eu/bioy/form/TheBiblewithNickyandPippaGumbelSupportRequest/formperma/If27z-PBXSfag4uhzCZv45d2SQwDCzwB5CNlvUY7Itk?zf_enablecamera=true'></iframe>"
+      }
+    },
+    "renameBanner": {
+      "enabled": true,
+      "label": "Welcome",
+      "heading": "You're in the right",
+      "italic": "place",
+      "body": "The Bible with Nicky and Pippa Gumbel has a new name:",
+      "emphasis": "Bible Daily From Alpha.",
+      "closeLabel": "Close"
+    }
+  },
+  "it": {
+    "social": {
+      "desc": "Inizia la tua giornata con la Bibbia insieme a Nicky e Pippa Gumbel, un’app gratuita per la lettura della Bibbia creata da HTB e dal Corso Alpha, con i commenti di Nicky e Pippa Gumbel."
+    },
+    "404Page": {
+      "description": "Ci dispiace, la pagine non esiste!",
+      "goHomeButton": "Torna alla pagina iniziale"
+    },
+    "ticket": {
+      "form": {
+        "code": "<iframe frameborder=\"0\" allow=\"camera;\" style=\"height:500px;width:99%;border:none;\" src='https://forms.zohopublic.eu/bioy/form/BiOYSupportRequestEnglish/formperma/ZzdXpM2ldWtd-aWs20a3QNut-QNKdMw_x9NmZUP9gm8?zf_lang=it&zf_enablecamera=true'></iframe>"
+      },
+      "title": "Fai una domanda su BiOY"
+    },
+    "renameBanner": {
+      "enabled": true,
+      "label": "Benvenuti",
+      "heading": "Sei nel posto",
+      "italic": "giusto",
+      "body": "Bibbia in un anno ha un nuovo nome:",
+      "emphasis": "Bible Daily From Alpha.",
+      "closeLabel": "Chiudi"
+    }
+  },
+  "fr": {
+    "social": {
+      "desc": "Commencez votre journée avec la Bible en 1 an, une application gratuite de lecture de la Bible proposée par HTB et le parcours Alpha, avec les commentaires de Nicky & Pippa Gumbel."
+    },
+    "404Page": {
+      "description": "Désolé, cette page n'existe pas",
+      "goHomeButton": "Aller à la page d'accueil"
+    },
+    "ticket": {
+      "form": {
+        "code": "<iframe frameborder=\"0\" allow=\"camera;\" style=\"height:500px;width:99%;border:none;\" src='https://forms.zohopublic.eu/bioy/form/BiOYSupportRequestEnglish/formperma/ZzdXpM2ldWtd-aWs20a3QNut-QNKdMw_x9NmZUP9gm8?zf_lang=fr&zf_enablecamera=true'></iframe>"
+      },
+      "title": "Poser une question sur BiOY"
+    },
+    "renameBanner": {
+      "enabled": true,
+      "label": "Bienvenue",
+      "heading": "Vous êtes au bon",
+      "italic": "endroit",
+      "body": "Bible en 1 an change de nom :",
+      "emphasis": "Bible Daily From Alpha.",
+      "closeLabel": "Fermer"
+    }
+  },
+  "es": {
+    "404Page": {
+      "description": "Lo siento, esa página no existe",
+      "goHomeButton": "Ir a la pagina principal"
+    },
+    "ticket": {
+      "form": {
+        "code": "<iframe aria-label='The Bible with Nicky and Pippa Gumbel Support Request' frameborder=\"0\" allow=\"camera;\" style=\"height:500px;width:99%;border:none;\" src='https://forms.zohopublic.eu/bioy/form/TheBiblewithNickyandPippaGumbelSupportRequest/formperma/If27z-PBXSfag4uhzCZv45d2SQwDCzwB5CNlvUY7Itk?zf_lang=es&zf_enablecamera=true'></iframe>"
+      },
+      "title": "Haz una pregunta sobre BiOY"
+    },
+    "renameBanner": {
+      "enabled": true,
+      "label": "Te damos la bienvenida",
+      "heading": "Estás en el lugar",
+      "italic": "correcto",
+      "body": "La Biblia con Nicky y Pippa Gumbel tiene un nombre nuevo:",
+      "emphasis": "Bible Daily From Alpha.",
+      "closeLabel": "Cerrar"
+    }
+  },
+  "zh": {
+    "404Page": {
+      "description": "抱歉，该页面不存在",
+      "goHomeButton": "回去"
+    },
+    "ticket": {
+      "form": {
+        "code": "<iframe frameborder=\"0\" allow=\"camera;\" style=\"height:500px;width:99%;border:none;\" src='https://forms.zohopublic.eu/bioy/form/BiOYSupportRequestEnglish/formperma/ZzdXpM2ldWtd-aWs20a3QNut-QNKdMw_x9NmZUP9gm8?zf_lang=zh-cn&zf_enablecamera=true'></iframe>"
+      },
+      "title": "问一个关于 BiOY 的问题"
+    },
+    "renameBanner": {
+      "enabled": true,
+      "label": "欢迎",
+      "heading": "你来对",
+      "italic": "地方了",
+      "body": "圣经日日行有了新名字：",
+      "emphasis": "Bible Daily From Alpha。",
+      "closeLabel": "关闭"
+    }
+  },
+  "ar": {
+    "social": {
+      "desc": "ابدأ يومك بالكتاب المقدس في عام واحد ، وهو تطبيق مجاني لقراءة الكتاب المقدس من كنيسة الثالوث الاقدس وبرنامج ألفا مع تعليق من Nicky & Pippa Gumbel."
+    },
+    "404Page": {
+      "description": "عذرا ، هذه الصفحة غير موجودة",
+      "goHomeButton": "اذهب الى الصفحة الرئيسية"
+    },
+    "ticket": {
+      "form": {
+        "code": "<iframe frameborder=\"0\" allow=\"camera;\" style=\"height:500px;width:99%;border:none;\" src='https://forms.zohopublic.eu/bioy/form/BiOYSupportRequestEnglish/formperma/ZzdXpM2ldWtd-aWs20a3QNut-QNKdMw_x9NmZUP9gm8?zf_lang=ar&zf_enablecamera=true'></iframe>"
+      },
+      "title": "اطرح سؤالاً حول BiOY"
+    },
+    "renameBanner": {
+      "enabled": true,
+      "label": "أهلاً بك",
+      "heading": "أنت في المكان",
+      "italic": "الصحيح",
+      "body": "أصبح للكتاب المقدس في سنة واحدة اسم جديد:",
+      "emphasis": "Bible Daily From Alpha.",
+      "closeLabel": "إغلاق"
+    }
+  },
+  "vi": {
+    "social": {
+      "desc": "Start your day with Bible Daily from Alpha, a free Bible reading app from HTB and the Alpha Course with commentary by Nicky and Pippa Gumbel."
+    },
+    "404Page": {
+      "description": "Sorry, that page doesn't exist",
+      "goHomeButton": "Go Home"
+    },
+    "ticket": {
+      "title": "Đặt câu hỏi về BiOY",
+      "form": {
+        "code": "<iframe frameborder=\"0\" allow=\"camera;\" style=\"height:500px;width:99%;border:none;\" src='https://forms.zohopublic.eu/bioy/form/BiOYSupportRequestEnglish/formperma/ZzdXpM2ldWtd-aWs20a3QNut-QNKdMw_x9NmZUP9gm8?zf_lang=vi&zf_enablecamera=true'></iframe>"
+      }
+    },
+    "renameBanner": {
+      "enabled": true,
+      "label": "Chào mừng",
+      "heading": "Bạn đã đến đúng",
+      "italic": "nơi",
+      "body": "Kinh Thánh trong một năm đã có tên mới:",
+      "emphasis": "Bible Daily From Alpha.",
+      "closeLabel": "Đóng"
+    }
+  },
+  "th": {
+    "404Page": {
+      "description": "ขออภัย หน้านั้นไม่มีอยู่จริง",
+      "goHomeButton": "ไปที่หน้าแรก"
+    },
+    "ticket": {
+      "title": "ถามคำถามเกี่ยวกับ BiOY",
+      "form": {
+        "code": "<iframe frameborder=\"0\" allow=\"camera;\" style=\"height:500px;width:99%;border:none;\" src='https://forms.zohopublic.eu/bioy/form/BiOYSupportRequestEnglish/formperma/ZzdXpM2ldWtd-aWs20a3QNut-QNKdMw_x9NmZUP9gm8?zf_lang=th&zf_enablecamera=true'></iframe>"
+      }
+    },
+    "renameBanner": {
+      "enabled": true,
+      "label": "ยินดีต้อนรับ",
+      "heading": "คุณมาถูก",
+      "italic": "ที่แล้ว",
+      "body": "พระคัมภีร์ในหนึ่งปีมีชื่อใหม่แล้ว:",
+      "emphasis": "Bible Daily From Alpha",
+      "closeLabel": "ปิด"
+    }
+  },
+  "id": {
+    "404Page": {
+      "description": "Maaf, halaman itu tidak ada",
+      "goHomeButton": "Pergi ke beranda"
+    },
+    "ticket": {
+      "title": "Ajukan pertanyaan tentang BiOY",
+      "form": {
+        "code": "<iframe frameborder=\"0\" allow=\"camera;\" style=\"height:500px;width:99%;border:none;\" src='https://forms.zohopublic.eu/bioy/form/BiOYSupportRequestEnglish/formperma/ZzdXpM2ldWtd-aWs20a3QNut-QNKdMw_x9NmZUP9gm8?zf_lang=id&zf_enablecamera=true'></iframe>"
+      }
+    },
+    "renameBanner": {
+      "enabled": true,
+      "label": "Selamat datang",
+      "heading": "Anda berada di tempat yang",
+      "italic": "tepat",
+      "body": "Alkitab dalam Satu Tahun kini punya nama baru:",
+      "emphasis": "Bible Daily From Alpha.",
+      "closeLabel": "Tutup"
+    }
+  }
+}
