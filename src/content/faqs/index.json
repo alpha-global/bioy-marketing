@@ -1,5 +1,12 @@
 {
   "de": {
+    "contact": {
+      "label": "Kontakt",
+      "question": "Brauchst du Hilfe?",
+      "body": "Schick uns eine Frage, eine Korrektur oder Feedback zu den täglichen Gedanken. Jede Nachricht wird gelesen und persönlich beantwortet. Wir sind ein kleines Team und versuchen, dir innerhalb von fünf Werktagen zu antworten.",
+      "email": "bible@alpha.org"
+    },
+    "heading": "Häufig gestellte",
     "faqsItems": [
       {
         "title": "Kann ich die Geschwindigkeit der Audiowiedergabe verändern?",
@@ -212,22 +219,15 @@
         "detailedAnswer": "Die App ermöglicht es, Audio auf zwei verschiedene Arten herunterzuladen: manuell und automatisch.\n\nManuell - Audio kann heruntergeladen werden, indem man an einem Tag nach links wischt und auf das Download-Symbol tippt. Dies bietet ein hohes Maß an Kontrolle darüber, was auf deinem Gerät gespeichert ist. Es wird empfohlen, die Audiodateien manuell zu löschen, sobald du sie nicht mehr benötigst.\n\nAutomatisch - einstellbar im Bereich Einstellungen, kann die App automatisch eine bestimmte Anzahl von Tagen herunterladen, bis zu einem festgelegten Limit. Die App löscht die Audiodatei von deinem Gerät, wenn du sie bis zum Ende anhörst. Die App hört auf, automatisch neue Audiodateien herunterzuladen, wenn das Limit erreicht ist. Das passiert, wenn du viele automatisch heruntergeladene Audiodateien hast, die du dir nur teilweise angehört hast. Um dies zu beheben, leere deine Audio-Downloads: Navigiere zu Menü > Einstellungen > Audio verwalten und wähle das Audio, das du löschen möchtest."
       }
     ],
+    "eyebrow": "Support",
     "submitButton": "Eine Supportanfrage stellen",
     "intro": "Ob du einen Jahresplan suchst oder wissen möchtest, was die Bibel zu bestimmten Themen sagt – du kannst die Bibel in deinem eigenen Tempo entdecken.",
+    "italic": "Fragen",
     "title": "FAQs",
     "categories": {
       "Audio": "Audio",
       "Content": "Inhalt",
       "App": "App"
-    },
-    "eyebrow": "Support",
-    "heading": "Häufig gestellte",
-    "italic": "Fragen",
-    "contact": {
-      "label": "Kontakt",
-      "question": "Brauchst du Hilfe?",
-      "body": "Schick uns eine Frage, eine Korrektur oder Feedback zu den täglichen Gedanken. Jede Nachricht wird gelesen und persönlich beantwortet. Wir sind ein kleines Team und versuchen, dir innerhalb von fünf Werktagen zu antworten.",
-      "email": "bible@alpha.org"
     }
   },
   "hi": {
@@ -252,6 +252,13 @@
     }
   },
   "en": {
+    "contact": {
+      "label": "Contact",
+      "question": "Need help?",
+      "body": "Send a question, a correction, or any feedback about the daily reflections. Every message is read and answered personally. We are a small team, and aim to get back to you in five working days.",
+      "email": "bible@alpha.org"
+    },
+    "heading": "Frequently asked",
     "faqsItems": [
       {
         "detailedAnswer": "1. Go to **Settings** in the app.\n2. Select **Account** at the top, then tap **Login or Create Account**.\n3. Scroll down and choose **Create an Alpha Account**.\n4. Enter the required details to complete the registration.\n\nOnce done, you'll be redirected back to the Settings screen. Your name and email will appear under **Account** to confirm you're logged in.\n\nCreating an account enables you to sync your progress across multiple devices.",
@@ -314,10 +321,10 @@
         "detailedAnswer": "Swipe right on the relevant day from the list view and tap the bin icon. \n\nTo delete more than one day of audio at once and view a list of all your downloaded audio, tap on Menu > Settings > Manage Audio. Tick the box to select which days you would like to delete or select all. Then tap on Delete Selected Audio."
       },
       {
-        "title": "What is the structure of a day’s content?",
+        "title": "What is the structure of 365 plan content?",
         "category": "Content",
-        "shortAnswer": "Each day consists of three scriptures from different parts of the Bible and commentary and prayer reflections by Nicky Gumbel. The day starts with an Introduction, presenting the theme of the day. This is followed by a wisdom passage (Psalm or Proverb) and a commentary on that passage, a portion of the New Testament and then commentary on that, and a portion of the Old Testament and commentary on that. The devotion ends with a thought from Pippa Gumbel.",
-        "detailedAnswer": "Each day consists of three scriptures from different parts of the Bible and commentary and prayer reflections by Nicky Gumbel. The day starts with an Introduction, presenting the theme of the day. This is followed by a wisdom passage (Psalm or Proverb) and a commentary on that passage, a portion of the New Testament and then commentary on that, and a portion of the Old Testament and commentary on that. The devotion ends with a thought from Pippa Gumbel.\n\nIn the Express the scriptures are shorter and only reference small passages or a few verses. The Express and Youth edition both contain a verse of the day and thought of the day. The Youth edition also features an Action of the day."
+        "shortAnswer": "Each day of a 365-day plan brings together readings from Psalms or Proverbs, the New Testament and the Old Testament, with commentary and prayer reflections from Nicky Gumbel and a short reflection from Pippa.\n\nThemed plans draw on this content to explore specific topics in shorter reading plans.",
+        "detailedAnswer": "Each day includes three Bible readings from different parts of Scripture, along with commentary and prayer reflections by Nicky Gumbel. It follows this structure:\n1. Introduction: sets out the theme for the day\n2. Wisdom reading: a Psalm or Proverb, followed by commentary\n3. New Testament reading: followed by commentary\n4. Old Testament reading: followed by commentary\n5. Pippa Adds: a short reflection from Pippa Gumbel\nClassic 365: Covers the full Bible text over the course of a year.\nExpress 365: The readings are shorter, often just a few verses. It also includes a Verse of the Day and a Thought of the Day.\nYouth 365: Like the Express, it has a Verse of the Day and a Thought of the Day, plus the audio has an introduction by Toby Stokes to encourage practical application of that day’s readings.\n## What is the structure of the themed plans?\nThe themed plans use content from the 365 Days plans, curated to cover certain topics rather than the whole Bible."
       },
       {
         "title": "What Bible translations are used across Bible Daily from Alpha?",
@@ -530,25 +537,25 @@
         "shortAnswer": "To accommodate Leap Year (29th February 2024), we introduced an extra day of special Leap Year content on our website. This adjustment effectively shifted our content schedule - making Leap Year content Day 60, pushing the original Day 60 to Day 61, and so forth. If you've been following our plan from 1st January 2024, you'll find everything in its expected place on the website. \n\nHowever, the app's schedule remained unchanged."
       }
     ],
+    "eyebrow": "Support",
     "submitButton": "Submit a support request",
     "intro": "Whether you’re looking for a year-long plan or want to know what the Bible says about specific topics, you can explore the Bible at your own pace.",
+    "italic": "questions",
     "title": "FAQs",
     "categories": {
       "Audio": "Audio",
       "Content": "Content",
       "App": "App"
-    },
-    "eyebrow": "Support",
-    "heading": "Frequently asked",
-    "italic": "questions",
-    "contact": {
-      "label": "Contact",
-      "question": "Need help?",
-      "body": "Send a question, a correction, or any feedback about the daily reflections. Every message is read and answered personally. We are a small team, and aim to get back to you in five working days.",
-      "email": "bible@alpha.org"
     }
   },
   "it": {
+    "contact": {
+      "label": "Contatti",
+      "question": "Hai bisogno di aiuto?",
+      "body": "Inviaci una domanda, una correzione o un commento sulle riflessioni quotidiane. Ogni messaggio viene letto e riceve una risposta personale. Siamo un piccolo team e cerchiamo di rispondere entro cinque giorni lavorativi.",
+      "email": "bible@alpha.org"
+    },
+    "heading": "Domande",
     "faqsItems": [
       {
         "title": "Non riesco a vedere oltre Giorno 1 dopo la mia prima installazione.",
@@ -839,25 +846,25 @@
         "detailedAnswer": "Puoi ripristinare l'app e riprendere da dove eri rimasto. Tocca su Menu > Impostazioni > Ripristina App. Segui le istruzioni e poi seleziona il numero del giorno che hai completato l'ultima volta. Il giorno successivo verrà mostrato come Oggi nella vista elenco e tutti i giorni precedenti saranno contrassegnati come completati."
       }
     ],
+    "eyebrow": "Assistenza",
     "submitButton": "Invia una richiesta di supporto",
     "intro": "Che tu stia cercando un piano di un anno o voglia sapere cosa dice la Bibbia su temi specifici, puoi esplorare la Bibbia con i tuoi tempi.",
+    "italic": "frequenti",
     "title": "FAQs",
     "categories": {
       "Audio": "Audio",
       "Content": "Contenuti",
       "App": "App"
-    },
-    "eyebrow": "Assistenza",
-    "heading": "Domande",
-    "italic": "frequenti",
-    "contact": {
-      "label": "Contatti",
-      "question": "Hai bisogno di aiuto?",
-      "body": "Inviaci una domanda, una correzione o un commento sulle riflessioni quotidiane. Ogni messaggio viene letto e riceve una risposta personale. Siamo un piccolo team e cerchiamo di rispondere entro cinque giorni lavorativi.",
-      "email": "bible@alpha.org"
     }
   },
   "fr": {
+    "contact": {
+      "label": "Contact",
+      "question": "Besoin d’aide ?",
+      "body": "Envoyez-nous une question, une correction ou un commentaire sur les réflexions du jour. Chaque message est lu et reçoit une réponse personnelle. Nous sommes une petite équipe et nous efforçons de répondre sous cinq jours ouvrés.",
+      "email": "bible@alpha.org"
+    },
+    "heading": "Questions",
     "faqsItems": [
       {
         "title": "J'ai un problème d'affichage dans les commentaires, que faire ?",
@@ -1088,25 +1095,25 @@
         "detailedAnswer": "Que vous ayez repéré une erreur ou que vous souhaitiez proposer une amélioration, vous pouvez le faire ici : [formulaire des suggestions](https://forms.gle/fGBGMsaRHsAh9rs7A). Un grand merci à vous !"
       }
     ],
+    "eyebrow": "Assistance",
     "submitButton": "Soumettre une demande d'assistance",
     "intro": "Que vous cherchiez un plan sur un an ou que vous vouliez savoir ce que la Bible dit sur des sujets précis, vous pouvez explorer la Bible à votre rythme.",
+    "italic": "fréquentes",
     "title": "FAQ",
     "categories": {
       "Audio": "Audio",
       "Content": "Contenu",
       "App": "Application"
-    },
-    "eyebrow": "Assistance",
-    "heading": "Questions",
-    "italic": "fréquentes",
-    "contact": {
-      "label": "Contact",
-      "question": "Besoin d’aide ?",
-      "body": "Envoyez-nous une question, une correction ou un commentaire sur les réflexions du jour. Chaque message est lu et reçoit une réponse personnelle. Nous sommes une petite équipe et nous efforçons de répondre sous cinq jours ouvrés.",
-      "email": "bible@alpha.org"
     }
   },
   "es": {
+    "contact": {
+      "label": "Contacto",
+      "question": "¿Necesitas ayuda?",
+      "body": "Envíanos una pregunta, una corrección o cualquier comentario sobre las reflexiones diarias. Leemos y respondemos personalmente cada mensaje. Somos un equipo pequeño y procuramos responder en un plazo de cinco días laborables.",
+      "email": "bible@alpha.org"
+    },
+    "heading": "Preguntas",
     "faqsItems": [
       {
         "title": "¿Puedo acelerar/disminuir la velocidad de la devoción de audio?",
@@ -1127,25 +1134,25 @@
         "detailedAnswer": ""
       }
     ],
+    "eyebrow": "Ayuda",
     "submitButton": "Enviar una solicitud",
     "intro": "Tanto si buscas un plan de un año como si quieres saber qué dice la Biblia sobre temas concretos, puedes explorar la Biblia a tu ritmo.",
+    "italic": "frecuentes",
     "title": "Ayuda",
     "categories": {
       "Audio": "Audio",
       "Content": "Contenido",
       "App": "Aplicación"
-    },
-    "eyebrow": "Ayuda",
-    "heading": "Preguntas",
-    "italic": "frecuentes",
-    "contact": {
-      "label": "Contacto",
-      "question": "¿Necesitas ayuda?",
-      "body": "Envíanos una pregunta, una corrección o cualquier comentario sobre las reflexiones diarias. Leemos y respondemos personalmente cada mensaje. Somos un equipo pequeño y procuramos responder en un plazo de cinco días laborables.",
-      "email": "bible@alpha.org"
     }
   },
   "zh": {
+    "contact": {
+      "label": "联系我们",
+      "question": "需要帮助？",
+      "body": "欢迎发送关于每日默想的问题、更正或任何反馈。每条信息我们都会阅读并亲自回复。我们是一个小团队，会尽量在五个工作日内回复你。",
+      "email": "bible@alpha.org"
+    },
+    "heading": "常见",
     "faqsItems": [
       {
         "title": "Here is a title",
@@ -1154,25 +1161,25 @@
         "detailedAnswer": "Long answer"
       }
     ],
+    "eyebrow": "支持",
     "submitButton": "提交附加证据",
     "intro": "无论你是在寻找一年读经计划，还是想了解圣经对特定主题的教导，都可以按自己的节奏探索圣经。",
+    "italic": "问题",
     "title": "帮助",
     "categories": {
       "Audio": "声音",
       "Content": "内容",
       "App": "APP"
-    },
-    "eyebrow": "支持",
-    "heading": "常见",
-    "italic": "问题",
-    "contact": {
-      "label": "联系我们",
-      "question": "需要帮助？",
-      "body": "欢迎发送关于每日默想的问题、更正或任何反馈。每条信息我们都会阅读并亲自回复。我们是一个小团队，会尽量在五个工作日内回复你。",
-      "email": "bible@alpha.org"
     }
   },
   "ar": {
+    "contact": {
+      "label": "تواصل معنا",
+      "question": "هل تحتاج إلى مساعدة؟",
+      "body": "أرسل إلينا سؤالًا أو تصحيحًا أو أي ملاحظات عن التأملات اليومية. نقرأ كل رسالة ونرد عليها شخصيًا. نحن فريق صغير ونسعى للرد خلال خمسة أيام عمل.",
+      "email": "bible@alpha.org"
+    },
+    "heading": "الأسئلة",
     "faqsItems": [
       {
         "title": "I can’t see beyond Day One after my first install",
@@ -1463,25 +1470,25 @@
         "detailedAnswer": "You can reset the app and resume your place within the app. Tap on Menu > Settings > Reset App. Follow the prompts and then select the day number you last completed. The following day will show as Today in your list view and all previous days will be marked complete."
       }
     ],
+    "eyebrow": "الدعم",
     "submitButton": "Submit a support request",
     "intro": "سواء كنت تبحث عن خطة قراءة لمدة عام أو تريد أن تعرف ما يقوله الكتاب المقدس عن مواضيع محددة، يمكنك استكشاف الكتاب المقدس بالسرعة التي تناسبك.",
+    "italic": "الشائعة",
     "title": "FAQs",
     "categories": {
       "Audio": "Audio",
       "Content": "Content",
       "App": "App"
-    },
-    "eyebrow": "الدعم",
-    "heading": "الأسئلة",
-    "italic": "الشائعة",
-    "contact": {
-      "label": "تواصل معنا",
-      "question": "هل تحتاج إلى مساعدة؟",
-      "body": "أرسل إلينا سؤالًا أو تصحيحًا أو أي ملاحظات عن التأملات اليومية. نقرأ كل رسالة ونرد عليها شخصيًا. نحن فريق صغير ونسعى للرد خلال خمسة أيام عمل.",
-      "email": "bible@alpha.org"
     }
   },
   "vi": {
+    "contact": {
+      "label": "Liên hệ",
+      "question": "Bạn cần giúp đỡ?",
+      "body": "Hãy gửi cho chúng tôi câu hỏi, góp ý sửa lỗi hoặc bất kỳ phản hồi nào về các bài suy ngẫm hằng ngày. Mỗi tin nhắn đều được đọc và trả lời riêng. Chúng tôi là một nhóm nhỏ và cố gắng phản hồi trong vòng năm ngày làm việc.",
+      "email": "bible@alpha.org"
+    },
+    "heading": "Câu hỏi",
     "faqsItems": [
       {
         "title": "I can’t see beyond Day One after my first install",
@@ -1772,22 +1779,15 @@
         "detailedAnswer": "You can reset the app and resume your place within the app. Tap on Menu > Settings > Reset App. Follow the prompts and then select the day number you last completed. The following day will show as Today in your list view and all previous days will be marked complete."
       }
     ],
+    "eyebrow": "Hỗ trợ",
     "submitButton": "Submit a support request",
     "intro": "Dù bạn đang tìm một kế hoạch đọc cả năm hay muốn biết Kinh Thánh nói gì về những chủ đề cụ thể, bạn đều có thể khám phá Kinh Thánh theo nhịp độ của riêng mình.",
+    "italic": "thường gặp",
     "title": "FAQs",
     "categories": {
       "Audio": "Audio",
       "Content": "Content",
       "App": "App"
-    },
-    "eyebrow": "Hỗ trợ",
-    "heading": "Câu hỏi",
-    "italic": "thường gặp",
-    "contact": {
-      "label": "Liên hệ",
-      "question": "Bạn cần giúp đỡ?",
-      "body": "Hãy gửi cho chúng tôi câu hỏi, góp ý sửa lỗi hoặc bất kỳ phản hồi nào về các bài suy ngẫm hằng ngày. Mỗi tin nhắn đều được đọc và trả lời riêng. Chúng tôi là một nhóm nhỏ và cố gắng phản hồi trong vòng năm ngày làm việc.",
-      "email": "bible@alpha.org"
     }
   },
   "th": {
@@ -1921,6 +1921,13 @@
     }
   },
   "id": {
+    "contact": {
+      "label": "Kontak",
+      "question": "Butuh bantuan?",
+      "body": "Kirimkan pertanyaan, koreksi, atau masukan apa pun tentang renungan harian. Setiap pesan kami baca dan jawab secara pribadi. Kami tim kecil dan berusaha membalas dalam lima hari kerja.",
+      "email": "bible@alpha.org"
+    },
+    "heading": "Pertanyaan yang",
     "faqsItems": [
       {
         "title": "Can I speed up/slow down the speed of the audio devotion?",
@@ -2145,22 +2152,15 @@
         "detailedAnswer": "When installing the app you are able to choose any day to start from (for example: Day 256 or Day 1). This means that not everyone will be reading the same devotion as you are today. To synchronise your app with your friend’s app, and both read the same devotion on the same day feel free to reinstall the app and onboard into the same devotion, or feel free to scroll to where they are and mark the intervening devotions as unread. (Note: the red ’today’ marker will continue to move each day. The only way to reset this is be reinstalling the app and reonboarding together.)"
       }
     ],
+    "eyebrow": "Bantuan",
     "submitButton": "Submit a support request",
     "intro": "Baik Anda mencari rencana baca setahun maupun ingin tahu apa kata Alkitab tentang topik tertentu, Anda bisa menjelajahi Alkitab sesuai kecepatan Anda sendiri.",
+    "italic": "sering diajukan",
     "title": "FAQs",
     "categories": {
       "Audio": "Audio",
       "Content": "Content",
       "App": "App"
-    },
-    "eyebrow": "Bantuan",
-    "heading": "Pertanyaan yang",
-    "italic": "sering diajukan",
-    "contact": {
-      "label": "Kontak",
-      "question": "Butuh bantuan?",
-      "body": "Kirimkan pertanyaan, koreksi, atau masukan apa pun tentang renungan harian. Setiap pesan kami baca dan jawab secara pribadi. Kami tim kecil dan berusaha membalas dalam lima hari kerja.",
-      "email": "bible@alpha.org"
     }
   }
 }
