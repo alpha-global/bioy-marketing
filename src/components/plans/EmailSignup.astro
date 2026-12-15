@@ -1,0 +1,212 @@
+---
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import type { SignupForm } from '../../data/mailchimp';
+import PlanHeading from './PlanHeading.astro';
+
+export interface SignupCopy {
+	eyebrow: string;
+	heading: string;
+	italic: string;
+	description?: string;
+	button: string;
+	modalHeading: string;
+	emailLabel: string;
+	requiredNote: string;
+	privacy: string;
+	privacyLink: string;
+	cookies: string;
+	cookiesLink: string;
+	submit: string;
+	success: string;
+	error: string;
+	close: string;
+}
+
+interface Props {
+	copy: SignupCopy;
+	form: SignupForm;
+	privacyHref: string;
+	cookiesHref: string;
+	class?: string;
+}
+
+const { copy, form, privacyHref, cookiesHref, class: className } = Astro.props;
+---
+
+<section class:list={['bg-red text-neutral', className]} data-email-signup>
+	<div class="desktop-fit mx-auto flex w-full max-w-page flex-col gap-[18px] px-6 py-[50px] lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:px-12 lg:py-[88px] xl:px-28">
+		<div class="flex flex-col gap-[18px] lg:gap-2">
+			<p class="font-oswald text-[15px] font-bold uppercase leading-5 tracking-[-0.01em] lg:text-eyebrow">
+				{copy.eyebrow}
+			</p>
+			<PlanHeading heading={copy.heading} italic={copy.italic} class="lg:[&>span:last-child]:[word-spacing:0.25em]" />
+		</div>
+		<div class="flex flex-col gap-[18px] lg:max-w-[460px] lg:gap-6">
+			{copy.description && <p class="font-jakarta text-base font-medium leading-[1.4] lg:text-[20px]">{copy.description}</p>}
+			<Button
+				variant="outline-neutral"
+				arrow
+				uppercase
+				spread
+				class="min-h-[44px] bg-neutral text-red hover:bg-transparent hover:text-neutral max-lg:px-[15px] max-lg:py-[11px] lg:min-h-0 lg:w-auto lg:self-start lg:justify-center"
+				id="email-signup-open"
+			>
+				{copy.button}
+			</Button>
+		</div>
+	</div>
+
+	<dialog
+		class="m-auto w-[calc(100%-2rem)] max-w-[520px] rounded-lg bg-neutral p-0 text-dark-gray shadow-xl backdrop:bg-black/60"
+		aria-labelledby="email-signup-title"
+		data-email-signup-dialog
+	>
+		<div class="flex flex-col gap-6 p-5 sm:p-8">
+			<div class="flex items-start justify-between gap-4">
+				<h2 id="email-signup-title" class="font-jakarta text-base font-bold leading-5 text-black md:text-[24px] md:leading-7">
+					{copy.modalHeading}
+				</h2>
+				<button
+					type="button"
+					class="-m-1 shrink-0 rounded p-1 text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-red"
+					aria-label={copy.close}
+					data-email-signup-close
+				>
+					<Icon name="x" class="size-6" />
+				</button>
+			</div>
+
+			<form
+				class="flex flex-col gap-6"
+				action={form.action}
+				method="get"
+				novalidate
+				data-email-signup-form
+				data-success={copy.success}
+				data-error={copy.error}
+			>
+				<div class="flex flex-col gap-2">
+					<div class="flex flex-wrap justify-between gap-x-4 font-jakarta text-xs text-red sm:text-[14px] md:text-base">
+						<label for="email-signup-email">{copy.emailLabel} <span aria-hidden="true">*</span></label>
+						<span aria-hidden="true">{copy.requiredNote}</span>
+					</div>
+					<input
+						id="email-signup-email"
+						type="email"
+						name="EMAIL"
+						required
+						autocomplete="email"
+						autofocus
+						class="w-full rounded border border-black/40 bg-white px-3 py-3 font-jakarta text-base text-black focus-visible:border-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-red"
+					/>
+				</div>
+				<input type="hidden" name="tags" value={form.tag} />
+				<div aria-hidden="true" class="absolute -start-[5000px]">
+					<input type="text" name={form.honeypot} tabindex="-1" value="" autocomplete="off" />
+				</div>
+
+				<p class="hidden font-jakarta text-sm font-medium leading-[1.4]" role="status" aria-live="polite" data-email-signup-message></p>
+
+				<div class="space-y-4 font-jakarta text-xs font-light leading-[1.4] text-black md:text-sm">
+					<p>{copy.privacy} <a class="font-normal underline" href={privacyHref}>{copy.privacyLink}</a></p>
+					<p>{copy.cookies} <a class="font-normal underline" href={cookiesHref}>{copy.cookiesLink}</a></p>
+				</div>
+
+				<Button type="submit" variant="solid-red" uppercase size="lg" class="w-full hover:bg-maroon disabled:opacity-60">
+					{copy.submit}
+				</Button>
+			</form>
+		</div>
+	</dialog>
+</section>
+
+<script>
+	type MailchimpReply = { result: 'success' | 'error'; msg: string };
+
+	// Mailchimp's post-json endpoint answers with JSONP only (no CORS), so the reply comes back through a script tag.
+	function jsonp(url: string): Promise<MailchimpReply> {
+		return new Promise((resolve, reject) => {
+			const name = `mailchimp_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+			const script = document.createElement('script');
+			const callbacks = window as unknown as Record<string, unknown>;
+			const cleanup = () => {
+				delete callbacks[name];
+				script.remove();
+				clearTimeout(timer);
+			};
+			const timer = setTimeout(() => {
+				cleanup();
+				reject(new Error('timeout'));
+			}, 15000);
+			callbacks[name] = (reply: MailchimpReply) => {
+				cleanup();
+				resolve(reply);
+			};
+			script.onerror = () => {
+				cleanup();
+				reject(new Error('network'));
+			};
+			script.src = `${url}&c=${name}`;
+			document.head.append(script);
+		});
+	}
+
+	// Mailchimp messages can carry HTML and a "0 - " field prefix; show them as plain text.
+	function plainText(message: string): string {
+		const text = new DOMParser().parseFromString(message, 'text/html').body.textContent ?? '';
+		return text.replace(/^\d+\s*-\s*/, '').trim();
+	}
+
+	for (const section of document.querySelectorAll<HTMLElement>('[data-email-signup]')) {
+		const dialog = section.querySelector<HTMLDialogElement>('[data-email-signup-dialog]');
+		const form = section.querySelector<HTMLFormElement>('[data-email-signup-form]');
+		const message = section.querySelector<HTMLElement>('[data-email-signup-message]');
+		const opener = section.querySelector<HTMLButtonElement>('#email-signup-open');
+		if (!dialog || !form || !message || !opener) continue;
+
+		const email = form.querySelector<HTMLInputElement>('input[name="EMAIL"]')!;
+		const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+		const show = (text: string, ok: boolean) => {
+			message.textContent = text;
+			message.classList.remove('hidden', 'text-red', 'text-black');
+			message.classList.add(ok ? 'text-black' : 'text-red');
+		};
+
+		opener.addEventListener('click', () => {
+			message.classList.add('hidden');
+			dialog.showModal();
+		});
+		section.querySelector('[data-email-signup-close]')?.addEventListener('click', () => dialog.close());
+		// A click on the backdrop lands on the dialog element itself.
+		dialog.addEventListener('click', (event) => {
+			if (event.target === dialog) dialog.close();
+		});
+
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			if (!email.checkValidity()) {
+				show(email.validationMessage, false);
+				email.focus();
+				return;
+			}
+
+			const fields = new URLSearchParams(new FormData(form) as unknown as Record<string, string>);
+			submit.disabled = true;
+			try {
+				const reply = await jsonp(`${form.action}&${fields}`);
+				if (reply.result === 'success') {
+					show(plainText(reply.msg) || form.dataset.success || '', true);
+					form.reset();
+				} else {
+					show(plainText(reply.msg) || form.dataset.error || '', false);
+				}
+			} catch {
+				show(form.dataset.error ?? '', false);
+			} finally {
+				submit.disabled = false;
+			}
+		});
+	}
+</script>

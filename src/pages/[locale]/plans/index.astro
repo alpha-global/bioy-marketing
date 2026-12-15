@@ -9,11 +9,13 @@ import openDocument from '../../../assets/plans/icons/open-document.svg';
 import themedPhoto from '../../../assets/plans/themed.jpg';
 import thirtyDaysPhoto from '../../../assets/plans/thirty-days.jpg';
 import type { Edition } from '../../../components/plans/EditionCarousel.astro';
+import EmailSignup, { type SignupCopy } from '../../../components/plans/EmailSignup.astro';
 import PlanFeature from '../../../components/plans/PlanFeature.astro';
 import PlansIntro from '../../../components/plans/PlansIntro.astro';
 import YearlyPlan from '../../../components/plans/YearlyPlan.astro';
 import Layout from '../../../layouts/Layout.astro';
 import { localeHref, localePaths, localized, type Locale } from '../../../data/locales';
+import { signupForm } from '../../../data/mailchimp';
 import { appDownloadHref } from '../../../data/navigation';
 
 export function getStaticPaths() {
@@ -34,7 +36,7 @@ const themed = copy?.themed ?? english?.themed;
 const yearly = copy?.yearly ?? english?.yearly;
 
 if (!intro?.eyebrow || !intro.heading || !intro.italic) throw new Error('Missing reading plans intro copy');
-if (!actions?.download || !actions.readNow || !actions.readOnline || !actions.buyBook || !actions.youVersion) {
+if (!actions?.download || !actions.readNow || !actions.readOnline || !actions.buyBook) {
 	throw new Error('Missing reading plans action labels');
 }
 for (const [name, block] of Object.entries({ thirtyDays, themed, yearly })) {
@@ -65,6 +67,16 @@ const editions: Edition[] = (['classic', 'express', 'youth'] as const).map((slug
 	};
 });
 
+// Each field falls back to English on its own, so a locale can translate only the form text.
+const signupFields = ['eyebrow', 'heading', 'italic', 'description', 'button', 'modalHeading', 'emailLabel', 'requiredNote', 'privacy', 'privacyLink', 'cookies', 'cookiesLink', 'submit', 'success', 'error', 'close'] as const;
+const signupCopy = Object.fromEntries(
+	signupFields.map((field) => [field, copy?.signup?.[field] || english?.signup?.[field] || '']),
+) as Record<(typeof signupFields)[number], string>;
+const signup = signupForm(locale);
+for (const field of signupFields) {
+	if (signup && field !== 'description' && !signupCopy[field]) throw new Error(`Missing email signup ${field} copy`);
+}
+
 const href = (value: string | null | undefined) => localeHref(locale, value || '#');
 // A link added in the CMS shows up; until then the button stays hidden instead of pointing at '#'.
 const hasLink = (value: string | null | undefined) => Boolean(value?.trim()) && value?.trim() !== '#';
@@ -87,7 +99,6 @@ const hasLink = (value: string | null | undefined) => Boolean(value?.trim()) && 
 				{ label: actions.download, href: appDownloadHref(locale), primary: true },
 				{ label: actions.readNow, href: href(thirtyDays.readHref) },
 				...(hasLink(thirtyDays.bookHref) ? [{ label: actions.buyBook, href: href(thirtyDays.bookHref) }] : []),
-				{ label: actions.youVersion, href: href(thirtyDays.youVersionHref) },
 			]}
 		/>
 		<PlanFeature
@@ -102,7 +113,6 @@ const hasLink = (value: string | null | undefined) => Boolean(value?.trim()) && 
 			actions={[
 				{ label: actions.download, href: appDownloadHref(locale), primary: true },
 				{ label: actions.readOnline, href: href(themed.readHref) },
-				{ label: actions.youVersion, href: href(themed.youVersionHref) },
 			]}
 		/>
 		<YearlyPlan
@@ -115,4 +125,14 @@ const hasLink = (value: string | null | undefined) => Boolean(value?.trim()) && 
 			editions={editions}
 		/>
 	</div>
+	{
+		signup && (
+			<EmailSignup
+				copy={signupCopy as SignupCopy}
+				form={signup}
+				privacyHref={localeHref(locale, '/privacy')}
+				cookiesHref={localeHref(locale, '/cookies')}
+			/>
+		)
+	}
 </Layout>

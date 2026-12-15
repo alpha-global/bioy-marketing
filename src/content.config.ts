@@ -150,7 +150,6 @@ const planBlock = z
 		points: z.array(z.string()).nullish(),
 		readHref: text,
 		bookHref: text,
-		youVersionHref: text,
 		imageAlt: text,
 	})
 	.nullish();
@@ -173,7 +172,6 @@ const readingPlansLocale = z.looseObject({
 			readNow: text,
 			readOnline: text,
 			buyBook: text,
-			youVersion: text,
 		})
 		.nullish(),
 	thirtyDays: planBlock,
@@ -198,6 +196,26 @@ const readingPlansLocale = z.looseObject({
 			readNow: text,
 		})
 		.nullish(),
+	signup: z
+		.looseObject({
+			eyebrow: text,
+			heading: text,
+			italic: text,
+			description: text,
+			button: text,
+			modalHeading: text,
+			emailLabel: text,
+			requiredNote: text,
+			privacy: text,
+			privacyLink: text,
+			cookies: text,
+			cookiesLink: text,
+			submit: text,
+			success: text,
+			error: text,
+			close: text,
+		})
+		.nullish(),
 });
 
 const devotionLocale = z.record(z.string(), z.string().nullish());
@@ -208,8 +226,6 @@ const thirtyDaysLocale = z.looseObject({
 	intro: text,
 	overview: z.array(z.string()).nullish(),
 	available: text,
-	youVersion: text,
-	youVersionHref: text,
 	youTube: text,
 	youTubeHref: text,
 	shareHeading: text,

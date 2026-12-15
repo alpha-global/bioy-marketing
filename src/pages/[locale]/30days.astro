@@ -24,7 +24,6 @@ const italic = copy?.italic ?? '';
 const intro = copy?.intro ?? '';
 const overview = copy?.overview ?? [];
 const available = copy?.available ?? '';
-const youVersion = copy?.youVersion ?? 'YouVersion';
 const youTube = copy?.youTube ?? 'YouTube';
 const shareHeading = copy?.shareHeading ?? '';
 const shareBody = copy?.shareBody ?? '';
@@ -47,8 +46,7 @@ const title = `${heading} ${italic}`.trim();
 				</h1>
 				<p class="font-jakarta text-base font-medium leading-[26px] text-brick lg:text-lg lg:leading-[1.65]">{intro}</p>
 				<div class="flex w-full flex-col items-start gap-3 sm:flex-row">
-					<Button href={copy?.youVersionHref ?? undefined} arrow uppercase>{youVersion}</Button>
-					<Button href={copy?.youTubeHref ?? undefined} variant="outline-black" arrow uppercase>{youTube}</Button>
+					<Button href={copy?.youTubeHref ?? undefined} arrow uppercase>{youTube}</Button>
 				</div>
 			</div>
 			<Image
@@ -83,8 +81,7 @@ const title = `${heading} ${italic}`.trim();
 						{available}
 					</h2>
 					<div class="flex flex-col items-start gap-3 sm:flex-row">
-						<Button href={copy?.youVersionHref ?? undefined} arrow uppercase>{youVersion}</Button>
-						<Button href={copy?.youTubeHref ?? undefined} variant="outline-black" arrow uppercase>{youTube}</Button>
+						<Button href={copy?.youTubeHref ?? undefined} arrow uppercase>{youTube}</Button>
 					</div>
 				</div>
 			</div>
