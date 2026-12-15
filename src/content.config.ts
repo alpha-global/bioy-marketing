@@ -196,6 +196,26 @@ const readingPlansLocale = z.looseObject({
 			readNow: text,
 		})
 		.nullish(),
+	signup: z
+		.looseObject({
+			eyebrow: text,
+			heading: text,
+			italic: text,
+			description: text,
+			button: text,
+			modalHeading: text,
+			emailLabel: text,
+			requiredNote: text,
+			privacy: text,
+			privacyLink: text,
+			cookies: text,
+			cookiesLink: text,
+			submit: text,
+			success: text,
+			error: text,
+			close: text,
+		})
+		.nullish(),
 });
 
 const devotionLocale = z.record(z.string(), z.string().nullish());

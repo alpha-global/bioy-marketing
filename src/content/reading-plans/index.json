@@ -73,6 +73,24 @@
       "heading": "Themed reading",
       "italic": "plans",
       "readNow": "Read now"
+    },
+    "signup": {
+      "description": "Subscribe now to receive Bible Daily From Alpha in your inbox each morning. You’ll get one email each day.",
+      "modalHeading": "Sign up to receive Bible Daily From Alpha each day via email",
+      "emailLabel": "Email Address",
+      "requiredNote": "* indicates required",
+      "privacy": "We will use the information that you have provided on this form to send you a daily email. You can unsubscribe at any time by clicking on the unsubscribe link in the footer of our emails. For more information on how to exercise your rights, please read our",
+      "privacyLink": "Privacy Policy",
+      "cookies": "We use cookies on our website. For more information please see our",
+      "cookiesLink": "Cookies Policy",
+      "submit": "Ok",
+      "eyebrow": "Daily email",
+      "heading": "The Bible in",
+      "italic": "your inbox",
+      "button": "Sign up now",
+      "success": "Thank you for signing up.",
+      "error": "Something went wrong. Please try again.",
+      "close": "Close"
     }
   },
   "ar": {
@@ -149,6 +167,118 @@
       "heading": "خطط القراءة",
       "italic": "الموضوعية",
       "readNow": "اقرأ الآن"
+    }
+  },
+  "de": {
+    "signup": {
+      "description": "Registriere dich jetzt, um „Bible Daily From Alpha“ jeden Morgen in deinem Posteingang zu haben. Du bekommst jeden Tag eine E-Mail.",
+      "modalHeading": "Heute anmelden",
+      "emailLabel": "Haupt-E-Mail-Adresse",
+      "requiredNote": "* indicates required",
+      "privacy": "Wenn Sie wissen möchten, wie Alpha Ihre Daten verarbeitet, lesen Sie bitte",
+      "privacyLink": "Datenschutzerklärung von Alpha",
+      "cookies": "Ich willige in die Verarbeitung meiner personenbezogenen Daten ein. Ich habe die Datenschutzhinweise zur Kenntnis genommen und mir ist bewusst, dass ich jederzeit meine Einwilligung widerrufen kann. </p> <p> Wir verwenden Cookies auf unserer Website. Weitere Informationen finden Sie in unserer",
+      "cookiesLink": "Cookie-Richtlinie",
+      "submit": "Ok"
+    }
+  },
+  "es": {
+    "signup": {
+      "modalHeading": "Regístrese para recibir Bible Daily From Alpha todos los días por correo electrónico",
+      "emailLabel": "Correo electrónico",
+      "requiredNote": "* indica requerido",
+      "privacy": "Utilizaremos la información que nos ha proporcionado en este formulario para enviarle un correo electrónico diario. Puede darse de baja en cualquier momento haciendo clic en el enlace de cancelación de suscripción que aparece en el pie de página de nuestros correos electrónicos. Para obtener más información sobre cómo ejercer sus derechos, lea nuestra",
+      "privacyLink": "Política de privacidad",
+      "cookies": "Utilizamos cookies en nuestro sitio web. Para obtener más información, consulte nuestra",
+      "cookiesLink": "Política de cookies",
+      "submit": "Ok"
+    }
+  },
+  "fr": {
+    "signup": {
+      "description": "Inscrivez-vous maintenant pour recevoir Bible Daily From Alpha dans votre boîte de réception chaque matin. Vous recevrez un e-mail par jour.",
+      "modalHeading": "Inscrivez-vous pour recevoir chaque jour Bible Daily From Alpha par e-mail",
+      "emailLabel": "Adresse e-mail",
+      "requiredNote": "* indique requis",
+      "privacy": "Nous utiliserons les informations que vous avez fournies sur ce formulaire pour vous envoyer un e-mail quotidien. Vous pouvez vous désabonner à tout moment en cliquant sur le lien de désabonnement situé au pied de page de nos e-mails. Pour plus d'informations sur la manière d'exercer vos droits, veuillez lire notre",
+      "privacyLink": "Politique de confidentialité",
+      "cookies": "Nous utilisons des cookies sur notre site Web. Pour plus d'informations, veuillez consulter notre",
+      "cookiesLink": "Politique de cookies",
+      "submit": "Ok"
+    }
+  },
+  "hi": {
+    "signup": {
+      "modalHeading": "प्रत्येक दिन ईमेल के माध्यम से Bible Daily From Alpha प्राप्त करने के लिए साइन अप करें",
+      "emailLabel": "प्राथमिक विद्युतडाक पता",
+      "requiredNote": "* संकेत करना की आवश्यकता है",
+      "privacy": "हम इस फॉर्म पर आपके द्वारा दी गई जानकारी का उपयोग आपको दैनिक ईमेल भेजने के लिए करेंगे। आप हमारे ईमेल के फ़ुटर में मौजूद सदस्यता समाप्त करने के लिंक पर क्लिक करके किसी भी समय सदस्यता समाप्त कर सकते हैं। अपने अधिकारों का प्रयोग करने के तरीके के बारे में अधिक जानकारी के लिए, कृपया देखें:",
+      "privacyLink": "हमारी गोपनीयता नीति",
+      "cookies": "हम अपनी वेबसाइट पर कुकीज़ का उपयोग करते हैं। अधिक जानकारी के लिए कृपया देखें:",
+      "cookiesLink": "हमारी कुकीज़ नीति",
+      "submit": "Ok"
+    }
+  },
+  "id": {
+    "signup": {
+      "modalHeading": "Daftar untuk menerima Bible Daily From Alpha setiap hari melalui email",
+      "emailLabel": "Alamat email",
+      "requiredNote": "* menunjukkan diperlukan",
+      "privacy": "Kami akan menggunakan informasi yang Anda berikan pada formulir ini untuk mengirimkan email harian kepada Anda. Anda dapat berhenti berlangganan kapan saja dengan mengeklik tautan berhenti berlangganan di bagian bawah email kami. Untuk informasi lebih lanjut tentang cara menggunakan hak Anda, silakan baca",
+      "privacyLink": "Kebijakan Privasi kami",
+      "cookies": "Kami menggunakan cookie di situs web kami. Untuk informasi lebih lanjut, silakan lihat",
+      "cookiesLink": "Kebijakan Cookie kami",
+      "submit": "Ok"
+    }
+  },
+  "it": {
+    "signup": {
+      "description": "Iscriviti ora per ricevere Bible Daily From Alpha nella tua casella di posta ogni mattina. Riceverai un'email al giorno.",
+      "modalHeading": "Iscriviti per ricevere Bible Daily From Alpha ogni giorno via e-mail",
+      "emailLabel": "Indirizzo e-mail",
+      "requiredNote": "* indica obbligatorio",
+      "privacy": "Utilizzeremo le informazioni che hai fornito in questo modulo per inviarti un'e-mail giornaliera. Puoi annullare l'iscrizione in qualsiasi momento cliccando sul link di annullamento dell'iscrizione nel piè di pagina delle nostre e-mail. Per maggiori informazioni su come esercitare i tuoi diritti, leggi la nostra",
+      "privacyLink": "Informativa sulla privacy",
+      "cookies": "Utilizziamo i cookie sul nostro sito Web. Per maggiori informazioni, consulta la nostra",
+      "cookiesLink": "Informativa sui cookie",
+      "submit": "Ok"
+    }
+  },
+  "th": {
+    "signup": {
+      "modalHeading": "ลงทะเบียนเพื่อรับ Bible Daily From Alpha ในแต่ละวันทางอีเมล",
+      "emailLabel": "ที่อยู่อีเมลหลัก",
+      "requiredNote": "* แสดงว่าจำเป็น",
+      "privacy": "เราจะใช้ข้อมูลที่คุณให้ไว้ในแบบฟอร์มนี้เพื่อส่งอีเมลถึงคุณทุกวัน คุณสามารถยกเลิกการสมัครรับข้อมูลได้ตลอดเวลาโดยคลิกลิงก์ยกเลิกการสมัครรับข้อมูลที่ด้านล่างของอีเมลของเรา สำหรับข้อมูลเพิ่มเติมเกี่ยวกับวิธีใช้สิทธิ์ของคุณ โปรดอ่าน",
+      "privacyLink": "นโยบายความเป็นส่วนตัวของเรา",
+      "cookies": "เราใช้คุกกี้บนเว็บไซต์ของเรา หากต้องการข้อมูลเพิ่มเติม โปรดดู",
+      "cookiesLink": "นโยบายคุกกี้ของเรา",
+      "submit": "Ok"
+    }
+  },
+  "vi": {
+    "signup": {
+      "description": "Đăng ký ngay bây giờ để nhận Bible Daily From Alpha trong hộp thư đến của bạn mỗi sáng. Bạn sẽ nhận được một email mỗi ngày.",
+      "modalHeading": "Đăng ký để nhận Bible Daily From Alpha mỗi ngày qua email",
+      "emailLabel": "Địa chỉ email",
+      "requiredNote": "* chỉ ra yêu cầu",
+      "privacy": "Chúng tôi sẽ sử dụng thông tin bạn cung cấp trên biểu mẫu này để gửi cho bạn email hàng ngày. Bạn có thể hủy đăng ký bất kỳ lúc nào bằng cách nhấp vào liên kết hủy đăng ký ở chân trang email của chúng tôi. Để biết thêm thông tin về cách thực hiện các quyền của bạn, vui lòng đọc",
+      "privacyLink": "Chính sách bảo mật của chúng tôi",
+      "cookies": "Chúng tôi sử dụng cookie trên trang web của mình. Để biết thêm thông tin, vui lòng xem",
+      "cookiesLink": "Chính sách cookie của chúng tôi",
+      "submit": "Ok"
+    }
+  },
+  "zh": {
+    "signup": {
+      "modalHeading": "注册每天通过电子邮件接收 Bible Daily From Alpha",
+      "emailLabel": "主要电子邮件地址",
+      "requiredNote": "* 表示必填",
+      "privacy": "我们将使用您在此表单中提供的信息向您发送每日电子邮件。您可以随时点击我们电子邮件页脚中的取消订阅链接取消订阅。有关如何行使您的权利的更多信息，请阅读我们的",
+      "privacyLink": "隐私政策",
+      "cookies": "我们在我们的网站上使用 Cookie。有关更多信息，请参阅我们的",
+      "cookiesLink": "Cookie 政策",
+      "submit": "Ok"
     }
   }
 }
