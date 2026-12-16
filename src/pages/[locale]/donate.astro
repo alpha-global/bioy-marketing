@@ -69,6 +69,13 @@ const fallback = 'https://alphagiving.tfaforms.net/90';
 			loading.hidden = true;
 			loading.classList.remove('flex');
 		};
+		// FormAssembly's wForms paging behaviour sets window.onbeforeunload to warn that
+		// form data will be lost, so every link away from this page asked "Leave site?".
+		const disableUnloadWarning = () => {
+			const paging = window.wFORMS?.behaviors?.paging;
+			if (paging) paging.warnOnUnload = false;
+		};
+		document.addEventListener('FA__DOMContentLoaded', disableUnloadWarning);
 		const show = () => {
 			clearTimeout(timeout);
 			hideLoading();
