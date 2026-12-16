@@ -28,7 +28,8 @@
       "title": "Donation Cancelled",
       "body": "This donation session has been cancelled. No money has been taken.",
       "close": "Close this browser window to return to the app."
-    }
+    },
+    "formFallback": "Open the donation form"
   },
   "it": {
     "title": "Donate",

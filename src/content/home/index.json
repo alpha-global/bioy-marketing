@@ -194,7 +194,11 @@
     },
     "video": {
       "url": "",
-      "alt": "A man walking past a teal front door"
+      "alt": "A man walking past a teal front door",
+      "playLabel": "Play video",
+      "pauseLabel": "Pause video",
+      "muteLabel": "Mute video",
+      "unmuteLabel": "Unmute video"
     },
     "plans": {
       "eyebrow": "Reading plans",

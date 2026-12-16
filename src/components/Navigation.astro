@@ -35,7 +35,7 @@ const desktopLinkClass =
 
 {
 	variant === 'desktop' ? (
-		<nav class="flex w-[704px] items-center justify-between" aria-label="Primary">
+		<nav class="flex w-[704px] items-center justify-between" aria-label={labels.primaryNav}>
 			{primaryNav.map((item) => {
 				const href = localeHref(locale, item.href);
 				const current = isCurrent(href);
@@ -57,7 +57,7 @@ const desktopLinkClass =
 			})}
 		</nav>
 	) : (
-		<nav class="flex flex-col" aria-label="Mobile">
+		<nav class="flex flex-col" aria-label={labels.mobileNav}>
 			{
 				primaryNav.map((item) => {
 					const href = localeHref(locale, item.href);

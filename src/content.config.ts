@@ -54,6 +54,10 @@ const homeLocale = z.looseObject({
 		.looseObject({
 			url: text,
 			alt: text,
+			playLabel: text,
+			pauseLabel: text,
+			muteLabel: text,
+			unmuteLabel: text,
 		})
 		.nullish(),
 	plans: z
@@ -138,6 +142,7 @@ const donateLocale = z.looseObject({
 	heading: text,
 	italic: text,
 	intro: text,
+	formFallback: text,
 	success: donateResult,
 	cancelled: donateResult,
 });
@@ -309,6 +314,10 @@ const navigationLocale = z.looseObject({
 	close: text,
 	privacy: text,
 	terms: text,
+	homeLink: text,
+	primaryNav: text,
+	mobileNav: text,
+	language: text,
 });
 
 const settingsLocale = z.looseObject({
