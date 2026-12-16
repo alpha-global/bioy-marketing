@@ -31,5 +31,3 @@ We  also use third party cookies to provide statical analysis of site usage.  
 For this purpose we use Google Analytics to analyse the use of this website. Google Analytics generates statistical and other information about website use by means of cookies, which are stored on users' computers.  The information generated relating to our website is used to create reports about the use of the website. Google will store and use this information. Google's privacy policy is available at [www.google.com/privacypolicy.html](http://www.google.com/privacypolicy.html).  If you would like to opt out of being tracked by Google Analytics across all websites please visit: <http://tools.google.com/dlpage/gaoptout>.
 
 Most browsers allow you to reject all cookies, whilst some browsers allow you to reject just third party cookies.
-
-This website cookies policy template is based on a free document supplied by The Legal Stop Limited through its website [www.thelegalstop.co.uk](http://www.thelegalstop.co.uk/)
