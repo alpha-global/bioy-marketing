@@ -26,11 +26,23 @@ steps:
       ]
     id: Copy
 
+  # notify in Slack
+  - name: gcr.io/cloud-builders/gcloud
+    id: Notify
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        curl -X POST -H 'Content-type:application/json' --data '{"text":"✅ BDA marketing site deployed ($_BUCKET_NAME)"}' $$SLACK_ENDPOINT
+    secretEnv: ["SLACK_ENDPOINT"]
+
 availableSecrets:
   secretManager:
     # The build service account needs Secret Manager Secret Accessor on this secret.
     - versionName: projects/$PROJECT_ID/secrets/STUDIO_API_TOKEN/versions/latest
       env: STUDIO_API_TOKEN
+    - versionName: projects/$PROJECT_ID/secrets/SLACK_ENDPOINT/versions/latest
+      env: SLACK_ENDPOINT
 
 tags:
   - production
