@@ -870,9 +870,9 @@
     "heading": "Preguntas",
     "faqsItems": [
       {
-        "title": "¿Puedo acelerar/disminuir la velocidad de la devoción de audio?",
+        "title": "¿Puedo acelerar/disminuir la velocidad del devocional de audio?",
         "category": "Audio",
-        "shortAnswer": "¡Sí! Después de tocar el botón \"Reproducir\" en su devoción, verá un 1x en la esquina superior izquierda del reproductor de audio ampliado. Toque esto para recorrer las velocidades de reproducción: 1x, 1.2x, 1.5x, 1.8x, 2x, 0.8x y luego redondee nuevamente a 1x, etc.",
+        "shortAnswer": "¡Sí! Después de tocar el botón \"Reproducir\" en su devocional, verá un 1x en la esquina superior izquierda del reproductor de audio ampliado. Toque esto para recorrer las velocidades de reproducción: 1x, 1.2x, 1.5x, 1.8x, 2x, 0.8x y luego redondee nuevamente a 1x, etc.",
         "detailedAnswer": "long"
       },
       {
@@ -884,7 +884,7 @@
       {
         "title": "No puedo ver más allá del primer día después de mi primera instalación",
         "category": "Content",
-        "shortAnswer": "Cualquier nuevo usuario de la aplicación La Biblia con Nicky y Pippa Gumbel deberá pasar por un \"proceso de incorporación\". Aquí te ayudamos a encontrar la mejor ruta para comenzar tu viaje. Una vez completado, hay dos opciones para que elijas antes de comenzar. 'Empezar ahora' o 'Explorar la aplicación'...",
+        "shortAnswer": "Cualquier nuevo usuario de la aplicación La Biblia Diaria por Alpha deberá pasar por un \"proceso de incorporación\". Aquí te ayudamos a encontrar la mejor ruta para comenzar tu viaje. Una vez completado, hay dos opciones para que elijas antes de comenzar. 'Empezar ahora' o 'Explorar la aplicación'...",
         "detailedAnswer": ""
       }
     ],
