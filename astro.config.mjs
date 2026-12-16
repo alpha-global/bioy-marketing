@@ -4,6 +4,8 @@ import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import { seoFiles } from './integrations/seo-files';
 import { legacyEditionRedirects } from './src/data/legacy-editions';
+import { satteri } from '@astrojs/markdown-satteri';
+import { siteLinks } from './src/lib/markdown-site-links';
 import legacyRedirects from './src/data/legacy-redirects.json' with { type: 'json' };
 
 try {
@@ -14,6 +16,8 @@ try {
 export default defineConfig({
   site: 'https://bible.alpha.org',
   outDir: 'build',
+  // One address per page: the folder with a trailing slash (see pagePath in src/data/locales.ts).
+  trailingSlash: 'always',
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'ar', 'de', 'es', 'fr', 'hi', 'id', 'it', 'th', 'vi', 'zh'],
@@ -21,6 +25,7 @@ export default defineConfig({
   },
   redirects: { ...legacyRedirects, ...legacyEditionRedirects() },
   integrations: [seoFiles()],
+  markdown: { processor: satteri({ mdastPlugins: [siteLinks] }) },
   fonts: [
     {
       provider: fontProviders.google(),

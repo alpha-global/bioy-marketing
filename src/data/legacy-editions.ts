@@ -7,7 +7,7 @@ export function legacyEditionRedirects(): Record<string, string> {
 	for (const edition of legacyEditions) {
 		for (const locale of locales) {
 			redirects[`/${locale}/${edition}`] = `/${locale}/classic/`;
-			for (let day = 1; day <= 366; day++) redirects[`/${locale}/${edition}/${day}`] = `/${locale}/classic/${day}`;
+			for (let day = 1; day <= 366; day++) redirects[`/${locale}/${edition}/${day}`] = `/${locale}/classic/${day}/`;
 		}
 	}
 	return redirects;

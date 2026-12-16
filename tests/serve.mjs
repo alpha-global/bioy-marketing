@@ -27,6 +27,10 @@ createServer(async (request, response) => {
 	const target = path.join(root, pathname);
 	if (!target.startsWith(root)) return response.writeHead(403).end();
 
+	// Like the Cloud Storage bucket in production: a folder without its trailing slash redirects to its index.html.
+	if (!pathname.endsWith('/') && (await file(path.join(target, 'index.html')))) {
+		return response.writeHead(301, { location: `${pathname}/index.html` }).end();
+	}
 	const found = (await file(target)) ?? (await file(path.join(target, 'index.html'))) ?? (await file(`${target}.html`));
 	if (!found) {
 		response.writeHead(404, { 'content-type': types['.html'] });

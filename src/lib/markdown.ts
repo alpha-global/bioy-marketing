@@ -1,4 +1,13 @@
-import { Marked, marked, type Tokens } from 'marked';
+import { Marked, marked, type MarkedExtension, type Tokens } from 'marked';
+import { siteHref } from '../data/locales';
+
+const siteLinks: MarkedExtension = {
+	walkTokens(token) {
+		if (token.type === 'link') token.href = siteHref(token.href);
+	},
+};
+
+marked.use(siteLinks);
 
 export function renderMarkdown(value: string | null | undefined): string {
 	if (!value?.trim()) return '';
@@ -24,6 +33,8 @@ function parseUnder(parser: Marked, value: string, parent: number, flatten = fal
 	const headings: Tokens.Heading[] = [];
 	parser.walkTokens(tokens, (token) => {
 		if (token.type === 'heading') headings.push(token as Tokens.Heading);
+		// lexer + parser skip the extension's walkTokens, so links are fixed here.
+		if (token.type === 'link') token.href = siteHref(token.href);
 	});
 	const top = Math.min(...headings.map((heading) => heading.depth));
 	for (const heading of headings) heading.depth = Math.min(flatten ? parent + 1 : parent + 1 + heading.depth - top, 6);
