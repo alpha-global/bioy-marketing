@@ -32,7 +32,7 @@ steps:
     args:
       - -c
       - |
-        curl -X POST -H 'Content-type:application/json' --data '{"text":"✅ BDA marketing site all content refreshed ($_BUCKET_NAME)"}' $$SLACK_ENDPOINT
+        curl -X POST -H 'Content-type:application/json' --data '{"text":"✅ BDA marketing site all content refreshed"}' $$SLACK_ENDPOINT
     secretEnv: ["SLACK_ENDPOINT"]
 
 availableSecrets:
