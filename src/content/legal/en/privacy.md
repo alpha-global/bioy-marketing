@@ -133,23 +133,23 @@ removed (anonymous data).
 We may collect, use, store and transfer different kinds of personal data about you which
 we have grouped together as follows:
 
-- **Identity Data** includes first name, maiden name, last name, username or similar
+* **Identity Data** includes first name, maiden name, last name, username or similar
   identifier, marital status, title, date of birth and gender.
-- **Contact Data** includes billing address, delivery address, email address and telephone
+* **Contact Data** includes billing address, delivery address, email address and telephone
   numbers.
-- **Financial Data** includes bank account and payment card details.
-- **Transaction Data** includes details about payments to and from you and other details
+* **Financial Data** includes bank account and payment card details.
+* **Transaction Data** includes details about payments to and from you and other details
   of events, products or services you have purchased from us or gifts you have donated to
   us.
-- **Technical Data** includes internet protocol (IP) address, your login data, browser
+* **Technical Data** includes internet protocol (IP) address, your login data, browser
   type and version, time zone setting and location, browser plug-in types and versions,
   operating system and platform and other technology on the devices you use to access this
   website.
-- **Profile Data** includes your username and password, purchases or orders made by you,
+* **Profile Data** includes your username and password, purchases or orders made by you,
   your interests, preferences, feedback and survey responses.
-- **Usage Data** includes information about how you use our website, events, products and
+* **Usage Data** includes information about how you use our website, events, products and
   services.
-- **Marketing and Communications Data** includes your preferences in receiving marketing
+* **Marketing and Communications Data** includes your preferences in receiving marketing
   from us and our third parties and your communication preferences.
 
 We also collect, use and share **Aggregated Data** such as statistical or demographic data
@@ -187,15 +187,15 @@ We use different methods to collect data from and about you which include:
 We collect your data through the following direction transactions.  This includes personal
 data you provide when you:
 
-- donate online, by text message or completing a giving envelope;
-- are photographed or filmed during one of our events or courses;
-- send us an enquiry email.
-- create an account on our website;
-- register for an event or course;
-- subscribe to our service or publications;
-- request marketing to be sent to you;
-- enter a competition, promotion or survey; or
-- give us some feedback.
+* donate online, by text message or completing a giving envelope;
+* are photographed or filmed during one of our events or courses;
+* send us an enquiry email.
+* create an account on our website;
+* register for an event or course;
+* subscribe to our service or publications;
+* request marketing to be sent to you;
+* enter a competition, promotion or survey; or
+* give us some feedback.
 
 ## Automated technologies or interactions
 
@@ -215,9 +215,9 @@ page [here](https://alpha.org/alpha-international-cookie-policy).
 We will only use your personal data when the law allows us to. Most commonly, we will use
 your personal data in the following circumstances:
 
-- When we need to perform the contract we are about to enter into or have entered into
+* When we need to perform the contract we are about to enter into or have entered into
   with you.
-- When it is necessary for our legitimate interests (or those of the HTBG) and your
+* When it is necessary for our legitimate interests (or those of the HTBG) and your
   interests and fundamental rights do not override those interests.
 
 Generally we do not rely on consent as a legal basis for processing your personal data
@@ -229,19 +229,19 @@ to you or by emailing *[GDPR@alpha.org](mailto:GDPR@alpha.org).*
 \
 Purposes for which we will use your personal data
 
-- manage, administer and promote the charity;
-- administer financial transactions and donations;
-- ask for financial support and non-financial support such as volunteering or prayer
-- manage our fundraising activities and donor communications across HTBG and our partner
+* manage, administer and promote the charity;
+* administer financial transactions and donations;
+* ask for financial support and non-financial support such as volunteering or prayer
+* manage our fundraising activities and donor communications across HTBG and our partner
   National Alpha Offices situated internationally;
-- administer our courses or events;
-- connect you with your local National Alpha Office to host you at Leadership Conference;
-- respond to Alpha enquiries which relates to your region;
-- manage our global database of courses;
-- manage our websites and social media accounts;
-- manage our HR function;
-- prevent and detect crime; and
-- Where we need to comply with a legal or regulatory obligation.
+* administer our courses or events;
+* connect you with your local National Alpha Office to host you at Leadership Conference;
+* respond to Alpha enquiries which relates to your region;
+* manage our global database of courses;
+* manage our websites and social media accounts;
+* manage our HR function;
+* prevent and detect crime; and
+* Where we need to comply with a legal or regulatory obligation.
 
 Note that we may process your personal data for more than one lawful ground depending on
 the specific purpose for which we are using your data. Please
@@ -307,11 +307,11 @@ compliance with the above rules, where this is required or permitted by law.
 We will share some of your personal data with the parties set out below for the purposes
 mentioned in paragraph 4 above.
 
-- Internal Third Parties as set out in the Glossary.
-- Fundraising Partners as set out in the Glossary.
-- National Alpha Office as set out in the Glossary.
-- External Third Parties as set out in the Glossary.
-- Third parties to whom we may choose to sell, transfer, or merge parts of our activities
+* Internal Third Parties as set out in the Glossary.
+* Fundraising Partners as set out in the Glossary.
+* National Alpha Office as set out in the Glossary.
+* External Third Parties as set out in the Glossary.
+* Third parties to whom we may choose to sell, transfer, or merge parts of our activities
   or our assets. Alternatively, we may seek to acquire other charities or merge with them.
   If a change happens, your personal data will be used in the same way as set out in this
   privacy notice.
@@ -331,29 +331,29 @@ Whenever we transfer your personal data out of the EEA, we ensure a similar degr
 protection is afforded to it by ensuring at least one of the following safeguards is
 implemented:
 
-- We will only transfer your personal data to countries that have been deemed to provide
+* We will only transfer your personal data to countries that have been deemed to provide
   an adequate level of protection for personal data by the European Commission. For
   further details, see European Commission: Adequacy of the protection of personal data in
   non-EU countries.
-- Where we use certain service providers, we may use specific contracts approved by the
+* Where we use certain service providers, we may use specific contracts approved by the
   European Commission which give personal data the same protection it has in Europe. For
   further details, see European Commission: Model contracts for the transfer of personal
   data to third countries.
-- Where we use providers based in the US, we check whether the supplier(s) can host the
+* Where we use providers based in the US, we check whether the supplier(s) can host the
   data within the EU. If this is not possible, we ensure Standard Contractual Clauses are
   in place before transferring any data.
-- Please email [GDPR@alpha.org](mailto:GDPR@alpha.org) if you want further information on
+* Please email [GDPR@alpha.org](mailto:GDPR@alpha.org) if you want further information on
   the specific mechanism used by us when transferring your personal data out of the EEA.
 
 ## 7. Data security
 
-- We have put in place appropriate security measures to prevent your personal data from
+* We have put in place appropriate security measures to prevent your personal data from
   being accidentally lost, used or accessed in an unauthorised way, altered or disclosed.
   In addition, we limit access to your personal data to those employees, agents,
   contractors and other third parties who have a business need to know. They will only
   process your personal data on our instructions and they are subject to a duty of
   confidentiality.
-- We have put in place procedures to deal with any suspected personal data breach and will
+* We have put in place procedures to deal with any suspected personal data breach and will
   notify you and any applicable regulator of a breach where we are legally required to do
   so.
 
@@ -361,42 +361,42 @@ implemented:
 
 ## How long will you use my personal data for?
 
-- We will only retain your personal data for as long as necessary to fulfil the purposes
+* We will only retain your personal data for as long as necessary to fulfil the purposes
   we collected it for, including for the purposes of satisfying any legal, accounting, or
   reporting requirements.
-- To determine the appropriate retention period for personal data, we consider the amount,
+* To determine the appropriate retention period for personal data, we consider the amount,
   nature, and sensitivity of the personal data, the potential risk of harm from
   unauthorised use or disclosure of your personal data, the purposes for which we process
   your personal data and whether we can achieve those purposes through other means, and
   the applicable legal requirements.
-- Details of retention periods for different aspects of your personal data are available
+* Details of retention periods for different aspects of your personal data are available
   in our retention policy which you can request from us by
   emailing *[GDPR@alpha.org](mailto:GDPR@alpha.org).*
 
 ## 9. Your legal rights
 
-- Under certain circumstances, you have rights under data protection laws in relation to
+* Under certain circumstances, you have rights under data protection laws in relation to
   your personal data. Please click on the links below to find out more about these rights:
-- - [Request access to your personal data](https://www.alpha.org/privacy-policy/#access)
-  - [Request correction of your personal data](https://www.alpha.org/privacy-policy/#correction)
-  - [Request erasure of your personal data](https://www.alpha.org/privacy-policy/#erasure)
-  - [Object to processing of your personal data](https://www.alpha.org/privacy-policy/#processing)
-  - [Request restriction of processing your personal data](https://www.alpha.org/privacy-policy/#restriction)
-  - [Request transfer of your personal data](https://www.alpha.org/privacy-policy/#transfer)
-  - [Right to withdraw consent](https://www.alpha.org/privacy-policy/#withdraw)
-- If you wish to exercise any of the rights set out above, please
+* * [Request access to your personal data](https://www.alpha.org/privacy-policy/#access)
+  * [Request correction of your personal data](https://www.alpha.org/privacy-policy/#correction)
+  * [Request erasure of your personal data](https://www.alpha.org/privacy-policy/#erasure)
+  * [Object to processing of your personal data](https://www.alpha.org/privacy-policy/#processing)
+  * [Request restriction of processing your personal data](https://www.alpha.org/privacy-policy/#restriction)
+  * [Request transfer of your personal data](https://www.alpha.org/privacy-policy/#transfer)
+  * [Right to withdraw consent](https://www.alpha.org/privacy-policy/#withdraw)
+* If you wish to exercise any of the rights set out above, please
   email [GDPR@alpha.org](mailto:GDPR@alpha.org).
 
 ## No fee usually required
 
-- You will not have to pay a fee to access your personal data (or to exercise any of the
+* You will not have to pay a fee to access your personal data (or to exercise any of the
   other rights). However, we may charge a reasonable fee if your request is clearly
   unfounded, repetitive or excessive. Alternatively, we may refuse to comply with your
   request in these circumstances.
 
 ## What we may need from you
 
-- We may need to request specific information from you to help us confirm your identity
+* We may need to request specific information from you to help us confirm your identity
   and ensure your right to access your personal data (or to exercise any of your other
   rights). This is a security measure to ensure that personal data is not disclosed to any
   person who has no right to receive it. We may also contact you to ask you for further
@@ -404,7 +404,7 @@ implemented:
 
 ## Time limit to respond
 
-- We try to respond to all legitimate requests within one month. Occasionally it may take
+* We try to respond to all legitimate requests within one month. Occasionally it may take
   us longer than a month if your request is particularly complex or you have made a number
   of requests. In this case, we will notify you and keep you updated.
 
@@ -412,7 +412,7 @@ implemented:
 
 ## LAWFUL BASIS
 
-- **Legitimate Interest** means the interest of our charities in conducting and managing
+* **Legitimate Interest** means the interest of our charities in conducting and managing
   our charitable activities to enable us to give you the best church community, events,
   products and services and the best and most secure experience. We make sure we consider
   and balance any potential impact on you (both positive and negative) and your rights
@@ -422,23 +422,23 @@ implemented:
   obtain further information about how we assess our legitimate interests against any
   potential impact on you in respect of specific activities by
   emailing *[GDPR@alpha.org](mailto:GDPR@alpha.org).*
-- **Performance of Contract** means processing your data where it is necessary for the
+* **Performance of Contract** means processing your data where it is necessary for the
   performance of a contract to which you are a party or to take steps at your request
   before entering into such a contract.
-- **Comply with a legal or regulatory obligation** means processing your personal data
+* **Comply with a legal or regulatory obligation** means processing your personal data
   where it is necessary for compliance with a legal or regulatory obligation that we are
   subject to.
 
 ## THIRD PARTIES
 
-**_Internal Third Parties:_**
+***Internal Third Parties:***
 
-- Other charities in the HTBG acting as joint controllers or processors who provide IT and
+* Other charities in the HTBG acting as joint controllers or processors who provide IT and
   system administration services and undertake leadership reporting.
 
 ## Fundraising Partners:
 
-- If you are a major donor to AI or have been identified as a potential major donor and
+* If you are a major donor to AI or have been identified as a potential major donor and
   reside outside of the UK, we may partner with our related charity in the country where
   you reside to coordinate our fundraising activities (i.e.  the National Alpha Office in
   your region – please see below). Both charities understand there is a need to
@@ -449,51 +449,50 @@ implemented:
 
 ## National Alpha Offices:
 
-- The third party National Alpha Office operating in the country or territory where you
+* The third party National Alpha Office operating in the country or territory where you
   live, which may be outside the EU. You can find your NAO by using
   this [link](https://www.alpha.org/about/national-offices/).
 
 ## External Third Parties:
 
-- - Service providers acting as processors based in the UK and Canada who provide IT and
+* * Service providers acting as processors based in the UK and Canada who provide IT and
     system administration services.
-  - Contractors who provide business growth services to help grow Alpha in new regions.
-  - OneSixOne, a creative consulting company who helps us produce Alpha campaigns.
-  - Event management systems including Eventsforce, Eventbrite and Brushfire.
-  - Electronic mailing and survey services such as Mailchimp\*, SurveyMonkey and
+  * Contractors who provide business growth services to help grow Alpha in new regions.
+  * OneSixOne, a creative consulting company who helps us produce Alpha campaigns.
+  * Event management systems including Eventsforce, Eventbrite and Brushfire.
+  * Electronic mailing and survey services such as Mailchimp*, SurveyMonkey and
     Mailerlite.
 
-    - \*We use Mailchimp for our The Bible with Nicky and Pippa Gumbel daily mailouts.
+    * \*We use Mailchimp for Daily Bible From Alpha daily mailouts.
       Please be aware that Mailchimp may use your personal data for their own business
       purposes as stated in Section 3B of their privacy policy. Alpha is not responsible
       for the privacy practices of Mailchimp which may differ from those set forth in this
       privacy policy.
-
-  - CRMs such as Salesforce and Raiser’s Edge.
-  - Retail services including Windsor Print and Wisque.
-  - Professional advisers including lawyers, bankers, auditors, pension advisors and
+  * CRMs such as Salesforce and Raiser’s Edge.
+  * Retail services including Windsor Print and Wisque.
+  * Professional advisers including lawyers, bankers, auditors, pension advisors and
     insurers based in the United Kingdom who provide consultancy, banking, legal,
     insurance and accounting services.
-  - HM Revenue & Customs, regulators and other authorities based in the United Kingdom who
+  * HM Revenue & Customs, regulators and other authorities based in the United Kingdom who
     require reporting of processing activities in certain circumstances.
-  - Vimeo, used to store Alpha’s video assets.
-  - Zoom, who provide an online video conferencing service that we use for meetings,
+  * Vimeo, used to store Alpha’s video assets.
+  * Zoom, who provide an online video conferencing service that we use for meetings,
     courses, events and training.
-  - Cloud based hosting provided by Amazon Web Services.
-  - _External Third Parties Privacy Policies (for online services only):_
-  - Amazon Web Services’ [Privacy Policy](https://aws.amazon.com/privacy/?nc1=f_pr)
-  - Blackbaud’s [Privacy Policy](https://www.blackbaud.co.uk/privacy-policy.aspx) and [Privacy Shield Notice](https://www.blackbaud.co.uk/privacy-shield?_ga=2.259067722.1947319724.1517229711-1314462309.1517229711).
-  - Brushfire’s [Privacy Policy](https://get.brushfire.help/hc/en-us/articles/360011675740-Privacy-Policy) and [Privacy Shield Notice](https://www.privacyshield.gov/participant?id=a2zt0000000TOz8AAG&status=Active).
-  - Eventbrite’s [Privacy Policy](https://www.eventbrite.co.uk/support/articles/en_US/Troubleshooting/eventbrite-privacy-policy?lg=en_GB) and [Privacy Shield Notice](https://www.eventbrite.co.uk/support/articles/en_US/Troubleshooting/eu-us-privacy-shield-notice?lg=en_GB).
-  - Eventsforce’s [Privacy Policy](https://www.eventsforce.com/privacy-policy/).
-  - MailChimp’s [Privacy Policy](https://mailchimp.com/legal/privacy/) and [Shield Notice](https://www.privacyshield.gov/participant?id=a2zt0000000TO6hAAG&status=Active).
-  - Mailerlite’s [Privacy Policy](https://www.mailerlite.com/legal/privacy-policy).
-  - Postmark’s [Privacy Policy](https://wildbit.com/privacy-policy).
-  - Salesforce’s [Privacy Policy](https://www.salesforce.com/uk/company/privacy/) and [Privacy Shield Notice.](https://a.sfdcstatic.com/content/dam/www/ocms-backup/assets/pdf/misc/privacy-shield-notice.pdf)
-  - SurveyMonkey’s [Privacy Policy](https://www.surveymonkey.co.uk/mp/legal/privacy-policy/) and [Privacy Shield Notice](https://www.surveymonkey.co.uk/mp/legal/privacy-policy/#pp-section-10).
-  - Twilio’s [Privacy Policy](https://www.twilio.com/legal/privacy).
-  - Vimeo’s [Privacy Policy](https://vimeo.com/privacy).
-  - Zoom’s [Privacy Policy](https://zoom.us/privacy) and [Privacy Shield Notice.](https://www.privacyshield.gov/participant?id=a2zt0000000TNkCAAW&status=Active)
+  * Cloud based hosting provided by Amazon Web Services.
+  * *External Third Parties Privacy Policies (for online services only):*
+  * Amazon Web Services’ [Privacy Policy](https://aws.amazon.com/privacy/?nc1=f_pr)
+  * Blackbaud’s [Privacy Policy](https://www.blackbaud.co.uk/privacy-policy.aspx) and [Privacy Shield Notice](https://www.blackbaud.co.uk/privacy-shield?_ga=2.259067722.1947319724.1517229711-1314462309.1517229711).
+  * Brushfire’s [Privacy Policy](https://get.brushfire.help/hc/en-us/articles/360011675740-Privacy-Policy) and [Privacy Shield Notice](https://www.privacyshield.gov/participant?id=a2zt0000000TOz8AAG&status=Active).
+  * Eventbrite’s [Privacy Policy](https://www.eventbrite.co.uk/support/articles/en_US/Troubleshooting/eventbrite-privacy-policy?lg=en_GB) and [Privacy Shield Notice](https://www.eventbrite.co.uk/support/articles/en_US/Troubleshooting/eu-us-privacy-shield-notice?lg=en_GB).
+  * Eventsforce’s [Privacy Policy](https://www.eventsforce.com/privacy-policy/).
+  * MailChimp’s [Privacy Policy](https://mailchimp.com/legal/privacy/) and [Shield Notice](https://www.privacyshield.gov/participant?id=a2zt0000000TO6hAAG&status=Active).
+  * Mailerlite’s [Privacy Policy](https://www.mailerlite.com/legal/privacy-policy).
+  * Postmark’s [Privacy Policy](https://wildbit.com/privacy-policy).
+  * Salesforce’s [Privacy Policy](https://www.salesforce.com/uk/company/privacy/) and [Privacy Shield Notice.](https://a.sfdcstatic.com/content/dam/www/ocms-backup/assets/pdf/misc/privacy-shield-notice.pdf)
+  * SurveyMonkey’s [Privacy Policy](https://www.surveymonkey.co.uk/mp/legal/privacy-policy/) and [Privacy Shield Notice](https://www.surveymonkey.co.uk/mp/legal/privacy-policy/#pp-section-10).
+  * Twilio’s [Privacy Policy](https://www.twilio.com/legal/privacy).
+  * Vimeo’s [Privacy Policy](https://vimeo.com/privacy).
+  * Zoom’s [Privacy Policy](https://zoom.us/privacy) and [Privacy Shield Notice.](https://www.privacyshield.gov/participant?id=a2zt0000000TNkCAAW&status=Active)
 
 ## YOUR LEGAL RIGHTS
 
