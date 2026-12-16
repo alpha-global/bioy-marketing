@@ -55,7 +55,7 @@ export const bibleSocietyCitation = {
 } as const;
 
 export const appStores = {
-	ios: 'https://apps.apple.com/app/id504133402',
+	ios: 'https://apps.apple.com/app/apple-store/id504133402?pt=344868&ct=homepage&mt=8',
 	android: 'https://play.google.com/store/apps/details?id=com.multipie.bibleinoneyear',
 } as const;
 
