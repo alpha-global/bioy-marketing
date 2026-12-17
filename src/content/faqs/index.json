@@ -261,6 +261,18 @@
     "heading": "Frequently asked",
     "faqsItems": [
       {
+        "title": "How do I change which day is being shown in 'Keep Reading'?",
+        "category": "App",
+        "shortAnswer": "-  Tap Me (the smiley face in the bottom right-hand corner).\n-  Open My plans.\n-  Select the plan you were reading before the brand update (Classic, -Express or Youth).\n-  Scroll down through the list of days and tap the day you’d like to read.\n",
+        "detailedAnswer": "Your homepage currently directs you to the first day you haven’t marked as completed in a plan. This means that even if you’ve been reading faithfully throughout the year, an earlier day that wasn’t recorded as completed may be appearing on your homepage.\n\nIt doesn’t necessarily mean you’ve lost your reading progress.\n\nWe realise this isn’t always the day you want to be reading from, and we’re working on improving this, including making it easier to navigate between days.\n\nIn the meantime, you can access any day of your Bible in One Year plan by following these steps:\n\n-  Tap Me (the smiley face in the bottom right-hand corner).\n-  Open My plans.\n-  Select the plan you were reading before the update (Classic, -      Express or Youth).\n-  Scroll down through the list of days and tap the day you’d like to read.\n\nIf you’re following the calendar year, you can also find today’s reading on our website at bible.alpha.org."
+      },
+      {
+        "shortAnswer": "You can download your readings for offline listening via the 'Me' section and scrolling to the day of the plan you wish to listen to offline.",
+        "title": "How do I download readings for offline listening?",
+        "category": "Audio",
+        "detailedAnswer": "You can download your readings for offline listening.\n\nWhile connected to the internet, please follow these steps:\n\n- Tap Me (the smiley face in the bottom right-hand corner of the app).\n- Open My plans and select your reading plan.\n- Scroll to the day you’d like to download.\n- Tap the three dots (…) next to that day and select Download.\n- Keep the app open until you see Downloaded.\n\nYou can repeat these steps for as many days as you’d like to download in advance.\n\nOnce downloaded, simply open the day and press play as usual, even when you’re offline."
+      },
+      {
         "title": "What is the structure of 365 plan content?",
         "category": "Content",
         "shortAnswer": "Each day of a 365-day plan brings together readings from Psalms or Proverbs, the New Testament and the Old Testament, with commentary and prayer reflections from Nicky Gumbel and a short reflection from Pippa.\n\nThemed plans draw on this content to explore specific topics in shorter reading plans.",
@@ -291,16 +303,10 @@
         "detailedAnswer": "The NIV audio is provided by Hodder & Stoughton and features David Suchet.  Nicky and Pippa Gumbel narrate the Classic 365, Express 365 and Youth 365 plans. The Youth edition also features  Toby Stokes, a member of Alpha Global’s Creative team. Our themed plans are narrated by Nicky Gumbel."
       },
       {
-        "shortAnswer": "You can download your readings for offline listening via the 'Me' section and scrolling to the day of the plan you wish to listen to offline.",
-        "title": "How do I download readings for offline listening?",
-        "category": "Audio",
-        "detailedAnswer": "You can download your readings for offline listening.\n\nWhile connected to the internet, please follow these steps:\n\n- Tap Me (the smiley face in the bottom right-hand corner of the app).\n- Open My plans and select your reading plan.\n- Scroll to the day you’d like to download.\n- Tap the three dots (…) next to that day and select Download.\n- Keep the app open until you see Downloaded.\n\nYou can repeat these steps for as many days as you’d like to download in advance.\n\nOnce downloaded, simply open the day and press play as usual, even when you’re offline."
-      },
-      {
-        "title": "How do I change which day is being shown in 'Keep Reading'?",
+        "title": "Why can't I log into my account?",
         "category": "App",
-        "shortAnswer": "-  Tap Me (the smiley face in the bottom right-hand corner).\n-  Open My plans.\n-  Select the plan you were reading before the brand update (Classic, -Express or Youth).\n-  Scroll down through the list of days and tap the day you’d like to read.\n",
-        "detailedAnswer": "Your homepage currently directs you to the first day you haven’t marked as completed in a plan. This means that even if you’ve been reading faithfully throughout the year, an earlier day that wasn’t recorded as completed may be appearing on your homepage.\n\nIt doesn’t necessarily mean you’ve lost your reading progress.\n\nWe realise this isn’t always the day you want to be reading from, and we’re working on improving this, including making it easier to navigate between days.\n\nIn the meantime, you can access any day of your Bible in One Year plan by following these steps:\n\n-  Tap Me (the smiley face in the bottom right-hand corner).\n-  Open My plans.\n-  Select the plan you were reading before the update (Classic, -      Express or Youth).\n-  Scroll down through the list of days and tap the day you’d like to read.\n\nIf you’re following the calendar year, you can also find today’s reading on our website at bible.alpha.org."
+        "shortAnswer": "17th Dec: This is a live issue that we are working to fix. Please see below for some steps you can try.",
+        "detailedAnswer": "We’re aware that some people are experiencing issues logging in or creating an account, and our team is investigating this as a priority.\n\nIf you previously signed in using Google, Apple or an email address and password, please try using the same sign-in method as before.\n\nIf you’ve requested a password reset or verification email, please also check your junk or spam folder.\n\nIn the meantime, please avoid deleting and reinstalling the app, as this may affect reading progress stored on your device.\n\nIf you’re able to access the app without logging in, you can continue reading by following these steps:\n\n-  Tap Me (the smiley face in the bottom right-hand corner).\n-  Open My plans and select your previous reading plan.\n-  Scroll down and tap the day you’d like to read.\n-  If your plan isn’t showing under My plans, you can also find it through the Plans tab.\n\nYou may notice that your homepage is showing an earlier reading. This likely means the app hasn’t recorded that you’ve read this day and is suggesting you read this next. It doesn’t mean the rest of your progress has been lost."
       }
     ],
     "eyebrow": "Support",
