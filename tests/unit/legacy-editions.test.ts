@@ -6,7 +6,7 @@ describe('legacyEditionRedirects', () => {
 	const redirects = legacyEditionRedirects();
 
 	it('sends an Express day to the same day in Classic, same language', () => {
-		expect(redirects['/ar/express/337']).toBe('/ar/classic/337');
+		expect(redirects['/ar/express/337']).toBe('/ar/classic/337/');
 	});
 
 	it('sends an edition landing page to the Classic landing page', () => {
@@ -15,8 +15,8 @@ describe('legacyEditionRedirects', () => {
 
 	it('covers day 1 and day 366 in every language', () => {
 		for (const locale of locales) {
-			expect(redirects[`/${locale}/youth/1`]).toBe(`/${locale}/classic/1`);
-			expect(redirects[`/${locale}/express/366`]).toBe(`/${locale}/classic/366`);
+			expect(redirects[`/${locale}/youth/1`]).toBe(`/${locale}/classic/1/`);
+			expect(redirects[`/${locale}/express/366`]).toBe(`/${locale}/classic/366/`);
 		}
 	});
 

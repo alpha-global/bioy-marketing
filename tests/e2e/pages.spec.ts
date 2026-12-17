@@ -39,8 +39,9 @@ test.describe('links', () => {
 		}
 		const broken: string[] = [];
 		for (const link of links) {
-			const response = await request.get(link);
-			if (response.status() >= 400) broken.push(`${response.status()} ${link}`);
+			// Each link is the page's preferred address, so it answers directly rather than through a redirect.
+			const response = await request.get(link, { maxRedirects: 0 });
+			if (response.status() !== 200) broken.push(`${response.status()} ${link}`);
 		}
 		expect(broken).toEqual([]);
 		expect(links.size).toBeGreaterThan(20);
@@ -56,7 +57,7 @@ test.describe('devotions', () => {
 				const built = existsSync(`build/${locale}/${edition}/${today}/index.html`);
 				test.skip(!built, `The content API has no ${edition} day ${today} in ${locale}`);
 
-				const response = await page.goto(`/${locale}/${edition}/${today}`);
+				const response = await page.goto(`/${locale}/${edition}/${today}/`);
 				expect(response?.status()).toBe(200);
 				const title = (await page.locator('h1').first().textContent())?.trim();
 				expect(title).toBeTruthy();
@@ -64,7 +65,7 @@ test.describe('devotions', () => {
 				await expect(page.locator('html')).toHaveAttribute('lang', locale);
 				await expect(page.locator('html')).toHaveAttribute('dir', locale === 'ar' ? 'rtl' : 'ltr');
 				await expect(page.locator('#introduction')).toBeVisible();
-				await expect(page.locator(`a[href="/${locale}/${edition}/${today - 1}"]`).first()).toBeAttached();
+				await expect(page.locator(`a[href="/${locale}/${edition}/${today - 1}/"]`).first()).toBeAttached();
 			});
 		}
 	}

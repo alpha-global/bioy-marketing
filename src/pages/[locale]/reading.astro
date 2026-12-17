@@ -14,7 +14,7 @@ const own = localized(labels?.data, locale) ?? {};
 const heading = own.todaysReading || labels?.data.en?.todaysReading || 'Today’s reading';
 
 const dayLocale = await readingLocale(locale);
-const fallbackHref = `/${dayLocale}/classic/${dayOfYear()}`;
+const fallbackHref = `/${dayLocale}/classic/${dayOfYear()}/`;
 ---
 
 <Layout title={heading} locale={locale}>
@@ -28,6 +28,6 @@ const fallbackHref = `/${dayLocale}/classic/${dayOfYear()}`;
 	<script is:inline define:vars={{ dayLocale }}>
 		const now = new Date();
 		const day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
-		location.replace(`/${dayLocale}/classic/${day}`);
+		location.replace(`/${dayLocale}/classic/${day}/`);
 	</script>
 </Layout>

@@ -25,18 +25,41 @@ export function localeFromPath(pathname: string): Locale {
 	return first && isLocale(first) ? first : 'en';
 }
 
+/**
+ * The one address form for a page on the site: the folder with a trailing slash (`/en/classic/349/`).
+ * Cloud Storage serves `index.html` at that address directly; without the slash it redirects to `…/index.html`,
+ * which gives search engines a second copy of the page. Links to files (`/icons.svg`) and other sites are left alone.
+ */
+export function pagePath(href: string): string {
+	if (!href.startsWith('/') || href.startsWith('//')) return href;
+	const [, path = '', rest = ''] = href.match(/^([^?#]*)(.*)$/s) ?? [];
+	if (path.endsWith('/') || /\.[a-z0-9]+$/i.test(path)) return href;
+	return `${path}/${rest}`;
+}
+
+const site = 'https://bible.alpha.org';
+
+/**
+ * A link typed into CMS or Studio text, in whatever form it points at this site (`/en/donate`,
+ * `https://bible.alpha.org/en/plans/index.html`), as the page's one address. Other links are left alone.
+ */
+export function siteHref(href: string): string {
+	const local = href.startsWith(`${site}/`) || href === site ? href.slice(site.length) || '/' : href;
+	if (!local.startsWith('/') || local.startsWith('//')) return href;
+	return pagePath(local.replace(/\/index\.html(?=$|[?#])/, '/'));
+}
+
 export function localeHref(locale: Locale, href: string): string {
 	if (!href.startsWith('/') || href.startsWith('//')) return href;
 	if (href === '/') return `/${locale}/`;
-	return `/${locale}${href}`;
+	return pagePath(`/${locale}${href}`);
 }
 
 export function swapLocale(pathname: string, next: Locale): string {
 	const parts = pathname.split('/').filter(Boolean);
 	if (parts.length > 0 && isLocale(parts[0])) {
 		parts[0] = next;
-		const suffix = pathname.endsWith('/') ? '/' : '';
-		return `/${parts.join('/')}${suffix}`;
+		return pagePath(`/${parts.join('/')}`);
 	}
 	return `/${next}/`;
 }

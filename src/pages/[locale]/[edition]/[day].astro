@@ -65,7 +65,7 @@ const playerLabels = {
 };
 
 const title = bundle.title?.trim() || `${label('day', 'Day')} ${number}`;
-const dayHref = (day: number) => `/${locale}/${edition}/${day}`;
+const dayHref = (day: number) => `/${locale}/${edition}/${day}/`;
 const previousHref = number > 1 ? dayHref(number - 1) : undefined;
 const nextHref = number < Math.min(dayOfYear(), daysInYear(new Date().getFullYear())) ? dayHref(number + 1) : undefined;
 

@@ -60,7 +60,7 @@ const previousLabel = 'Previous';
 const nextLabel = 'Next';
 
 const { title, number } = chapter;
-const chapterHref = (n: number) => `/${locale}/plans/${plan.slug}/${n}`;
+const chapterHref = (n: number) => `/${locale}/plans/${plan.slug}/${n}/`;
 const previousHref = number > 1 ? chapterHref(number - 1) : undefined;
 const nextHref = number < total ? chapterHref(number + 1) : undefined;
 

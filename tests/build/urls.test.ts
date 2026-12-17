@@ -91,7 +91,7 @@ describe('sitemap.xml and robots.txt', () => {
 		for (const loc of locs) {
 			const url = new URL(loc);
 			expect(url.origin).toBe('https://bible.alpha.org');
-			if (/^\/[a-z]{2}\/classic\/\d+$/.test(url.pathname)) continue;
+			if (/^\/[a-z]{2}\/classic\/\d+\/$/.test(url.pathname)) continue;
 			expect(builtFile(url.pathname), `${loc} is in the sitemap but not built`).toBeDefined();
 		}
 	});
@@ -106,7 +106,7 @@ describe('sitemap.xml and robots.txt', () => {
 
 	it('has every language home page and devotion days', () => {
 		for (const locale of Object.values(editionLocales).flat()) expect(locs).toContain(`https://bible.alpha.org/${locale}/`);
-		expect(locs).toContain('https://bible.alpha.org/en/classic/1');
+		expect(locs).toContain('https://bible.alpha.org/en/classic/1/');
 	});
 
 	it('points robots.txt at the sitemap', () => {

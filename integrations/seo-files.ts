@@ -65,7 +65,7 @@ async function devotionUrls(): Promise<string[]> {
 						const devotions = await fetchDevotionRange(edition, locale, 1, 366);
 						return devotions
 							.filter((devotion) => leap || devotion.number <= 365)
-							.map((devotion) => `/${locale}/${edition}/${calendarDay(devotion.number, leap)}`);
+							.map((devotion) => `/${locale}/${edition}/${calendarDay(devotion.number, leap)}/`);
 					} catch (error) {
 						console.warn(`[seo-files] left ${edition} days in ${locale} out of the sitemap: ${String(error)}`);
 						return [];
