@@ -1592,9 +1592,16 @@ collections:
       editor: { "preview": false },
       fields:
         [
-          { label: "Page Title", name: "title", widget: "string", i18n: true },
-          { label: "Locale", name: "locale", widget: "string", i18n: true },
-          { label: "Page Body", name: "body", widget: "markdown", i18n: true },
+          { label: "Page Title", name: "title", widget: "string", i18n: true, required: true },
+          {
+            label: "Locale",
+            name: "locale",
+            widget: "string",
+            i18n: true,
+            required: true,
+            hint: "The language code of this translation, e.g. en, id, vi.",
+          },
+          { label: "Page Body", name: "body", widget: "markdown", i18n: true, required: true },
         ],
     },
     {

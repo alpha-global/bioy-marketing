@@ -12,5 +12,37 @@
 	</head>
 	<body>
 		<script is:inline src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+		<script is:inline>
+			// Decap checks required fields only in the locales open in the editor,
+			// yet it writes a file for every locale, empty when nobody filled it in.
+			// The legal schema in src/content.config.ts rejects those files and the
+			// build fails, so refuse to save a Minor Page until every locale is complete.
+			// Keep LOCALES in step with i18n.locales in public/admin/config.yml.
+			const LOCALES = ['en', 'ar', 'de', 'es', 'fr', 'hi', 'id', 'it', 'th', 'vi', 'zh'];
+			const DEFAULT_LOCALE = 'en';
+			const REQUIRED = { title: 'Page Title', locale: 'Locale', body: 'Page Body' };
+
+			CMS.registerEventListener({
+				name: 'preSave',
+				handler: ({ entry }) => {
+					if (entry.get('collection') !== 'pages') return;
+
+					const gaps = LOCALES.flatMap((locale) => {
+						const data =
+							locale === DEFAULT_LOCALE ? entry.get('data') : entry.getIn(['i18n', locale, 'data']);
+						const missing = Object.keys(REQUIRED)
+							.filter((name) => !String(data?.get(name) ?? '').trim())
+							.map((name) => REQUIRED[name]);
+						return missing.length ? [`${locale.toUpperCase()} (${missing.join(', ')})`] : [];
+					});
+
+					if (gaps.length) {
+						throw new Error(
+							`Every language needs a Page Title, Locale and Page Body before publishing. Missing: ${gaps.join('; ')}`,
+						);
+					}
+				},
+			});
+		</script>
 	</body>
 </html>
