@@ -7,6 +7,7 @@ import Plans from '../../components/home/Plans.astro';
 import StartToday from '../../components/home/StartToday.astro';
 import VideoBand from '../../components/home/VideoBand.astro';
 import { localePaths, localized, type Locale } from '../../data/locales';
+import { navigationLabels } from '../../data/navigation';
 import Layout from '../../layouts/Layout.astro';
 
 export function getStaticPaths() {
@@ -25,6 +26,15 @@ const impact = copy?.impact ?? english?.impact;
 const video = copy?.video ?? english?.video;
 const plans = copy?.plans ?? english?.plans;
 const download = copy?.download ?? english?.download;
+const videoLabel = (key: 'playLabel' | 'pauseLabel' | 'muteLabel' | 'unmuteLabel', fallback: string) =>
+	copy?.video?.[key]?.trim() || english?.video?.[key]?.trim() || fallback;
+const videoLabels = {
+	play: videoLabel('playLabel', 'Play video'),
+	pause: videoLabel('pauseLabel', 'Pause video'),
+	mute: videoLabel('muteLabel', 'Mute video'),
+	unmute: videoLabel('unmuteLabel', 'Unmute video'),
+};
+const { home: title } = await navigationLabels(locale);
 
 if (!hero?.title || !hero.italic || !hero.cta || !hero.imageAlt) throw new Error('Missing hero copy');
 if (!start?.eyebrow || !start.heading || !start.italic || !start.cta) throw new Error('Missing start copy');
@@ -54,7 +64,7 @@ const cards = (plans.cards ?? []).flatMap((card) => {
 });
 ---
 
-<Layout title="Home" overlay>
+<Layout title={title} overlay>
 	<Hero title={hero.title} italic={hero.italic} cta={hero.cta} imageAlt={hero.imageAlt} />
 	<StartToday
 		eyebrow={start.eyebrow}
@@ -80,7 +90,7 @@ const cards = (plans.cards ?? []).flatMap((card) => {
 		languagesLabel={impact.languagesLabel ?? ''}
 		photoAlt={impact.photoAlt ?? ''}
 	/>
-	<VideoBand url={video.url} alt={video.alt} />
+	<VideoBand url={video.url} alt={video.alt} labels={videoLabels} />
 	<Plans
 		eyebrow={plans.eyebrow}
 		heading={plans.heading}

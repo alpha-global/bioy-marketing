@@ -1,5 +1,6 @@
 ---
 import { editionLanguages } from '../data/devotions';
+import { navigationLabels } from '../data/navigation';
 import { languages, localeFromPath, swapLocale, type Locale } from '../data/locales';
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
 const { tone = 'default', compact = false, locale: localeProp } = Astro.props;
 const pathname = Astro.url.pathname;
 const locale = localeProp ?? localeFromPath(pathname);
+const labels = await navigationLabels(locale);
 
 const dayLocales = /^\/[a-z]{2}\/classic\/\d+\/?$/.test(pathname) ? (await editionLanguages('classic')).live : undefined;
 
@@ -28,7 +30,7 @@ function hrefFor(next: Locale) {
 			compact && 'min-h-11 header-snug:px-3.5 header-tight:px-2.5',
 		]}
 	>
-		<span class="sr-only">Language: </span>{locale}
+		<span class="sr-only">{labels.language} </span>{locale}
 	</summary>
 	<ul
 		class:list={[

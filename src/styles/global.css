@@ -145,6 +145,19 @@ html[lang='ar'] span[class*='font-instrument'] {
 	font-style: normal !important;
 }
 
+/* Text not yet translated falls back to English; with dir="auto" it reads left to right, so give it the Latin faces. */
+html[lang='ar'] [dir='auto']:dir(ltr) {
+	font-family: var(--font-jakarta-src), sans-serif;
+}
+html[lang='ar'] :is(h1, h2, h3, h4, h5, h6)[dir='auto']:dir(ltr),
+html[lang='ar'] :is(h1, h2, h3, h4, h5, h6) [dir='auto']:dir(ltr) {
+	font-family: var(--font-oswald-src), sans-serif;
+	line-height: 1.1 !important;
+}
+html[lang='ar'] span[class*='font-instrument'][dir='auto']:dir(ltr) {
+	font-family: var(--font-instrument-src), serif;
+}
+
 body {
 	background-color: var(--color-neutral);
 	color: var(--color-dark-gray);

@@ -33,6 +33,10 @@ const englishLabels = {
 	close: 'Close',
 	privacy: 'Privacy Policy',
 	terms: 'Terms and Conditions',
+	homeLink: 'Bible Daily From Alpha, home',
+	primaryNav: 'Primary',
+	mobileNav: 'Mobile',
+	language: 'Language:',
 };
 
 export type NavigationLabels = typeof englishLabels;

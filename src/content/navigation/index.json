@@ -45,7 +45,11 @@
     "menu": "Menu",
     "close": "Close",
     "privacy": "Privacy Policy",
-    "terms": "Terms and Conditions"
+    "terms": "Terms and Conditions",
+    "homeLink": "Bible Daily From Alpha, home",
+    "primaryNav": "Primary",
+    "mobileNav": "Mobile",
+    "language": "Language:"
   },
   "it": {
     "about": "Chi siamo",
