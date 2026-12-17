@@ -313,6 +313,12 @@
         "category": "App",
         "shortAnswer": "Your homepage currently directs you to the first day you haven’t marked as completed in a plan. Your progress isn't necessarily lost, but the Keep Reading section may not be showing what you want it to be showing.",
         "detailedAnswer": "Your homepage currently directs you to the first day you haven’t marked as completed in a plan. This means that even if you’ve been reading faithfully throughout the year, an earlier day that wasn’t recorded as completed may be appearing on your homepage.\n\nIt doesn’t necessarily mean you’ve lost your reading progress.\n\nWe realise this isn’t always the day you want to be reading from, and we’re working on improving this, including making it easier to navigate between days.\n\nIn the meantime, you can access any day of your Bible in One Year plan by following these steps:\n\n-  Tap 'Me' (the smiley face in the bottom right-hand corner).\nOpen My plans.\n-  Select the plan you were reading before the update (Classic, Express or Youth).\n-  Scroll down through the list of days and tap the day you’d like to read."
+      },
+      {
+        "title": "How do I switch between Classic-365 and Express-365 on the app?",
+        "category": "App",
+        "detailedAnswer": "We know that many of you enjoy having the flexibility to switch between the Classic and Express editions depending on how much time you have each day.\n\nBoth editions are still available in the new app, although they now appear as separate reading plans.\n\nTo access either edition, please follow these steps:\n\n-  Tap Plans at the bottom of the app.\n-  Select the Classic or Express Bible Daily from Alpha plan.\n-  Scroll to the day you’d like to read or listen to and tap on it.\n\nOnce you’ve started a plan, the next day’s reading will appear on the app homepage, and you can access the full list of the plan’s devotions by tapping Me (the smiley face in the bottom right-hand corner of the app) and selecting My plans.\n\nPlease be aware that each plan now keeps track of your reading progress separately. This means that completing a day in Classic won’t automatically mark it as completed in Express, or vice versa. You can still select the same day in either edition whenever you wish.\n",
+        "shortAnswer": "These two plans are now tracked separately but you can still access them both."
       }
     ],
     "eyebrow": "Support",
