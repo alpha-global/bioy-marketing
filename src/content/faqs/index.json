@@ -641,14 +641,14 @@
       {
         "title": "Puis-je changer de jour ?",
         "category": "Content",
-        "shortAnswer": "Si vous voulez changer la date que vous avez choisie pour démarrer le plan de lecture de la Bible en 1 an, vous pouvez glisser vers la droite depuis le côté gauche de l'écran de votre téléphone/tablette et sélectionner une date différente dans la liste.",
-        "detailedAnswer": "Si vous voulez changer la date que vous avez choisie pour démarrer le plan de lecture de la Bible en 1 an, vous pouvez glisser vers la droite depuis le côté gauche de l'écran de votre téléphone/tablette et sélectionner une date différente dans la liste."
+        "shortAnswer": "Si vous voulez changer la date que vous avez choisie pour démarrer le plan de lecture de Bible Daily from Alpha, vous pouvez glisser vers la droite depuis le côté gauche de l'écran de votre téléphone/tablette et sélectionner une date différente dans la liste.",
+        "detailedAnswer": "Si vous voulez changer la date que vous avez choisie pour démarrer le plan de lecture de Bible Daily from Alpha, vous pouvez glisser vers la droite depuis le côté gauche de l'écran de votre téléphone/tablette et sélectionner une date différente dans la liste."
       },
       {
         "title": "Que signifient les symboles dans ma liste ?",
         "category": "App",
         "shortAnswer": "Vous pouvez voir jusqu'à quatre symboles dans la liste.\n\nUne 'coche' rouge dans un cercle : la lecture des commentaires a été marquée comme terminée. \nIcône de livre : les barres grises à côté deviennent rouges pour vous donner une indication de la progression de votre lecture. \nIcône de haut-parleur : l'audio du jour a été téléchargé. \nIcône de diffusion : l'audio de la journée sera diffusé en streaming par Wi-Fi ou données cellulaires.",
-        "detailedAnswer": "Il y a jusqu'à quatre symboles que vous pouvez voir sur la liste et qui vous aident à comprendre vos progrès dans le plan de lecture de la Bible en 1an, ainsi que ce que fait votre appareil.\n\nUne 'coche' rouge dans un cercle : la lecture des commentaires a été marquée comme terminée. Cette coche apparaît lorsque vous avez fait défiler tout le texte ou écouté l'intégralité de l'enregistrement audio.\n\nIcône de livre : les barres grises à côté deviennent rouges pour vous donner une indication de la progression de votre lecture.\n\nIcône de haut-parleur : l'audio du jour a été téléchargé. Cela s'accompagne souvent du nombre de minutes de contenu audio qu'il vous reste à écouter ce jour-là, ou de la \"coche\" de fin rouge.\n\nIcône de diffusion : l'audio de la journée sera diffusé en streaming par Wi-Fi ou données cellulaires. Si vous êtes susceptible de vouloir continuer à écouter dans des zones à faible signal ou sans Internet, veuillez envisager d'utiliser les paramètres de téléchargement automatique dans le menu Paramètres, ou téléchargez l'audio d'une seule journée de la liste, en appuyant dessus et en faisant glisser vers la droite. Vous trouverez ainsi les icônes de téléchargement/corbeille et les icônes de rembobinage/coche."
+        "detailedAnswer": "Il y a jusqu'à quatre symboles que vous pouvez voir sur la liste et qui vous aident à comprendre vos progrès dans le plan de lecture de Bible Daily from Alpha, ainsi que ce que fait votre appareil.\n\nUne 'coche' rouge dans un cercle : la lecture des commentaires a été marquée comme terminée. Cette coche apparaît lorsque vous avez fait défiler tout le texte ou écouté l'intégralité de l'enregistrement audio.\n\nIcône de livre : les barres grises à côté deviennent rouges pour vous donner une indication de la progression de votre lecture.\n\nIcône de haut-parleur : l'audio du jour a été téléchargé. Cela s'accompagne souvent du nombre de minutes de contenu audio qu'il vous reste à écouter ce jour-là, ou de la \"coche\" de fin rouge.\n\nIcône de diffusion : l'audio de la journée sera diffusé en streaming par Wi-Fi ou données cellulaires. Si vous êtes susceptible de vouloir continuer à écouter dans des zones à faible signal ou sans Internet, veuillez envisager d'utiliser les paramètres de téléchargement automatique dans le menu Paramètres, ou téléchargez l'audio d'une seule journée de la liste, en appuyant dessus et en faisant glisser vers la droite. Vous trouverez ainsi les icônes de téléchargement/corbeille et les icônes de rembobinage/coche."
       },
       {
         "title": "Puis-je ajuster le nombre de jours d'audio stocké sur mon appareil ?",
@@ -669,16 +669,16 @@
         "detailedAnswer": "Chaque jour se compose de trois textes de différentes parties de la Bible, ainsi que des commentaires, réflexions et prières de Nicky Gumbel. La journée commence par une introduction, présentant le thème de la journée. Ceci est suivi d'un passage de sagesse (Psaume ou Proverbe) et d'un commentaire sur ce passage, d'une partie du Nouveau Testament et ensuite d'un commentaire à ce sujet, puis une partie de l'Ancien Testament et d'un commentaire à ce sujet. La lecture se termine par une pensée de Pippa Gumbel.\n\nDans la version \"Express\", les textes sont plus courts et ne font référence qu'à de petits passages ou à quelques versets. Les éditions \"Express et Jeunesse\" contiennent toutes deux un verset du jour et une pensée du jour. L'édition \"Jeunesse\" propose également une Action du jour."
       },
       {
-        "title": "Quelles traductions de la Bible sont utilisées dans la Bible en 1 an ? ",
+        "title": "Quelles traductions de la Bible sont utilisées dans Bible Daily from Alpha ? ",
         "category": "Content",
-        "shortAnswer": "La Bible en 1 an utilise la version Parole de Vie © de la Société biblique française – Bibli’O, 2000. Les commentaires citent parfois d'autres traductions, alors mentionnées entre parenthèses dans le corps du texte.",
-        "detailedAnswer": "La Bible en 1 an utilise la version \"Parole de Vie\" © de la Société biblique française – Bibli’O, 2000. Les commentaires citent parfois d'autres traductions, alors mentionnées entre parenthèses dans le corps du texte.\n\nN.B. : le commentaire original, en anglais, utilise la \"New International Version\" (NIVUK), avec quelques références à la traduction \"The Message\" d'Eugene Peterson."
+        "shortAnswer": "Bible Daily from Alpha utilise la version Parole de Vie © de la Société biblique française – Bibli’O, 2000. Les commentaires citent parfois d'autres traductions, alors mentionnées entre parenthèses dans le corps du texte.",
+        "detailedAnswer": "Bible Daily from Alpha utilise la version \"Parole de Vie\" © de la Société biblique française – Bibli’O, 2000. Les commentaires citent parfois d'autres traductions, alors mentionnées entre parenthèses dans le corps du texte.\n\nN.B. : le commentaire original, en anglais, utilise la \"New International Version\" (NIVUK), avec quelques références à la traduction \"The Message\" d'Eugene Peterson."
       },
       {
         "title": "Comment puis-je changer d'édition ?",
         "category": "Content",
-        "shortAnswer": "Si vous souhaitez passer à une autre édition de la Bible en 1 an, vous pouvez la trouver dans le menu Paramètres.",
-        "detailedAnswer": "Si vous souhaitez passer à une autre édition de la Bible en 1 an, vous pouvez la trouver dans le menu Paramètres.\n\nRemarque : les autres éditions ne sont disponibles qu'en anglais, vous devez donc définir l'anglais comme langue de contenu avant de pouvoir modifier votre édition. Appuyez sur Édition et sélectionnez Classique, Express ou Jeunesse, tout le contenu que vous avez déjà lu sera à nouveau téléchargé dans ce nouveau format d'édition et votre progression tout au long de l'année sera enregistrée."
+        "shortAnswer": "Si vous souhaitez passer à une autre édition de Bible Daily from Alpha, vous pouvez la trouver dans le menu Paramètres.",
+        "detailedAnswer": "Si vous souhaitez passer à une autre édition de Bible Daily from Alpha, vous pouvez la trouver dans le menu Paramètres.\n\nRemarque : les autres éditions ne sont disponibles qu'en anglais, vous devez donc définir l'anglais comme langue de contenu avant de pouvoir modifier votre édition. Appuyez sur Édition et sélectionnez Classique, Express ou Jeunesse, tout le contenu que vous avez déjà lu sera à nouveau téléchargé dans ce nouveau format d'édition et votre progression tout au long de l'année sera enregistrée."
       },
       {
         "title": "Je n'arrive pas à lire l'audio, que dois-je faire ?",
@@ -725,50 +725,50 @@
       {
         "title": "Comment puis-je passer d'une section à l'autre de l'audio ?",
         "category": "Audio",
-        "shortAnswer": "Pour les éditions Classique et Express de la Bible en 1 an, la fonction de saut du lecteur audio parcourt chaque section de l'audio.",
-        "detailedAnswer": "Pour les éditions Classique et Express de la Bible en 1 an, la fonction de saut du lecteur audio parcourt chaque section de l'audio dans cet ordre :\n\nIntroduction, texte biblique des Proverbes/Psaumes, commentaire des Proverbes/Psaumes, texte biblique du Nouveau Testament, commentaire du Nouveau Testament, texte biblique de l'Ancien Testament, commentaire de l'Ancien Testament et l'ajout de Pippa. De plus, il existe une option pour sauter 15 secondes en avant ou en arrière dans l'audio. Si vous n'avez pas la possibilité de sauter 15 secondes, veuillez télécharger la dernière version de votre application pour cette fonctionnalité.\n\nIl n'y a actuellement aucune option pour sauter les sections de l'édition Jeunesse."
+        "shortAnswer": "Pour les éditions Classique et Express de Bible Daily from Alpha , la fonction de saut du lecteur audio parcourt chaque section de l'audio.",
+        "detailedAnswer": "Pour les éditions Classique et Express de Bible Daily from Alpha, la fonction de saut du lecteur audio parcourt chaque section de l'audio dans cet ordre :\n\nIntroduction, texte biblique des Proverbes/Psaumes, commentaire des Proverbes/Psaumes, texte biblique du Nouveau Testament, commentaire du Nouveau Testament, texte biblique de l'Ancien Testament, commentaire de l'Ancien Testament et l'ajout de Pippa. De plus, il existe une option pour sauter 15 secondes en avant ou en arrière dans l'audio. Si vous n'avez pas la possibilité de sauter 15 secondes, veuillez télécharger la dernière version de votre application pour cette fonctionnalité.\n\nIl n'y a actuellement aucune option pour sauter les sections de l'édition Jeunesse."
       },
       {
-        "title": "Puis-je recevoir la Bible en 1 an par e-mail ?",
+        "title": "Puis-je recevoir Bible Daily from Alpha par e-mail ?",
         "category": "Content",
-        "shortAnswer": "Oui. Vous pouvez vous inscrire pour recevoir les commentaires de l'édition Classique, depuis la page d'accueil du site Web de la Bible en 1 an.",
-        "detailedAnswer": "Oui. Si vous souhaitez recevoir les commentaires de l'édition Classique de la Bible en 1 an par e-mail, ou si vous ne recevez plus les e-mails quotidiens et souhaitez vous réabonner, vous pouvez vous [inscrire ou vous réabonner ici](https://landing.mailerlite.com/webforms/landing/d4q3b1)."
+        "shortAnswer": "Oui. Vous pouvez vous inscrire pour recevoir les commentaires de l'édition Classique, depuis la page d'accueil du site Web de Bible Daily from Alpha.",
+        "detailedAnswer": "Oui. Si vous souhaitez recevoir les commentaires de l'édition Classique de Bible Daily from Alpha par e-mail, ou si vous ne recevez plus les e-mails quotidiens et souhaitez vous réabonner, vous pouvez vous [inscrire ou vous réabonner ici](https://landing.mailerlite.com/webforms/landing/d4q3b1)."
       },
       {
-        "title": "Dans quelles langues la Bible en 1 an est-elle disponible ?",
+        "title": "Dans quelles langues Bible Daily from Alpha est disponible ?",
         "category": "Content",
-        "shortAnswer": "Actuellement, l'édition Classique de la Bible en 1 an est disponible en allemand, arabe, anglais, chinois, espagnol, français et hindi. L'audio n'est actuellement disponible qu'en anglais (chinois et hindi prochainement).",
-        "detailedAnswer": "Actuellement, l'édition Classique de la Bible en 1 an est disponible en arabe, anglais, chinois, hindi et espagnol. L'audio n'est actuellement disponible qu'en anglais (chinois et hindi prochainement).\n\nNous continuons à travailler avec d'autres traductions existantes pour les rendre disponibles via l'application – surveillez les lancements en bahasa indonésien, allemand, français et thaï entre 2021 et 2022."
+        "shortAnswer": "Actuellement, l'édition Classique de Bible Daily from Alpha est disponible en allemand, arabe, anglais, chinois, espagnol, français et hindi. L'audio n'est actuellement disponible qu'en anglais (chinois et hindi prochainement). ",
+        "detailedAnswer": "Actuellement, l'édition Classique de Bible Daily from Alpha est disponible en arabe, anglais, chinois, hindi et espagnol. L'audio n'est actuellement disponible qu'en anglais (chinois et hindi prochainement).\n\nNous continuons à travailler avec d'autres traductions existantes pour les rendre disponibles via l'application."
       },
       {
         "title": "Comment accéder au menu de l'application ?",
         "category": "App",
-        "shortAnswer": "Lors de l'ouverture de l'application, vous verrez la liste avec les dates et les titres des contenus actuels et récents. L'icône de menu (trois lignes superposées) est située en bas de la barre rouge sur le côté gauche de l'écran. Appuyez sur l'icône Menu pour accéder aux paramètres ou en savoir plus sur la Bible en 1 an.",
-        "detailedAnswer": "Lors de l'ouverture de l'application, vous verrez la liste avec les dates et les titres des contenus actuels et récents. L'icône de menu (trois lignes superposées) est située en bas de la barre rouge sur le côté gauche de l'écran. Appuyez sur l'icône Menu pour accéder aux paramètres ou en savoir plus sur la Bible en 1 an."
+        "shortAnswer": "Lors de l'ouverture de l'application, vous verrez la liste avec les dates et les titres des contenus actuels et récents. L'icône de menu (trois lignes superposées) est située en bas de la barre rouge sur le côté gauche de l'écran. Appuyez sur l'icône Menu pour accéder aux paramètres ou en savoir plus sur Bible Daily from Alpha.",
+        "detailedAnswer": "Lors de l'ouverture de l'application, vous verrez la liste avec les dates et les titres des contenus actuels et récents. L'icône de menu (trois lignes superposées) est située en bas de la barre rouge sur le côté gauche de l'écran. Appuyez sur l'icône Menu pour accéder aux paramètres ou en savoir plus sur Bible Daily from Alpha."
       },
       {
         "title": "Puis-je modifier la date de début ?",
         "category": "App",
-        "shortAnswer": "Si vous souhaitez modifier la date que vous avez sélectionnée pour démarrer le plan de lecture de la Bible en 1 an, vous devrez désinstaller l'application et la réinstaller depuis l'App Store ou Google Play.",
-        "detailedAnswer": "Si vous souhaitez modifier la date que vous avez sélectionnée pour démarrer le plan de lecture de la Bible en 1 an, vous devrez désinstaller l'application et la réinstaller depuis l'App Store ou Google Play. Lorsque vous relancez l'application pour la première fois, sélectionnez l'édition que vous souhaitez utiliser (Classique, Express ou Jeunesse). Appuyez sur \"Reprendre là où vous vous étiez arrêté·e\" et sélectionnez le jour à partir duquel vous souhaitez commencer."
+        "shortAnswer": "Si vous souhaitez modifier la date que vous avez sélectionnée pour démarrer le plan de lecture de Bible Daily from Alpha, vous devrez désinstaller l'application et la réinstaller depuis l'App Store ou Google Play.",
+        "detailedAnswer": "Si vous souhaitez modifier la date que vous avez sélectionnée pour démarrer le plan de lecture de Bible Daily from Alpha, vous devrez désinstaller l'application et la réinstaller depuis l'App Store ou Google Play. Lorsque vous relancez l'application pour la première fois, sélectionnez l'édition que vous souhaitez utiliser (Classique, Express ou Jeunesse). Appuyez sur \"Reprendre là où vous vous étiez arrêté·e\" et sélectionnez le jour à partir duquel vous souhaitez commencer."
       },
       {
         "title": "Pourquoi avez-vous mis à jour l'application ?",
         "category": "App",
-        "shortAnswer": "Nous devions déplacer l'application vers une nouvelle plate-forme pour nous permettre d'ajouter plus de fonctionnalités et d'améliorations de la qualité de vie qui n'étaient pas possibles dans l'ancienne application de la Bible en 1 an. En termes simples, afin d'améliorer l'application, nous avons dû la reconstruire de bas en haut.",
-        "detailedAnswer": "Nous devions déplacer l'application vers une nouvelle plate-forme pour nous permettre d'ajouter plus de fonctionnalités et d'améliorations de la qualité de vie qui n'étaient pas possibles dans l'ancienne application de la Bible en 1 an. En termes simples, afin d'améliorer l'application, nous avons dû la reconstruire de bas en haut."
+        "shortAnswer": "Nous devions déplacer l'application vers une nouvelle plate-forme pour nous permettre d'ajouter plus de fonctionnalités et d'améliorations de la qualité de vie qui n'étaient pas possibles dans l'ancienne application de Bible Daily from Alpha. En termes simples, afin d'améliorer l'application, nous avons dû la reconstruire de bas en haut.",
+        "detailedAnswer": "Nous devions déplacer l'application vers une nouvelle plate-forme pour nous permettre d'ajouter plus de fonctionnalités et d'améliorations de la qualité de vie qui n'étaient pas possibles dans l'ancienne application de Bible Daily from Alpha. En termes simples, afin d'améliorer l'application, nous avons dû la reconstruire de bas en haut."
       },
       {
         "title": "Comment puis-je faire un don via l'application ?",
         "category": "App",
-        "shortAnswer": "Merci d'avoir envisagé de faire un don à la Bible en 1 an, vous pouvez faire un don via le menu de l'application ou ici sur le site Web - Cliquez sur \"faire un don\".",
-        "detailedAnswer": "Merci d'avoir envisagé de faire un don à la Bible en 1 an, vous pouvez faire un don via le menu de l'application ou ici sur le [site Web](/fr/donate)."
+        "shortAnswer": "Merci d'avoir envisagé de faire un don à Bible Daily from Alpha, vous pouvez faire un don via le menu de l'application ou ici sur le site Web - Cliquez sur \"faire un don\".",
+        "detailedAnswer": "Merci d'avoir envisagé de faire un don à Bible Daily from Alpha, vous pouvez faire un don via le menu de l'application ou ici sur le [site Web](/fr/donate)."
       },
       {
         "title": "Est-ce que cela contient vraiment toute la Bible ?",
         "category": "Content",
-        "shortAnswer": "La Bible entière est couverte dans l'édition Classique de la Bible en 1 an. Chaque jour, vous lirez ou écouterez un Psaume ou un Proverbe et une partie du Nouveau Testament et de l'Ancien Testament.",
-        "detailedAnswer": "La Bible entière est couverte dans l'édition Classique de la Bible en 1 an. Chaque jour, vous lirez ou écouterez un Psaume ou un Proverbe et une partie du Nouveau Testament et de l'Ancien Testament.\n\nLes éditions Jeunesse et Express donnent une version abrégée de la version Classique, avec des textes sélectionnés du livre des Psaumes ou des Proverbes, du Nouveau Testament et de l'Ancien Testament. Tous les versets de la Bible ne sont pas cités dans ces éditions, mais elles donnent une expérience complète de la Bible."
+        "shortAnswer": "La Bible entière est couverte dans l'édition Classique de Bible Daily from Alpha. Chaque jour, vous lirez ou écouterez un Psaume ou un Proverbe et une partie du Nouveau Testament et de l'Ancien Testament.",
+        "detailedAnswer": "La Bible entière est couverte dans l'édition Classique de Bible Daily from Alpha. Chaque jour, vous lirez ou écouterez un Psaume ou un Proverbe et une partie du Nouveau Testament et de l'Ancien Testament.\n\nLes éditions Jeunesse et Express donnent une version abrégée de la version Classique, avec des textes sélectionnés du livre des Psaumes ou des Proverbes, du Nouveau Testament et de l'Ancien Testament. Tous les versets de la Bible ne sont pas cités dans ces éditions, mais elles donnent une expérience complète de la Bible."
       },
       {
         "title": "J'ai raté un jour, puis-je changer le jour où je suis ?",
@@ -779,14 +779,14 @@
       {
         "title": "Pourquoi ne puis-je pas lire à l'avance ?",
         "category": "Content",
-        "shortAnswer": "La Bible en 1 an est mise à jour quotidiennement pour garder un contenu actuel et pertinent. Vous ne pouvez pas lire le commentaire de la Bible en 1an en avance, simplement parce qu'il n'a pas encore été écrit/téléchargé.",
-        "detailedAnswer": "La Bible en 1 an est mise à jour quotidiennement pour garder un contenu actuel et pertinent. Vous ne pouvez pas lire le commentaire de la Bible en 1an en avance, simplement parce qu'il n'a pas encore été écrit/téléchargé."
+        "shortAnswer": "Bible Daily from Alpha est mise à jour quotidiennement pour garder un contenu actuel et pertinent. Vous ne pouvez pas lire le commentaire de Bible Daily from Alpha en avance, simplement parce qu'il n'a pas encore été écrit/téléchargé.",
+        "detailedAnswer": "Bible Daily from Alpha est mise à jour quotidiennement pour garder un contenu actuel et pertinent. Vous ne pouvez pas lire le commentaire de Bible Daily from Alpha en avance, simplement parce qu'il n'a pas encore été écrit/téléchargé."
       },
       {
         "title": "Quelles éditions sont disponibles ?",
         "category": "Content",
-        "shortAnswer": "En plus de l'édition Classique de la Bible en 1 an (qui prend environ 25 minutes), il existe également une option pour faire une édition Express (qui prend 11 à 13 minutes) ou l'édition Jeunesse (qui est co-organisée par Toby Stokes, un membre de l'équipe \"HTB Youth\" et prend 12 - 14 minutes).",
-        "detailedAnswer": "En plus de l'édition Classique de la Bible en 1 an (qui prend environ 25 minutes), il existe également une option pour faire une édition Express (qui prend 11 à 13 minutes) ou l'édition Jeunesse (qui est co-organisée par Toby Stokes, un membre de l'équipe \"HTB Youth\" et prend 12 - 14 minutes)."
+        "shortAnswer": "En plus de l'édition Classique de Bible Daily from Alpha (qui prend environ 25 minutes), il existe également une option pour faire une édition Express (qui prend 11 à 13 minutes) ou l'édition Jeunesse (qui est co-organisée par Toby Stokes, un membre de l'équipe \"HTB Youth\" et prend 12 - 14 minutes).",
+        "detailedAnswer": "En plus de l'édition Classique de Bible Daily from Alpha (qui prend environ 25 minutes), il existe également une option pour faire une édition Express (qui prend 11 à 13 minutes) ou l'édition Jeunesse (qui est co-organisée par Toby Stokes, un membre de l'équipe \"HTB Youth\" et prend 12 - 14 minutes)."
       },
       {
         "title": "Quelles voix est-ce que j'entends dans les pistes audio ?",
@@ -795,13 +795,13 @@
         "detailedAnswer": "Les lectures bibliques en anglais ont été fournies par David Suchet. D'autres voix, que vous entendrez dans la version anglaise, incluent Nicky et Pippa Gumbel. L'édition jeunesse comprend Toby Stokes, membre de l'équipe \"HTB Youth\". La version française du contenu audio n'est pas encore disponible pour l'instant."
       },
       {
-        "title": "Puis-je synchroniser l'application de la Bible en 1 an entre mon téléphone et ma tablette ?",
+        "title": "Puis-je synchroniser l'application Bible Daily from Alpha entre mon téléphone et ma tablette ?",
         "category": "Audio",
         "shortAnswer": "Pas encore. Il n'y a actuellement aucun moyen de synchroniser vos progrès, bien qu'il s'agisse d'une fonctionnalité envisagée prochainement.",
         "detailedAnswer": "Pas encore. Il n'y a actuellement aucun moyen de synchroniser vos progrès, bien qu'il s'agisse d'une fonctionnalité envisagée prochainement."
       },
       {
-        "title": "La Bible en 1 an se réinitialisera-t-elle automatiquement après avoir terminé le jour 365 ?",
+        "title": "Bible Daily from Alpha se réinitialisera-t-elle automatiquement après avoir terminé le jour 365 ?",
         "category": "Content",
         "shortAnswer": "Pour ceux qui ont quelques semaines de retard et craignent de perdre l'accès aux commentaires, assurez-vous de terminer tous les jours avant que l'application ne revienne au jour 1.",
         "detailedAnswer": "Pour ceux qui ont quelques semaines de retard et craignent de perdre l'accès aux commentaires, assurez-vous de terminer tous les jours avant que l'application ne revienne au jour 1."
