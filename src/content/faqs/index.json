@@ -331,6 +331,12 @@
         "category": "Content",
         "shortAnswer": "Themed plans use content from Nicky and Pippa Gumbel's 365-day plans to create shorter Bible reading plans. ",
         "detailedAnswer": "We want to make it easy to engage with the Bible no matter what your background is and the themed plans are a great way in. Choose a topic you're interested in and start where you are. \n\nIn the app, reading the first 7 days of a themed plan unlocks the second part of it. Once you've completed a full plan, the deeper plans unlock. \n\nWe'll be adding more themed plans over the coming weeks and months so please keep checking back for more!"
+      },
+      {
+        "title": "Can I change the speed my audio is playing at?",
+        "category": "Audio",
+        "shortAnswer": "You can change the audio speed in the bottom left hand corner of the audio player.",
+        "detailedAnswer": "When you click the 'play' button in the bottom right hand corner of a bible reading, an audio player pops up. In the bottom left hand corner of this, you'll see a small 1x, 1.2x or similar. Tap on it to cycle through the different available speeds, until you reach the one you like."
       }
     ],
     "eyebrow": "Support",
