@@ -319,6 +319,12 @@
         "category": "App",
         "shortAnswer": "You can share a whole devotion by tapping the book icon on the day view, then clicking the share/upload icon. If you'd like to copy/paste specific passages, you currently need to do that from the website.",
         "detailedAnswer": "To share a whole day's devotion, open the day view, where your Bible reading is, and tap the book icon. Then tap the share icon in the bottom left-hand corner. You can share it in any of the ways your phone usually offers, such as messages, email or social media.\n\nYou can't currently copy text from within the app, but we're working on bringing this back. In the meantime, if you'd like to share a shorter part of the commentary or Bible passage, you can copy it from our website, bible.alpha.org.\n\nWe are also working on the share function for Verse of the Day, please bear with us."
+      },
+      {
+        "title": "Why does the app look different?",
+        "detailedAnswer": "We've rebranded to make Bible reading accessible to more people. That's why the app looks different, and why you'll now find shorter reading plans alongside the full 365-day plan.\n\nWe want you to be able to carry on with your 365-day plan without interruption. The content in the 365-day plans has not changed. If your homepage isn't showing the day you expect, see \"How do I change which day is being shown in 'Keep Reading'\"?",
+        "category": "App",
+        "shortAnswer": "The Bible with Nicky and Pippa Gumbel is now Bible Daily From Alpha."
       }
     ],
     "eyebrow": "Support",
