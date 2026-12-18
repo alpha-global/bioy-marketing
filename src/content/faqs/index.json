@@ -279,10 +279,22 @@
         "detailedAnswer": "We’re aware that some people are experiencing issues logging in or creating an account, and our team is investigating this as a priority.\n\nIf you previously signed in using Google, Apple or an email address and password, please try using the same sign-in method as before.\n\nIf you’ve requested a password reset or verification email, please also check your junk or spam folder.\n\nIn the meantime, please avoid deleting and reinstalling the app, as this may affect reading progress stored on your device.\n\nIf you’re able to access the app without logging in, you can continue reading by following these steps:\n\n-  Tap Me (the smiley face in the bottom right-hand corner).\n-  Open My plans and select your previous reading plan.\n-  Scroll down and tap the day you’d like to read.\n-  If your plan isn’t showing under My plans, you can also find it through the Plans tab.\n\nYou may notice that your homepage is showing an earlier reading. This likely means the app hasn’t recorded that you’ve read this day and is suggesting you read this next. It doesn’t mean the rest of your progress has been lost."
       },
       {
+        "title": "Has the app update lost my progress?",
+        "category": "App",
+        "shortAnswer": "Your homepage currently directs you to the first day you haven’t marked as completed in a plan. Your progress isn't necessarily lost, but the Keep Reading section may not be showing what you want it to be showing.",
+        "detailedAnswer": "Your homepage currently directs you to the first day you haven’t marked as completed in a plan. This means that even if you’ve been reading faithfully throughout the year, an earlier day that wasn’t recorded as completed may be appearing on your homepage.\n\nIt doesn’t necessarily mean you’ve lost your reading progress.\n\nWe realise this isn’t always the day you want to be reading from, and we’re working on improving this, including making it easier to navigate between days.\n\nIn the meantime, you can access any day of your Bible in One Year plan by following these steps:\n\n-  Tap 'Me' (the smiley face in the bottom right-hand corner).\nOpen My plans.\n-  Select the plan you were reading before the update (Classic, Express or Youth).\n-  Scroll down through the list of days and tap the day you’d like to read."
+      },
+      {
         "title": "What is the structure of 365 plan content?",
         "category": "Content",
         "shortAnswer": "Each day of a 365-day plan brings together readings from Psalms or Proverbs, the New Testament and the Old Testament, with commentary and prayer reflections from Nicky Gumbel and a short reflection from Pippa.\n\nThemed plans draw on this content to explore specific topics in shorter reading plans.",
         "detailedAnswer": "Each day includes three Bible readings from different parts of Scripture, along with commentary and prayer reflections by Nicky Gumbel. It follows this structure:\n1. Introduction: sets out the theme for the day\n2. Wisdom reading: a Psalm or Proverb, followed by commentary\n3. New Testament reading: followed by commentary\n4. Old Testament reading: followed by commentary\n5. Pippa Adds: a short reflection from Pippa Gumbel\nClassic 365: Covers the full Bible text over the course of a year.\nExpress 365: The readings are shorter, often just a few verses. It also includes a Verse of the Day and a Thought of the Day.\nYouth 365: Like the Express, it has a Verse of the Day and a Thought of the Day, plus the audio has an introduction by Toby Stokes to encourage practical application of that day’s readings.\n## What is the structure of the themed plans?\nThe themed plans use content from the 365 Days plans, curated to cover certain topics rather than the whole Bible."
+      },
+      {
+        "title": "How do I switch between Classic-365 and Express-365 on the app?",
+        "category": "App",
+        "detailedAnswer": "We know that many of you enjoy having the flexibility to switch between the Classic and Express editions depending on how much time you have each day.\n\nBoth editions are still available in the new app, although they now appear as separate reading plans.\n\nTo access either edition, please follow these steps:\n\n-  Tap Plans at the bottom of the app.\n-  Select the Classic or Express Bible Daily from Alpha plan.\n-  Scroll to the day you’d like to read or listen to and tap on it.\n\nOnce you’ve started a plan, the next day’s reading will appear on the app homepage, and you can access the full list of the plan’s devotions by tapping Me (the smiley face in the bottom right-hand corner of the app) and selecting My plans.\n\nPlease be aware that each plan now keeps track of your reading progress separately. This means that completing a day in Classic won’t automatically mark it as completed in Express, or vice versa. You can still select the same day in either edition whenever you wish.\n",
+        "shortAnswer": "These two plans are now tracked separately but you can still access them both."
       },
       {
         "title": "What Bible translations are used across Bible Daily From Alpha?",
@@ -297,28 +309,16 @@
         "detailedAnswer": "Yes. If you would like to receive Bible Daily From Alpha Classic commentary by email, or if you have stopped receiving the daily emails and would like to re-subscribe, you can [sign up or re-subscribe here](https://bible.alpha.org/en/plans/index.html#:~:text=minutes%20a%20day-,DAILY%20EMAIL,-THE%20BIBLE%20IN)."
       },
       {
-        "title": "What languages is Bible Daily from Alpha available in?",
-        "category": "Content",
-        "shortAnswer": "Arabic, Bahasa Indonesia, English, Simplified Chinese, French, German, Hindi, Spanish, and Thai. ",
-        "detailedAnswer": "The Classic edition of Bible Daily from Alpha is now available in Arabic, Bahasa Indonesia, English, Simplified Chinese, French, German, Hindi, Spanish, and Thai. The Express edition of Bible Daily from Alpha is available in Arabic, English and German. The Youth edition is available in Arabic and English. Audio is available in English, Hindi, Chinese and German."
-      },
-      {
         "title": "Whose voices am I hearing in the audio tracks?",
         "category": "Audio",
         "shortAnswer": "Bible readings have been provided by David Suchet. Other voices that you will hear include Nicky and Pippa Gumbel. The Youth edition includes Toby Stokes, a member of the HTB Youth team.",
         "detailedAnswer": "The NIV audio is provided by Hodder & Stoughton and features David Suchet.  Nicky and Pippa Gumbel narrate the Classic 365, Express 365 and Youth 365 plans. The Youth edition also features  Toby Stokes, a member of Alpha Global’s Creative team. Our themed plans are narrated by Nicky Gumbel."
       },
       {
-        "title": "Has the app update lost my progress?",
+        "title": "Can I share content from the app?",
         "category": "App",
-        "shortAnswer": "Your homepage currently directs you to the first day you haven’t marked as completed in a plan. Your progress isn't necessarily lost, but the Keep Reading section may not be showing what you want it to be showing.",
-        "detailedAnswer": "Your homepage currently directs you to the first day you haven’t marked as completed in a plan. This means that even if you’ve been reading faithfully throughout the year, an earlier day that wasn’t recorded as completed may be appearing on your homepage.\n\nIt doesn’t necessarily mean you’ve lost your reading progress.\n\nWe realise this isn’t always the day you want to be reading from, and we’re working on improving this, including making it easier to navigate between days.\n\nIn the meantime, you can access any day of your Bible in One Year plan by following these steps:\n\n-  Tap 'Me' (the smiley face in the bottom right-hand corner).\nOpen My plans.\n-  Select the plan you were reading before the update (Classic, Express or Youth).\n-  Scroll down through the list of days and tap the day you’d like to read."
-      },
-      {
-        "title": "How do I switch between Classic-365 and Express-365 on the app?",
-        "category": "App",
-        "detailedAnswer": "We know that many of you enjoy having the flexibility to switch between the Classic and Express editions depending on how much time you have each day.\n\nBoth editions are still available in the new app, although they now appear as separate reading plans.\n\nTo access either edition, please follow these steps:\n\n-  Tap Plans at the bottom of the app.\n-  Select the Classic or Express Bible Daily from Alpha plan.\n-  Scroll to the day you’d like to read or listen to and tap on it.\n\nOnce you’ve started a plan, the next day’s reading will appear on the app homepage, and you can access the full list of the plan’s devotions by tapping Me (the smiley face in the bottom right-hand corner of the app) and selecting My plans.\n\nPlease be aware that each plan now keeps track of your reading progress separately. This means that completing a day in Classic won’t automatically mark it as completed in Express, or vice versa. You can still select the same day in either edition whenever you wish.\n",
-        "shortAnswer": "These two plans are now tracked separately but you can still access them both."
+        "shortAnswer": "You can share a whole devotion by tapping the book icon on the day view, then clicking the share/upload icon. If you'd like to copy/paste specific passages, you currently need to do that from the website.",
+        "detailedAnswer": "To share a whole day's devotion, open the day view, where your Bible reading is, and tap the book icon. Then tap the share icon in the bottom left-hand corner. You can share it in any of the ways your phone usually offers, such as messages, email or social media.\n\nYou can't currently copy text from within the app, but we're working on bringing this back. In the meantime, if you'd like to share a shorter part of the commentary or Bible passage, you can copy it from our website, bible.alpha.org.\n\nWe are also working on the share function for Verse of the Day, please bear with us."
       }
     ],
     "eyebrow": "Support",
