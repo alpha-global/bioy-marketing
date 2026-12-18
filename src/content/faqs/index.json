@@ -275,7 +275,7 @@
       {
         "title": "Why can't I log into my account?",
         "category": "App",
-        "shortAnswer": "17th Dec: This is a live issue that we are working to fix. Please see below for some steps you can try.",
+        "shortAnswer": "There is a live issue our team are looking in to, please see some steps below you can try. \n\nThe good news is that you don't need to log in to use the app. Your progress from the previous version of the app will have been saved. ",
         "detailedAnswer": "We’re aware that some people are experiencing issues logging in or creating an account, and our team is investigating this as a priority.\n\nIf you previously signed in using Google, Apple or an email address and password, please try using the same sign-in method as before.\n\nIf you’ve requested a password reset or verification email, please also check your junk or spam folder.\n\nIn the meantime, please avoid deleting and reinstalling the app, as this may affect reading progress stored on your device.\n\nIf you’re able to access the app without logging in, you can continue reading by following these steps:\n\n-  Tap Me (the smiley face in the bottom right-hand corner).\n-  Open My plans and select your previous reading plan.\n-  Scroll down and tap the day you’d like to read.\n-  If your plan isn’t showing under My plans, you can also find it through the Plans tab.\n\nYou may notice that your homepage is showing an earlier reading. This likely means the app hasn’t recorded that you’ve read this day and is suggesting you read this next. It doesn’t mean the rest of your progress has been lost."
       },
       {
