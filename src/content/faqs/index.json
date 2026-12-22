@@ -379,6 +379,12 @@
         "shortAnswer": "Downloaded days are marked with a downward arrow inside a circle next to the day number. Tap the three dots (⋯) next to a day and select Remove download to free up space on your device.",
         "category": "Audio",
         "detailedAnswer": "If you’d like to free up space on your device, you can remove individual audio downloads directly from your reading plan.\n\n1. Tap **Me** at the bottom of the app.\n2. Under **My plans**, select your reading plan.\n3. Look for a **downward arrow inside a circle** next to the day number. This indicates that the audio has been downloaded.\n4. Tap the **three dots (⋯)** next to that day.\n5. Select **Remove download**.\n\nThe audio will be removed immediately, and the download icon will disappear. Repeat these steps for any other days you’d like to remove.\n\nRemoving downloaded audio won’t affect your reading progress or saved listening position. You can always download the audio again when you’re connected to the internet."
+      },
+      {
+        "title": "How do I copy and share part of a reading?",
+        "shortAnswer": "Press and hold a word in your daily reading, select the text you’d like to share and tap Copy. When copying Bible verses, the relevant Scripture reference is automatically included.",
+        "detailedAnswer": "From v.33.0, you can copy and share a favourite Bible verse, a passage of commentary or a prayer from your daily reading.\n\n1. Open the reading you’d like to share.\n2. Press and hold a word until it becomes highlighted.\n3. Drag the markers at either end of the highlighted text to select the words you’d like to copy.\n4. Tap **Copy**.\n5. Open your preferred messaging app, email or social media platform, press and hold in the text box and select **Paste**.\n\nWhen you copy Bible verses, the app automatically includes the Scripture reference for the verses you’ve selected, even if you’ve only selected part of a verse.\n\nTo ensure the reference is included, use **Copy** and **Paste** rather than your phone’s **Share** option.",
+        "category": "App"
       }
     ],
     "eyebrow": "Support",
