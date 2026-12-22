@@ -261,6 +261,24 @@
     "heading": "Frequently asked",
     "faqsItems": [
       {
+        "title": "What is the structure of 365 plan content?",
+        "category": "Content",
+        "shortAnswer": "Each day of a 365-day plan brings together readings from Psalms or Proverbs, the New Testament and the Old Testament, with commentary and prayer reflections from Nicky Gumbel and a short reflection from Pippa.\n\nThemed plans draw on this content to explore specific topics in shorter reading plans.",
+        "detailedAnswer": "Each day includes three Bible readings from different parts of Scripture, along with commentary and prayer reflections by Nicky Gumbel. It follows this structure:\n1. Introduction: sets out the theme for the day\n2. Wisdom reading: a Psalm or Proverb, followed by commentary\n3. New Testament reading: followed by commentary\n4. Old Testament reading: followed by commentary\n5. Pippa Adds: a short reflection from Pippa Gumbel\nClassic 365: Covers the full Bible text over the course of a year.\nExpress 365: The readings are shorter, often just a few verses. It also includes a Verse of the Day and a Thought of the Day.\nYouth 365: Like the Express, it has a Verse of the Day and a Thought of the Day, plus the audio has an introduction by Toby Stokes to encourage practical application of that day’s readings.\n## What is the structure of the themed plans?\nThe themed plans use content from the 365 Days plans, curated to cover certain topics rather than the whole Bible."
+      },
+      {
+        "title": "What are themed plans?",
+        "category": "Content",
+        "shortAnswer": "Themed plans use content from Nicky and Pippa Gumbel's 365-day plans to create shorter Bible reading plans. ",
+        "detailedAnswer": "We want to make it easy to engage with the Bible no matter what your background is and the themed plans are a great way in. Choose a topic you're interested in and start where you are. \n\nIn the app, reading the first 7 days of a themed plan unlocks the second part of it. Once you've completed a full plan, the deeper plans unlock. \n\nWe'll be adding more themed plans over the coming weeks and months so please keep checking back for more!"
+      },
+      {
+        "title": "What Bible translations are used across Bible Daily From Alpha?",
+        "category": "Content",
+        "shortAnswer": "Bible Daily from Alpha uses the New International Version (NIVUK), with some references to particular passages of Eugene Peterson’s The Message.",
+        "detailedAnswer": "We use the NIV (Anglicised) and Nicky also quotes from The Message.\nHoly Bible, New International Version TM (Anglicised), NIV TM\nCopyright © 1979, 1984, 2011 by Biblica, Inc.\nUsed with permission. All rights reserved worldwide.\nThe “New International Version” is a trademark registered in the European Union \nIntellectual Property Office (EUIPO) and United States Patent and Trademark Office by Biblica, Inc. The “NIV”, “Biblica”, “International Bible Society” and the Biblica Logo are trademarks registered in the United States Patent and Trademark Office by Biblica, Inc. \nUsed with permission \nScripture quotations marked MSG are taken from THE MESSAGE, copyright © 1993, 2002, 2018 by Eugene H. Peterson. Used by permission of NavPress. Represented by Tyndale House Publishers, a Division of Tyndale House Ministries. All rights reserved."
+      },
+      {
         "title": "How do I change which day is being shown in 'Keep Reading'?",
         "category": "App",
         "shortAnswer": "-  Tap Me (the smiley face in the bottom right-hand corner).\n-  Open My plans.\n-  Select the plan you were reading before the brand update (Classic, -Express or Youth).\n-  Scroll down through the list of days and tap the day you’d like to read.\n\nv.33 of the app will remember this activity and show you tomorrow's 'Next up' based on this.\n",
@@ -285,22 +303,10 @@
         "detailedAnswer": "Your homepage currently directs you to the first day you haven’t marked as completed in a plan. This means that even if you’ve been reading faithfully throughout the year, an earlier day that wasn’t recorded as completed may be appearing on your homepage.\n\nIt doesn’t necessarily mean you’ve lost your reading progress.\n\nWe realise this isn’t always the day you want to be reading from, and we’re working on improving this, including making it easier to navigate between days.\n\nIn the meantime, you can access any day of your Bible in One Year plan by following these steps:\n\n-  Tap 'Me' (the smiley face in the bottom right-hand corner).\nOpen My plans.\n-  Select the plan you were reading before the update (Classic, Express or Youth).\n-  Scroll down through the list of days and tap the day you’d like to read."
       },
       {
-        "title": "What is the structure of 365 plan content?",
-        "category": "Content",
-        "shortAnswer": "Each day of a 365-day plan brings together readings from Psalms or Proverbs, the New Testament and the Old Testament, with commentary and prayer reflections from Nicky Gumbel and a short reflection from Pippa.\n\nThemed plans draw on this content to explore specific topics in shorter reading plans.",
-        "detailedAnswer": "Each day includes three Bible readings from different parts of Scripture, along with commentary and prayer reflections by Nicky Gumbel. It follows this structure:\n1. Introduction: sets out the theme for the day\n2. Wisdom reading: a Psalm or Proverb, followed by commentary\n3. New Testament reading: followed by commentary\n4. Old Testament reading: followed by commentary\n5. Pippa Adds: a short reflection from Pippa Gumbel\nClassic 365: Covers the full Bible text over the course of a year.\nExpress 365: The readings are shorter, often just a few verses. It also includes a Verse of the Day and a Thought of the Day.\nYouth 365: Like the Express, it has a Verse of the Day and a Thought of the Day, plus the audio has an introduction by Toby Stokes to encourage practical application of that day’s readings.\n## What is the structure of the themed plans?\nThe themed plans use content from the 365 Days plans, curated to cover certain topics rather than the whole Bible."
-      },
-      {
         "title": "How do I switch between Classic-365 and Express-365 on the app?",
         "category": "App",
         "detailedAnswer": "We know that many of you enjoy having the flexibility to switch between the Classic and Express editions depending on how much time you have each day.\n\nBoth editions are still available in the new app, although they now appear as separate reading plans.\n\nTo access either edition, please follow these steps:\n\n-  Tap Plans at the bottom of the app.\n-  Select the Classic or Express Bible Daily from Alpha plan.\n-  Scroll to the day you’d like to read or listen to and tap on it.\n\nOnce you’ve started a plan, the next day’s reading will appear on the app homepage, and you can access the full list of the plan’s devotions by tapping Me (the smiley face in the bottom right-hand corner of the app) and selecting My plans.\n\nPlease be aware that each plan now keeps track of your reading progress separately. This means that completing a day in Classic won’t automatically mark it as completed in Express, or vice versa. You can still select the same day in either edition whenever you wish.\n",
         "shortAnswer": "These two plans are now tracked separately but you can still access them both."
-      },
-      {
-        "title": "What Bible translations are used across Bible Daily From Alpha?",
-        "category": "Content",
-        "shortAnswer": "Bible Daily from Alpha uses the New International Version (NIVUK), with some references to particular passages of Eugene Peterson’s The Message.",
-        "detailedAnswer": "We use the NIV (Anglicised) and Nicky also quotes from The Message.\nHoly Bible, New International Version TM (Anglicised), NIV TM\nCopyright © 1979, 1984, 2011 by Biblica, Inc.\nUsed with permission. All rights reserved worldwide.\nThe “New International Version” is a trademark registered in the European Union \nIntellectual Property Office (EUIPO) and United States Patent and Trademark Office by Biblica, Inc. The “NIV”, “Biblica”, “International Bible Society” and the Biblica Logo are trademarks registered in the United States Patent and Trademark Office by Biblica, Inc. \nUsed with permission \nScripture quotations marked MSG are taken from THE MESSAGE, copyright © 1993, 2002, 2018 by Eugene H. Peterson. Used by permission of NavPress. Represented by Tyndale House Publishers, a Division of Tyndale House Ministries. All rights reserved."
       },
       {
         "title": "Can I receive Bible Daily From Alpha via email?",
@@ -325,12 +331,6 @@
         "detailedAnswer": "We've rebranded to make Bible reading accessible to more people. That's why the app looks different, and why you'll now find shorter reading plans alongside the full 365-day plan.\n\nWe want you to be able to carry on with your 365-day plan without interruption. The content in the 365-day plans has not changed. If your homepage isn't showing the day you expect, see \"How do I change which day is being shown in 'Keep Reading'\"?",
         "category": "App",
         "shortAnswer": "The Bible with Nicky and Pippa Gumbel is now Bible Daily From Alpha."
-      },
-      {
-        "title": "What are themed plans?",
-        "category": "Content",
-        "shortAnswer": "Themed plans use content from Nicky and Pippa Gumbel's 365-day plans to create shorter Bible reading plans. ",
-        "detailedAnswer": "We want to make it easy to engage with the Bible no matter what your background is and the themed plans are a great way in. Choose a topic you're interested in and start where you are. \n\nIn the app, reading the first 7 days of a themed plan unlocks the second part of it. Once you've completed a full plan, the deeper plans unlock. \n\nWe'll be adding more themed plans over the coming weeks and months so please keep checking back for more!"
       },
       {
         "title": "Can I change the speed my audio is playing at?",
