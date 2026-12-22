@@ -263,7 +263,7 @@
       {
         "title": "How do I change which day is being shown in 'Keep Reading'?",
         "category": "App",
-        "shortAnswer": "-  Tap Me (the smiley face in the bottom right-hand corner).\n-  Open My plans.\n-  Select the plan you were reading before the brand update (Classic, -Express or Youth).\n-  Scroll down through the list of days and tap the day you’d like to read.\n",
+        "shortAnswer": "-  Tap Me (the smiley face in the bottom right-hand corner).\n-  Open My plans.\n-  Select the plan you were reading before the brand update (Classic, -Express or Youth).\n-  Scroll down through the list of days and tap the day you’d like to read.\n\nv.33 of the app will remember this activity and show you tomorrow's 'Next up' based on this.\n",
         "detailedAnswer": "Your homepage currently directs you to the first day you haven’t marked as completed in a plan. This means that even if you’ve been reading faithfully throughout the year, an earlier day that wasn’t recorded as completed may be appearing on your homepage.\n\nIt doesn’t necessarily mean you’ve lost your reading progress.\n\nWe realise this isn’t always the day you want to be reading from, and we’re working on improving this, including making it easier to navigate between days.\n\nIn the meantime, you can access any day of your Bible in One Year plan by following these steps:\n\n-  Tap Me (the smiley face in the bottom right-hand corner).\n-  Open My plans.\n-  Select the plan you were reading before the update (Classic, -      Express or Youth).\n-  Scroll down through the list of days and tap the day you’d like to read.\n\nIf you’re following the calendar year, you can also find today’s reading on our website at bible.alpha.org."
       },
       {
@@ -343,6 +343,18 @@
         "title": "Can I mark a day as read or unread?",
         "category": "Content",
         "shortAnswer": "Yes, you can mark a day as read or unread by tapping the three dots (⋯) next to the day in your reading plan and selecting Mark as done or Unmark as done."
+      },
+      {
+        "title": "How do I leave a plan?",
+        "category": "Content",
+        "shortAnswer": "Yes, Classic and Express are separate reading plans, each with its own reading progress. Completing a day in one edition won’t automatically mark it as read in the other.",
+        "detailedAnswer": "Yes, your reading progress is tracked separately for Classic and Express. This gives you the flexibility to follow either edition at your own pace.\n\nFor example, if you’ve completed Day 20 in Classic and would like to listen to Day 21 in Express, you’ll need to select Day 21 in Express yourself.\n\nTo switch between editions:\n\n1. Tap **Me** at the bottom of the app.\n2. Under **My plans**, select **Classic** or **Express**.\n3. Select the day you’d like to read or listen to.\n\nIf you haven’t started both editions yet, you can find them under **Plans**."
+      },
+      {
+        "title": "Can I mark multiple days as complete?",
+        "category": "Content",
+        "shortAnswer": "You can use the 'Mark missed days as done' feature to fill in any gaps in your reading progress up to the furthest day you’ve completed.",
+        "detailedAnswer": "If you’ve missed a few days in your reading plan, you can mark them all as complete in one go using **Mark missed days as done**.\n\n1. Tap **Me** at the bottom of the app.\n2. Under **My plans**, select your reading plan.\n3. Tap the **three dots (⋯)** in the top right-hand corner.\n4. Select **Mark missed days as done**.\n5. Tap **Catch up** to confirm.\n\nFor example, if you’ve completed Day 50 but missed Days 12, 23 and 36, those three days will be marked as complete. Day 51 onwards will remain unchanged.\n\nIf the option is greyed out, it means there are no gaps in your reading progress to fill."
       }
     ],
     "eyebrow": "Support",
