@@ -337,6 +337,12 @@
         "category": "Audio",
         "shortAnswer": "You can change the audio speed in the bottom left hand corner of the audio player.",
         "detailedAnswer": "When you click the 'play' button in the bottom right hand corner of a bible reading, an audio player pops up. In the bottom left hand corner of this, you'll see a small 1x, 1.2x or similar. Tap on it to cycle through the different available speeds, until you reach the one you like."
+      },
+      {
+        "detailedAnswer": "Can I mark a day as read or unread?\n\nYes, you can mark a day as read or unread at any time once you’ve started a reading plan. This is particularly helpful if you’ve read a passage elsewhere or accidentally marked a day as complete.\n1. Open your reading plan.\n2. Find the day you’d like to change.\n3. Tap the three dots (⋯) next to that day.\n4. Select Mark as done to mark it as read, or Unmark as done to mark it as unread.\nYour reading progress will update automatically. You can repeat these steps whenever you’d like to change it.",
+        "title": "Can I mark a day as read or unread?",
+        "category": "Content",
+        "shortAnswer": "Yes, you can mark a day as read or unread by tapping the three dots (⋯) next to the day in your reading plan and selecting Mark as done or Unmark as done."
       }
     ],
     "eyebrow": "Support",
