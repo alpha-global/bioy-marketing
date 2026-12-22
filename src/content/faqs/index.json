@@ -355,6 +355,12 @@
         "category": "Content",
         "shortAnswer": "You can use the 'Mark missed days as done' feature to fill in any gaps in your reading progress up to the furthest day you’ve completed.",
         "detailedAnswer": "If you’ve missed a few days in your reading plan, you can mark them all as complete in one go using **Mark missed days as done**.\n\n1. Tap **Me** at the bottom of the app.\n2. Under **My plans**, select your reading plan.\n3. Tap the **three dots (⋯)** in the top right-hand corner.\n4. Select **Mark missed days as done**.\n5. Tap **Catch up** to confirm.\n\nFor example, if you’ve completed Day 50 but missed Days 12, 23 and 36, those three days will be marked as complete. Day 51 onwards will remain unchanged.\n\nIf the option is greyed out, it means there are no gaps in your reading progress to fill."
+      },
+      {
+        "title": "How do I reset my reading plan?",
+        "shortAnswer": "You can reset your reading plan at any time to start afresh from Day 1. You’ll also have the option to reset your plan when you complete all 365 days.",
+        "detailedAnswer": "Whether you’re preparing for a new year or simply want to start afresh, you can reset your reading plan at any time.\n\n1. Tap **Me** at the bottom of the app.\n2. Under **My plans**, select your reading plan.\n3. Tap the **three dots (⋯)** in the top right-hand corner.\n4. Select **Reset Plan Progress**.\n5. Tap **Reset** to confirm.\n\n**What happens when I reach Day 365?**\n\nOnce you’ve completed all 365 days, you’ll be given two options:\n\n- **Reset Plan** – Start the same plan again from Day 1.\n- **Done** – Keep your completed plan and explore other reading plans.\n\nIf you’ve missed any earlier days, you’ll first be given the option to **Mark all as read** or **Read them later**.\n\nYou can also return to a completed plan at any time and tap **Start again**.\n\n**Please note:** Resetting your plan clears all your reading progress for that plan and cannot be undone.",
+        "category": "App"
       }
     ],
     "eyebrow": "Support",
