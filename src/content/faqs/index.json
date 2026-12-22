@@ -361,6 +361,12 @@
         "shortAnswer": "You can reset your reading plan at any time to start afresh from Day 1. You’ll also have the option to reset your plan when you complete all 365 days.",
         "detailedAnswer": "Whether you’re preparing for a new year or simply want to start afresh, you can reset your reading plan at any time.\n\n1. Tap **Me** at the bottom of the app.\n2. Under **My plans**, select your reading plan.\n3. Tap the **three dots (⋯)** in the top right-hand corner.\n4. Select **Reset Plan Progress**.\n5. Tap **Reset** to confirm.\n\n**What happens when I reach Day 365?**\n\nOnce you’ve completed all 365 days, you’ll be given two options:\n\n- **Reset Plan** – Start the same plan again from Day 1.\n- **Done** – Keep your completed plan and explore other reading plans.\n\nIf you’ve missed any earlier days, you’ll first be given the option to **Mark all as read** or **Read them later**.\n\nYou can also return to a completed plan at any time and tap **Start again**.\n\n**Please note:** Resetting your plan clears all your reading progress for that plan and cannot be undone.",
         "category": "App"
+      },
+      {
+        "title": "How does Next Up choose what I see?",
+        "category": "App",
+        "shortAnswer": "Next Up shows the next unread day following the day you most recently completed, rather than the furthest day you’ve reached in your reading plan.",
+        "detailedAnswer": "**Next Up** is designed to help you pick up where you left off, giving you the flexibility to follow your reading plan at your own pace.\n\nFrom v.33.0 it will look at the day you most recently completed and suggests the next unread day in your plan.\n\nFor example:\n\n- If you complete Day 10 and then skip ahead to Day 50, **Next Up** will suggest Day 51.\n- If you then go back and complete Day 11, **Next Up** will suggest Day 12.\n\nAny days you’ve already completed will be skipped over.\n\nIf you reach the end of your plan and still have unread days, **Next Up** will take you back to the earliest day you’ve missed.\n\nYou can always open your reading plan and choose a different day to read or listen to."
       }
     ],
     "eyebrow": "Support",
