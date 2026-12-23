@@ -347,8 +347,8 @@
       {
         "title": "How do I leave a plan?",
         "category": "Content",
-        "shortAnswer": "Yes, Classic and Express are separate reading plans, each with its own reading progress. Completing a day in one edition won’t automatically mark it as read in the other.",
-        "detailedAnswer": "Yes, your reading progress is tracked separately for Classic and Express. This gives you the flexibility to follow either edition at your own pace.\n\nFor example, if you’ve completed Day 20 in Classic and would like to listen to Day 21 in Express, you’ll need to select Day 21 in Express yourself.\n\nTo switch between editions:\n\n1. Tap **Me** at the bottom of the app.\n2. Under **My plans**, select **Classic** or **Express**.\n3. Select the day you’d like to read or listen to.\n\nIf you haven’t started both editions yet, you can find them under **Plans**."
+        "shortAnswer": "You can leave a plan by selecting Remove from My Plans in the plan’s menu. Please be aware that this will also reset your reading progress for that plan.",
+        "detailedAnswer": "If you no longer wish to follow a particular reading plan, you can remove it from your list of plans.\n\n1. Tap **Me** at the bottom of the app.\n2. Under **My plans**, select the plan you’d like to leave.\n3. Tap the **three dots (⋯)** in the top right-hand corner.\n4. Select **Remove from My Plans**.\n5. Tap **Remove** to confirm.\n\n**Please note:** Removing a plan will reset all your reading progress for that plan. This cannot be undone.\n\nIf you change your mind, you can always find the plan again under **Plans** and start afresh."
       },
       {
         "title": "Can I mark multiple days as complete?",
