@@ -385,6 +385,24 @@
         "category": "Content",
         "shortAnswer": "Yes. You can sign up to receive Bible Daily from Alpha Classic commentary from the Bible Daily from Alpha homepage, on the website.",
         "detailedAnswer": "Yes. If you would like to receive Bible Daily From Alpha Classic commentary by email, or if you have stopped receiving the daily emails and would like to re-subscribe, you can [sign up or re-subscribe here](https://bible.alpha.org/en/plans/index.html#:~:text=minutes%20a%20day-,DAILY%20EMAIL,-THE%20BIBLE%20IN)."
+      },
+      {
+        "title": "Do I need an account to use Bible Daily From Alpha?",
+        "category": "App",
+        "detailedAnswer": "No, you don’t need to create an account to enjoy Bible Daily From Alpha. You can read and listen to your daily readings and explore our reading plans without logging in.\n\nWhen you first open the app, simply select Get started to get started without creating an account.\n\nHowever, creating a free account allows you to save your reading progress and bookmarks and access them across different devices. It also makes it easier to continue where you left off if you change your phone or tablet.\n\nYou can create an account at any time by tapping Me at the bottom of the app and selecting Create free account.",
+        "shortAnswer": "No, you can read and listen without an account. Creating a free account allows you to save your progress and bookmarks across devices."
+      },
+      {
+        "title": "How do I find today’s reading if I’m following the calendar year?",
+        "category": "App",
+        "shortAnswer": "You can find today’s reading on our website and select the corresponding day in your reading plan in the app.",
+        "detailedAnswer": "We know that many of you enjoy starting your Bible reading on 1 January and following the calendar year, whether individually, with friends or as part of a church community.\n\nYour Next Up reading is based on your personal reading progress, which means it may differ from the calendar day if you’ve missed a reading or read ahead.\n\nYou can always find today’s reading on our website.\n\nIf you’d prefer to read or listen in the app, simply make a note of the day number shown on the website and follow these steps:\n1. Tap Me at the bottom of the app.\n2. Under My plans, select your reading plan.\n3. Scroll to the corresponding day and tap it to begin reading or listening.\n\nFrom version 33.0, once you’ve completed that day, Next Up will suggest the next unread day in your plan."
+      },
+      {
+        "title": "How do I update to the latest version of the app?",
+        "category": "App",
+        "detailedAnswer": "We regularly update Bible Daily From Alpha to introduce new features and improve your experience of reading and listening to the Bible.\n\nTo check whether an update is available, please follow the steps below.\n\nOn an iPhone or iPad\n1. Open the App Store.\n2. Search for Bible Daily From Alpha.\n3. Tap the app to open its store page.\n4. Tap Update if available.\n\nOn an Android phone or tablet\n1. Open the Google Play Store.\n2. Search for Bible Daily From Alpha.\n3. Tap the app to open its store page.\n4. Tap Update if available.\nIf you see Open instead of Update, you already have the latest version available to your device.\n\nWe release updates gradually, so it may take a few days for a new version to become available to everyone.\n\nPlease note: There’s no need to delete and reinstall the app to update it. Doing so may affect reading progress stored on your device.",
+        "shortAnswer": "Search for Bible Daily From Alpha in the App Store or Google Play Store and tap Update. New updates may take a few days to reach everyone."
       }
     ],
     "eyebrow": "Support",
